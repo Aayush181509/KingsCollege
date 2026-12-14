@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-14T14:39:05.787Z",
         "reason": "Claude: slides are fixed 16:9 frames; overflow hidden intentionally crops decorative/positioned elements to the slide bounds; no tooltips or menus inside"
+      },
+      {
+        "rule": "shape-assembled-illustration",
+        "value": "*",
+        "files": [
+          "docs/presentation/index.html"
+        ],
+        "createdAt": "2026-12-14T14:40:50.437Z",
+        "reason": "Claude: title-slide orbit is a deliberate abstract motif (concentric rings), not a scene illustration"
       }
     ]
   }

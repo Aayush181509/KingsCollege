@@ -62,7 +62,7 @@ h2 { font-size: 36px; line-height: 1.08; margin: 0 0 8px; font-weight: 600; lett
 
 /* bars (slide 3) */
 .bars { display: grid; grid-template-columns: 330px 1fr; row-gap: 18px; align-items: center; margin-top: 10px; }
-.bars .lab { font-size: 18px; text-align: right; padding-right: 22px; line-height: 1.25; }
+.bars .lab { font-size: 18px; text-align: right; padding-right: 22px; line-height: 1.3; }
 .bars .lab small { display: block; font-size: 14px; color: var(--muted); }
 .track { position: relative; height: 34px; }
 .zero { position: absolute; left: 22%; top: -6px; bottom: -6px; width: 2px; background: var(--muted); }
@@ -71,8 +71,8 @@ h2 { font-size: 36px; line-height: 1.08; margin: 0 0 8px; font-weight: 600; lett
 .bar.neg { right: 78%; background: var(--pink); transform-origin: right center; }
 .bar + .val { position: absolute; top: 4px; font-size: 18px; font-weight: 700; }
 .take { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.take div { background: var(--sea-2); border-radius: 12px; padding: 16px 20px; font-size: 18px; line-height: 1.4; border-left: 4px solid var(--sky); }
-.take div.bad { border-left-color: var(--pink); }
+.take div { background: rgba(143,211,255,0.10); border: 1px solid rgba(143,211,255,0.35); border-radius: 12px; padding: 16px 20px; font-size: 18px; line-height: 1.4; }
+.take div.bad { background: rgba(255,92,138,0.10); border-color: rgba(255,92,138,0.45); }
 
 /* pyramid (slide 4) */
 .pyr { display: grid; grid-template-columns: 560px 1fr; gap: 40px; align-items: center; height: 100%; }
@@ -92,7 +92,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 /* needs (slide 6) */
 .needs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; height: 100%; }
-.need { background: var(--sea-2); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; border-top: 6px solid; }
+.need { background: var(--sea-2); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; border: 2px solid; }
 .need h3 { margin: 0; font-size: 21px; }
 .need .row { font-size: 14.5px; line-height: 1.38; }
 .need .row b { display: block; color: var(--sky); font-size: 12.5px; font-weight: 700; margin-bottom: 2px; letter-spacing: .02em; }
@@ -102,11 +102,11 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 /* ladder (slide 7) */
 .ladder { display: grid; gap: 9px; margin-top: 2px; }
 .rung { display: grid; grid-template-columns: 300px 1fr 330px; gap: 18px; align-items: center; }
-.rung .t { font-size: 17px; font-weight: 600; text-align: right; line-height: 1.2; }
+.rung .t { font-size: 17px; font-weight: 600; text-align: right; line-height: 1.3; }
 .rung .t small { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; }
-.rung .scale { position: relative; height: 26px; background: rgba(143,211,255,0.07); border-radius: 6px; }
+.rung .scale { position: relative; height: 26px; }
 .rung .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--sky); }
-.rung .fill.api { background: repeating-linear-gradient(45deg, rgba(143,211,255,.55) 0 6px, rgba(143,211,255,.25) 6px 12px); }
+.rung .fill.api { background: transparent; border: 2px solid var(--sky); }
 .rung .fill .gb { position: absolute; right: -6px; transform: translateX(100%); top: 3px; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--ink); }
 .rung .w { font-size: 15px; line-height: 1.3; }
 .rung .w em { font-style: normal; color: var(--sky); font-weight: 700; }
@@ -119,7 +119,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 .hyb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 6px; }
 .blk { background: var(--sea-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 250px; }
 .blk .ic { width: 44px; height: 44px; }
-.blk h3 { font-size: 19px; margin: 4px 0 0; line-height: 1.2; }
+.blk h3 { font-size: 19px; margin: 4px 0 0; line-height: 1.3; }
 .blk p { font-size: 14.5px; color: var(--muted); margin: 0; line-height: 1.38; }
 .blk .cost { margin-top: auto; font-size: 17px; font-weight: 700; color: var(--sky); }
 .hub { margin: 18px auto 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: rgba(143,211,255,0.08); border-radius: 14px; padding: 16px 24px; font-size: 18px; }
@@ -165,14 +165,14 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 .time::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 3px; background: var(--line); }
 .mo { position: relative; padding-top: 44px; }
 .mo::before { content: ""; position: absolute; top: 9px; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--sea); border: 3px solid var(--sky); }
-.mo h4 { margin: 0 0 8px; font-size: 18px; color: var(--sky); }
+.mo h3 { margin: 0 0 8px; font-size: 18px; color: var(--sky); }
 .mo li { font-size: 15px; line-height: 1.38; margin-bottom: 6px; }
 .mo ul { margin: 0; padding-left: 18px; }
 .closing { margin-top: 22px; font-size: 17px; background: rgba(143,211,255,0.08); border-radius: 12px; padding: 14px 18px; line-height: 1.45; }
 .closing a { color: var(--sky); }
 
 /* chrome */
-#bar { position: fixed; left: 0; top: 0; height: 4px; background: var(--sky); transition: width .3s ease; z-index: 3; }
+#bar { position: fixed; left: 0; top: 0; width: 100%; height: 4px; background: var(--sky); transform-origin: left center; transform: scaleX(0); transition: transform .3s ease; z-index: 3; }
 #nav { position: fixed; right: 18px; bottom: 14px; display: flex; gap: 8px; z-index: 3; opacity: .35; transition: opacity .2s; }
 #nav:hover { opacity: 1; }
 #nav button { font: 600 14px "Hanken Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--sea-3); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-width: 44px; min-height: 40px; }
@@ -442,9 +442,9 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
       </div>
       <div>
         <div class="time">
-          <div class="mo anim" style="--d:6"><h4>Month 1</h4><ul><li>Policy draft</li><li>Program applications</li><li>Hardware quotes and customs check</li><li>College IT card for cloud and API</li></ul></div>
-          <div class="mo anim" style="--d:7"><h4>Month 2</h4><ul><li>Workstation set up</li><li>API pool live for projects</li><li>First faculty AI session</li><li>Interns onboarded</li></ul></div>
-          <div class="mo anim" style="--d:8"><h4>Month 3</h4><ul><li>Pilot in 2–3 courses</li><li>Load test for 60–70 users</li><li>Student and faculty baseline survey</li><li>Report back with results</li></ul></div>
+          <div class="mo anim" style="--d:6"><h3>Month 1</h3><ul><li>Policy draft</li><li>Program applications</li><li>Hardware quotes and customs check</li><li>College IT card for cloud and API</li></ul></div>
+          <div class="mo anim" style="--d:7"><h3>Month 2</h3><ul><li>Workstation set up</li><li>API pool live for projects</li><li>First faculty AI session</li><li>Interns onboarded</li></ul></div>
+          <div class="mo anim" style="--d:8"><h3>Month 3</h3><ul><li>Pilot in 2–3 courses</li><li>Load test for 60–70 users</li><li>Student and faculty baseline survey</li><li>Report back with results</li></ul></div>
         </div>
         <div class="closing anim" style="--d:9">Full research, sources and live figures: <a href="../index.html">the planning dashboard</a>.</div>
       </div>
@@ -466,7 +466,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
   const go = n => {
     i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, k) => s.classList.toggle("active", k === i));
-    bar.style.width = ((i + 1) / slides.length * 100) + "%";
+    bar.style.transform = `scaleX(${(i + 1) / slides.length})`;
     count.textContent = `${i + 1} / ${slides.length}`;
     if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
   };
