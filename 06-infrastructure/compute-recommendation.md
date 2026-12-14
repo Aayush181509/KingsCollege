@@ -89,6 +89,16 @@ Running cost for Build B is about $800–1,300 per year, of which electricity is
 
 **Year-1 estimate for this recommendation:** about NPR 9–10 lakh one-time, plus about NPR 3.5 lakh recurring. Interns and staff are not included; they are costed in `10-roadmap`.
 
+## 5a. Existing RTX 4090 and the GPU access portal
+
+- **King's already has one RTX 4090 (24 GB),** but it is shared with video editing and other non-academic work [ESTIMATE: user]. It cannot guarantee GPU time for coursework, projects or a campus AI model, so a dedicated academic machine (Build A) is still needed (D-010).
+- **GPU access portal.** The dedicated machine is shared through one portal, built from open-source software (no licence cost), as described in [onprem-gpu-options.md](onprem-gpu-options.md) §6:
+  - **JupyterHub** for browser notebooks, each student in their own container with CPU and RAM limits, signing in with the college Google account.
+  - **A job queue (Slurm)** for training and fine-tuning runs, with per-student GPU-hour quotas and time limits so deadline peaks stay fair.
+  - **A shared model endpoint (vLLM or Ollama)** that serves the campus AI model to student apps through an OpenAI-compatible API.
+  - **Booking and usage logs,** which also produce the evidence for the Build B triggers in §5.
+- **Option, not decided:** the 4090 could join the portal as a second GPU outside video-editing hours (for example, nights and weekends), if its owners agree.
+
 ## 6. Before any purchase
 
 - Get written quotes from at least two Nepali importers or system integrators.

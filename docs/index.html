@@ -186,9 +186,9 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 .tbl tr.total td { border-bottom: 0; background: rgba(250,187,0,0.14); font-weight: 700; }
 .tbl .no, .tbl td.no:first-child { color: var(--pink); }
 .tbl .sub { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
-.two { display: grid; grid-template-columns: 1.45fr 1fr; gap: 26px; }
+.split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 26px; }
 .side { display: grid; gap: 12px; align-content: start; }
-.box { background: var(--sea-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14.5px; line-height: 1.4; }
+.box { background: var(--sea-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 14.5px; line-height: 1.38; }
 .box b.h { display: block; color: var(--gold); font-size: 13px; margin-bottom: 4px; }
 .box ul { margin: 0; padding-left: 18px; } .box li { margin-bottom: 3px; }
 .note { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
@@ -243,7 +243,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
     <div class="tiles">
       <div class="tile anim" style="--d:2"><div class="v">~1,500</div><div class="k">students across 5 programs and 27 concentrations</div><div class="n">BSIT · BSCS · BBA · MBA · MSAI</div></div>
       <div class="tile anim" style="--d:3"><div class="v">~100</div><div class="k">student projects a year that call AI services</div><div class="n">Students pay for this access themselves</div></div>
-      <div class="tile anim" style="--d:4"><div class="v pink">0</div><div class="k">GPUs on campus</div><div class="n">Deep learning runs on free Colab and Kaggle or personal laptops</div></div>
+      <div class="tile anim" style="--d:4"><div class="v pink">0</div><div class="k">GPUs dedicated to teaching</div><div class="n">The one RTX 4090 is shared with video editing; deep learning runs on free Colab, Kaggle or laptops</div></div>
       <div class="tile anim" style="--d:5"><div class="v">~30</div><div class="k">deep learning projects a year</div><div class="n">LLM projects are starting; demand will grow</div></div>
     </div>
     <div class="strip">
@@ -300,7 +300,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
         <tr><td>Computing</td><td>Free notebooks for coursework; GPU hours for ~30 deep learning projects a year; API credits for ~100 app projects a year</td><td>GPU with large memory for fine-tuning and local models; reserved time at thesis peaks</td></tr>
         <tr><td>Software</td><td>Python, Jupyter, PyTorch, Git; Google Workspace with Gemini and NotebookLM; Tableau or Power BI</td><td>All of that, plus fine-tuning libraries, experiment tracking, model serving (vLLM, Ollama) and a job scheduler</td></tr>
         <tr><td>Faculty and staff</td><td>Faculty who can supervise AI projects; business faculty trained in AI literacy; a student intern as lab admin</td><td>Faculty with research-level ML experience; technical support for the GPU workstation</td></tr>
-        <tr><td>Available now</td><td>Colab, Kaggle, personal laptops; students pay for their own AI APIs; standard lab PCs</td><td>Colab, Kaggle, personal laptops; no on-campus GPU; no research compute</td></tr>
+        <tr><td>Available now</td><td>Colab, Kaggle, personal laptops; students pay for their own AI APIs; standard lab PCs; one RTX 4090 shared with video editing</td><td>Colab, Kaggle, personal laptops; no dedicated academic GPU; no research compute</td></tr>
         <tr><td class="no">Gap</td><td>Unequal API access; no supervised GPU beyond free quotas; no structured AI literacy or rules</td><td>No GPU for fine-tuning or local LLMs; no reserved compute for theses</td></tr>
       </tbody>
     </table>
@@ -331,28 +331,29 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Part A · 2 · Minimum GPU lab</p>
-  <h2 class="anim" style="--d:1">One entry GPU workstation for about NPR 9 lakh covers our day-to-day AI work</h2>
+  <h2 class="anim" style="--d:1">A dedicated GPU workstation for about NPR 9 lakh, shared through an access portal</h2>
   <div class="body">
-    <div class="two">
+    <div class="split">
       <table class="tbl anim" style="--d:2">
         <thead><tr><th>Component</th><th>Specification</th><th>Qty</th><th style="text-align:right">Cost (USD)</th></tr></thead>
         <tbody>
           <tr><td>GPU</td><td>NVIDIA RTX 5070 Ti, 16 GB</td><td>1</td><td class="num">1,260–1,340</td></tr>
           <tr><td>CPU</td><td>AMD Ryzen 9 9950X (16 cores) + X870 board</td><td>1</td><td class="num">≈ 800</td></tr>
-          <tr><td>RAM</td><td>64 GB DDR5 (2 × 32 GB)</td><td>1 kit</td><td class="num">860–900</td></tr>
+          <tr><td>RAM</td><td>64 GB DDR5 (2 × 32 GB)</td><td>1&nbsp;kit</td><td class="num">860–900</td></tr>
           <tr><td>Storage</td><td>2 TB + 4 TB NVMe SSD</td><td>2</td><td class="num">≈ 980</td></tr>
           <tr><td>Network</td><td>Onboard 2.5 GbE (10 GbE card later)</td><td>—</td><td class="num">0–120</td></tr>
-          <tr><td>Power and cooling</td><td>3 kVA online UPS (NPR 99,000), 1000 W PSU, airflow case and cooler</td><td>1 set</td><td class="num">1,100–1,140</td></tr>
+          <tr><td>Power and cooling</td><td>3 kVA online UPS (NPR 99,000), 1000 W PSU, airflow case and cooler</td><td>1&nbsp;set</td><td class="num">1,100–1,140</td></tr>
           <tr class="total"><td>Total</td><td>US price ≈ $5,000–5,300 · landed in Nepal with duty and VAT</td><td></td><td class="num">≈ NPR 8.9–9.6 lakh</td></tr>
         </tbody>
       </table>
       <div class="side">
         <div class="box anim" style="--d:3"><b class="h">MAJOR BENEFITS</b><ul><li>Always on, no per-hour bills</li><li>Student and research data stay on campus</li><li>Not limited by international card caps</li><li>Hands-on infrastructure learning for interns</li></ul></div>
         <div class="box anim" style="--d:4"><b class="h">MINIMUM WORK WE CAN DO</b><ul><li>Course deep learning (CNNs, transformers)</li><li>Fine-tune 7B LLMs (QLoRA; up to 14B, tight)</li><li>Image generation with diffusion models</li><li>Run a 7–14B campus AI model for a class</li></ul></div>
+        <div class="box anim" style="--d:5"><b class="h">SHARED THROUGH A GPU ACCESS PORTAL</b><ul><li>Browser notebooks, college Google login</li><li>Job queue with GPU-hour quotas per student</li><li>Shared campus AI model for student apps</li><li>Usage logs that decide the Phase 2 upgrade</li></ul></div>
       </div>
     </div>
   </div>
-  <p class="src">US street prices checked Dec 2026; landed = ×1.19 (5% duty + 13% VAT, to confirm with a customs agent). Phase 2 upgrade: 96 GB workstation, NPR 35–44 lakh.</p>
+  <p class="src">Why new hardware: the existing RTX 4090 is shared with video editing; it could join the portal outside editing hours. US prices checked Dec 2026; landed = ×1.19 (5% duty + 13% VAT, to confirm). Portal software is open source.</p>
 </section>
 
 <section class="slide">
@@ -539,6 +540,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
         <ul>
           <li>Build A campus workstation, with power backup (landed in Nepal)</li>
           <li>Free academic programs: NPR 0</li>
+          <li>GPU access portal (open-source software): NPR 0</li>
           <li>Automation on existing servers: NPR 0 new hardware</li>
           <li>Student interns: stipend set by the college</li>
         </ul>
@@ -571,7 +573,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
       <div>
         <div class="time">
           <div class="mo anim" style="--d:6"><h3>Month 1</h3><ul><li>Policy draft</li><li>Program applications</li><li>Hardware quotes and customs check</li><li>College IT card for cloud and API</li></ul></div>
-          <div class="mo anim" style="--d:7"><h3>Month 2</h3><ul><li>Workstation set up</li><li>API pool live for projects</li><li>First faculty AI session</li><li>Interns onboarded</li></ul></div>
+          <div class="mo anim" style="--d:7"><h3>Month 2</h3><ul><li>Workstation and GPU access portal set up</li><li>API pool live for projects</li><li>First faculty AI session</li><li>Interns onboarded</li></ul></div>
           <div class="mo anim" style="--d:8"><h3>Month 3</h3><ul><li>Pilot in 2–3 courses</li><li>Load test for 60–70 users</li><li>Student and faculty baseline survey</li><li>Report back with results</li></ul></div>
         </div>
         <div class="closing anim" style="--d:9">Full research, sources and live figures: <a href="dashboard/">the planning dashboard</a>.</div>

@@ -116,3 +116,5 @@ Findings from Phase 1 discovery. Rounds 01–04 were conducted in a ChatGPT sess
 ## Round 08 — Sizing for the presentation (2026-12-14)
 
 - Size the college-wide local AI model for **60–70 students using it at the same time**, not all ~1,500 students. [ESTIMATE: user]
+- **Correction (2026-12-14):** King's already has **one NVIDIA RTX 4090 GPU (24 GB)** on campus. The earlier finding of "no GPU servers identified" (Round 03) is superseded. It is **dual-use**: it also serves video editing and other non-academic work, so it is not dedicated to teaching or research. [ESTIMATE: user]
+- The college therefore still needs **dedicated academic GPU compute**, shared with students and faculty through a **GPU access portal** (recorded as D-010). [ESTIMATE: user]
