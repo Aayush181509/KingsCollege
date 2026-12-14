@@ -16,6 +16,8 @@
 
 | File | Purpose |
 |---|---|
+| [course-ai-mapping.md](course-ai-mapping.md) | Every program's courses grouped into four AI tiers, with resources per tier |
+| [task-compute-matrix.md](task-compute-matrix.md) | What each AI task needs and where it runs |
 | [needs-mapping.md](needs-mapping.md) | Needs, current state and gaps by level and division |
 | [compute-recommendation.md](compute-recommendation.md) | Requirements, options, costs and recommendation (summary) |
 | [onprem-gpu-options.md](onprem-gpu-options.md) | Research note: GPU hardware, builds, Nepal import and power |

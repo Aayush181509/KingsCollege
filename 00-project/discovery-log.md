@@ -112,3 +112,7 @@ Findings from Phase 1 discovery. Rounds 01–04 were conducted in a ChatGPT sess
 
 - King's **has existing industry contacts, vendors, sponsors and alumni** who could support the Center. They are not named here. The initiative lead will reach out based on candidate categories proposed in `08-partnerships`. [ESTIMATE: user]
 3. Are there existing vendors, sponsors or alumni who could support the Center?
+
+## Round 08 — Sizing for the presentation (2026-12-14)
+
+- Size the college-wide local AI model for **60–70 students using it at the same time**, not all ~1,500 students. [ESTIMATE: user]
