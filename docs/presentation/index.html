@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI resources for King's College</title>
-<meta name="claude:search" content="An 11-slide presentation for college administration on the AI resources a college needs. It groups courses into four tiers of AI need, maps programs to tiers, shows which AI tasks need which computers, and sets out a phased budget in Nepali rupees with the approval being asked for. Navy slides with light-blue charts and gentle build-in animations; arrow keys move between slides.">
+<meta name="claude:search" content="A 16-slide presentation for college administration on the AI resources a college needs. Part A covers computing needs by level, a minimum GPU lab, low-cost providers, education programs and partnerships; Part B covers student AI-use rules, faculty AI literacy and automation; it ends with a phased budget in Nepali rupees with the approval being asked for. Navy slides with light-blue charts and gentle build-in animations; arrow keys move between slides.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -174,6 +174,31 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 .closing { margin-top: 22px; font-size: 17px; background: rgba(143,211,255,0.08); border-radius: 12px; padding: 14px 18px; line-height: 1.45; }
 .closing a { color: var(--sky); }
 
+
+/* data tables (task slides) */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 1.38; }
+.tbl th { text-align: left; font-size: 13px; font-weight: 700; color: var(--sea); background: var(--sky); padding: 8px 10px; }
+.tbl th:first-child { border-radius: 8px 0 0 0; } .tbl th:last-child { border-radius: 0 8px 0 0; }
+.tbl td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.tbl tr:nth-child(even) td { background: rgba(163,218,243,0.05); }
+.tbl td:first-child { font-weight: 700; color: var(--ink); }
+.tbl td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tbl tr.total td { border-bottom: 0; background: rgba(250,187,0,0.14); font-weight: 700; }
+.tbl .no, .tbl td.no:first-child { color: var(--pink); }
+.tbl .sub { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.two { display: grid; grid-template-columns: 1.45fr 1fr; gap: 26px; }
+.side { display: grid; gap: 12px; align-content: start; }
+.box { background: var(--sea-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 14.5px; line-height: 1.4; }
+.box b.h { display: block; color: var(--gold); font-size: 13px; margin-bottom: 4px; }
+.box ul { margin: 0; padding-left: 18px; } .box li { margin-bottom: 3px; }
+.note { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+.note b { color: var(--ink); }
+.tables2 { display: grid; gap: 14px; }
+.tables2 .tbl { font-size: 13.5px; }
+.tables2 .tbl td { padding: 6px 10px; }
+.body { padding-top: 14px; }
+.tables2 h3 { margin: 0 0 6px; font-size: 17px; color: var(--sky); }
+
 /* chrome */
 #bar { position: fixed; left: 0; top: 0; width: 100%; height: 4px; background: var(--sky); transform-origin: left center; transform: scaleX(0); transition: transform .3s ease; z-index: 3; }
 #nav { position: fixed; right: 18px; bottom: 14px; display: flex; gap: 8px; z-index: 3; opacity: .35; transition: opacity .2s; }
@@ -210,7 +235,6 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
   <p class="lead anim" style="--d:2">Every program now has courses that use AI. This is a phased, low-risk plan to give students and faculty the right tools, computing and rules.</p>
 </section>
 
-<!-- 2 -->
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Where we are today</p>
@@ -232,35 +256,9 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
   <p class="src">Source: discovery with faculty (estimates, Dec 2026); program list from kingscollege.edu.np.</p>
 </section>
 
-<!-- 3 -->
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Why resources and rules go together</p>
-  <h2 class="anim" style="--d:1">Guided AI helps learning. Unguided AI quietly harms it.</h2>
-  <p class="lead anim" style="--d:2">Randomized trial, about 1,000 students: change in scores compared with students who had no AI.</p>
-  <div class="body">
-    <div class="bars">
-      <div class="lab anim" style="--d:3">Practice work<small>unrestricted ChatGPT-style AI</small></div>
-      <div class="track"><div class="zero"></div><div class="bar pos grow" style="--d:3;width:18%"></div><span class="val" style="left:calc(22% + 18% + 10px)">+48%</span></div>
-      <div class="lab anim" style="--d:4">Practice work<small>AI tutor that gives hints, not answers</small></div>
-      <div class="track"><div class="zero"></div><div class="bar pos grow" style="--d:4;width:47%"></div><span class="val" style="left:calc(22% + 47% + 10px)">+127%</span></div>
-      <div class="lab anim" style="--d:5">Later exam, no AI allowed<small>unrestricted ChatGPT-style AI</small></div>
-      <div class="track"><div class="zero"></div><div class="bar neg grow" style="--d:5;width:6.3%"></div><span class="val" style="right:calc(78% + 6.3% + 10px);color:var(--pink)">−17%</span></div>
-      <div class="lab anim" style="--d:6">Later exam, no AI allowed<small>AI tutor that gives hints</small></div>
-      <div class="track"><div class="zero"></div><span class="val" style="left:calc(22% + 12px)">about the same as no AI</span></div>
-    </div>
-    <div class="take">
-      <div class="anim" style="--d:7"><b>So:</b> provide AI tools, but set up the way they are used: tutor-style tools, clear rules, and assessments that check real understanding.</div>
-      <div class="bad anim" style="--d:8"><b>AI detectors are not the answer:</b> they wrongly flagged 61% of essays by non-native English writers.</div>
-    </div>
-  </div>
-  <p class="src">Sources: Bastani et al. 2025, PNAS; Liang et al. 2023, Patterns.</p>
-</section>
-
-<!-- 4 -->
-<section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">How we sized the need</p>
+  <p class="kicker anim">Part A · AI computing resources · How we sized the need</p>
   <h2 class="anim" style="--d:1">Four tiers of AI need, from every student to final-year research</h2>
   <div class="body">
     <div class="pyr">
@@ -290,62 +288,29 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
   <p class="src">Tiers group courses by how much AI they need, not by year. Course lists: kingscollege.edu.np program pages.</p>
 </section>
 
-<!-- 5 -->
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Programs × tiers</p>
-  <h2 class="anim" style="--d:1">Every program, business included, has courses in the AI-heavy tiers</h2>
+  <p class="kicker anim">Part A · 1 · Resource mapping</p>
+  <h2 class="anim" style="--d:1">What students need at each level, what we have, and the gap</h2>
   <div class="body">
-    <table class="map anim" style="--d:2">
-      <thead><tr><th class="row"></th><th>1 · Foundation</th><th>2 · Core</th><th>3 · Specialized</th><th>4 · Capstone &amp; Industry</th></tr></thead>
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:150px">Resource</th><th>Bachelor's level <span style="font-weight:500">(BSIT · BSCS · BBA)</span></th><th>MSAI level</th></tr></thead>
       <tbody>
-        <tr><th class="row">BSIT</th><td class="c1">Composition · Critical Thinking &amp; Research</td><td class="c2">Programming Basics · Data Analytics · Database Design</td><td class="c3">Cloud: AWS &amp; Azure, APIs &amp; Scripting · Cyber: Threat Management, Forensics</td><td class="c4">Capstone Project · Tech Entrepreneurship</td></tr>
-        <tr><th class="row">BSCS</th><td class="c1">Composition · Speech, Debate &amp; Ethics</td><td class="c2">Python · Data Structures · Applied Statistics</td><td class="c3">NLP · Computer Vision · Machine &amp; Deep Learning · Big Data</td><td class="c4">Capstone Project · Data-Driven Decision Making</td></tr>
-        <tr><th class="row">BBA</th><td class="c1">Composition · Business Writing</td><td class="c2">Business Statistics · Information Systems</td><td class="c3">Business Analytics · Python for Finance · Digital Marketing · Graphic Design</td><td class="c4">Graduation Project / Internship</td></tr>
-        <tr><th class="row">MBA</th><td class="c1">Impactful Communication</td><td class="c2">Research Methodology · Emerging Technologies</td><td class="c3">Generative AI in Business · AI &amp; ML for Business · Big Data Analytics</td><td class="c4">SMART Capstone · Thesis</td></tr>
-        <tr><th class="row">MSAI</th><td class="c1">AI Society · Responsible AI</td><td class="c2">Programming for AI · Machine Learning · Optimisation</td><td class="c3">Deep Learning · NLP · Computer Vision · Generative AI</td><td class="c4">Applied Capstone (Research + Product)</td></tr>
+        <tr><td>Learning needs</td><td>AI literacy and responsible use for all; Python, ML and deep learning basics, LLM apps (tech); AI for analysis and business decisions (business)</td><td>Deep learning, NLP, computer vision, generative AI, fine-tuning, deployment, research methods</td></tr>
+        <tr><td>Computing</td><td>Free notebooks for coursework; GPU hours for ~30 deep learning projects a year; API credits for ~100 app projects a year</td><td>GPU with large memory for fine-tuning and local models; reserved time at thesis peaks</td></tr>
+        <tr><td>Software</td><td>Python, Jupyter, PyTorch, Git; Google Workspace with Gemini and NotebookLM; Tableau or Power BI</td><td>All of that, plus fine-tuning libraries, experiment tracking, model serving (vLLM, Ollama) and a job scheduler</td></tr>
+        <tr><td>Faculty and staff</td><td>Faculty who can supervise AI projects; business faculty trained in AI literacy; a student intern as lab admin</td><td>Faculty with research-level ML experience; technical support for the GPU workstation</td></tr>
+        <tr><td>Available now</td><td>Colab, Kaggle, personal laptops; students pay for their own AI APIs; standard lab PCs</td><td>Colab, Kaggle, personal laptops; no on-campus GPU; no research compute</td></tr>
+        <tr><td class="no">Gap</td><td>Unequal API access; no supervised GPU beyond free quotas; no structured AI literacy or rules</td><td>No GPU for fine-tuning or local LLMs; no reserved compute for theses</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="src">Examples per cell; full mapping of all 27 concentrations in the planning repository (06-infrastructure/course-ai-mapping.md).</p>
+  <p class="src">MBA follows the business column, plus the API pool for the Applied AI in Business concentration. Course lists: kingscollege.edu.np.</p>
 </section>
 
-<!-- 6 -->
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">What each tier needs</p>
-  <h2 class="anim" style="--d:1">Most of the need is accounts, skills and rules. Computing is concentrated at the top.</h2>
-  <div class="body">
-    <div class="needs">
-      <div class="need anim" style="--d:2;border-color:var(--t1)"><h3>1 · Foundation</h3>
-        <div class="row"><b>TOOLS</b>Gemini for Education and NotebookLM (with Google Workspace)</div>
-        <div class="row"><b>SKILLS AND RULES</b>AI literacy module; AI-use policy and disclosure, aligned with Westcliff</div>
-        <div class="row"><b>PEOPLE</b>Every faculty member at "AI-aware" level</div>
-        <div class="meter">Compute: none<i style="width:6%;background:var(--t1)"></i></div></div>
-      <div class="need anim" style="--d:3;border-color:var(--t2)"><h3>2 · Core</h3>
-        <div class="row"><b>TOOLS</b>GitHub Copilot for students; Colab and Kaggle notebooks; Tableau and Power BI</div>
-        <div class="row"><b>SKILLS AND RULES</b>Course-level AI rules; assessments with in-class checks</div>
-        <div class="row"><b>PEOPLE</b>Faculty at "AI-proficient" level</div>
-        <div class="meter">Compute: CPU or free GPU<i style="width:25%;background:var(--t2)"></i></div></div>
-      <div class="need anim" style="--d:4;border-color:var(--t3)"><h3>3 · Specialized</h3>
-        <div class="row"><b>TOOLS</b>Shared AI API credit pool (about $5 per project); AWS Academy; NVIDIA teaching kits</div>
-        <div class="row"><b>COMPUTE</b>Rented cloud GPU hours; the campus GPU workstation; a local AI model</div>
-        <div class="row"><b>PEOPLE</b>Student interns running the lab</div>
-        <div class="meter">Compute: GPU + API<i style="width:65%;background:var(--t3)"></i></div></div>
-      <div class="need anim" style="--d:5;border-color:var(--t4)"><h3>4 · Capstone &amp; Industry</h3>
-        <div class="row"><b>TOOLS</b>Reserved GPU time; model fine-tuning; hosting student products on King's servers</div>
-        <div class="row"><b>FUNDING</b>Research credits (AWS, Modal); partner programs</div>
-        <div class="row"><b>PEOPLE</b>Supervisors plus industry mentors (NAAMII, Fusemachines and others)</div>
-        <div class="meter">Compute: heaviest<i style="width:100%;background:var(--t4)"></i></div></div>
-    </div>
-  </div>
-  
-</section>
-
-<!-- 7 -->
-<section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">From task to computer</p>
+  <p class="kicker anim">Part A · Which AI work needs which computer</p>
   <h2 class="anim" style="--d:1">Most AI tasks need no GPU. The campus workstation covers the middle; the top needs more.</h2>
   <div class="body">
     <div class="ladder">
@@ -363,53 +328,205 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
   <p class="src">GPU memory is approximate and depends on settings. Sources: Hugging Face model guidance, Puget Systems, vLLM benchmarks (planning repository, 06-infrastructure).</p>
 </section>
 
-<!-- 8 -->
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">How we provide it</p>
-  <h2 class="anim" style="--d:1">A hybrid model: use what is free, rent what is occasional, own only what runs every day</h2>
+  <p class="kicker anim">Part A · 2 · Minimum GPU lab</p>
+  <h2 class="anim" style="--d:1">One entry GPU workstation for about NPR 9 lakh covers our day-to-day AI work</h2>
   <div class="body">
-    <div class="hyb">
-      <div class="blk anim" style="--d:2"><svg class="ic" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#a3daf3" stroke-width="3"/><path d="M14 23l6 6 11-13" fill="none" stroke="#a3daf3" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Free academic programs</h3><p>Gemini for Education, GitHub Education, AWS Academy, NVIDIA teaching kits, Kaggle, Colab</p><div class="cost">NPR 0</div></div>
-      <div class="blk anim" style="--d:3"><svg class="ic" viewBox="0 0 44 44"><rect x="6" y="10" width="32" height="24" rx="5" fill="none" stroke="#a3daf3" stroke-width="3"/><path d="M13 22h18M22 16v12" stroke="#a3daf3" stroke-width="3" stroke-linecap="round"/></svg><h3>Shared AI API pool</h3><p>One college account, one capped key per project; cheap models by default</p><div class="cost">≈ $1,050–1,200 / yr</div></div>
-      <div class="blk anim" style="--d:4"><svg class="ic" viewBox="0 0 44 44"><path d="M12 30a8 8 0 0 1 1-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z" fill="none" stroke="#a3daf3" stroke-width="3" stroke-linejoin="round"/></svg><h3>Rented cloud GPU</h3><p>Prepaid account for deep learning and larger fine-tuning, only when needed</p><div class="cost">≈ $800–1,130 / yr</div></div>
-      <div class="blk anim" style="--d:5" ><svg class="ic" viewBox="0 0 44 44"><rect x="8" y="6" width="28" height="32" rx="4" fill="none" stroke="#fabb00" stroke-width="3"/><path d="M14 14h16M14 20h16M14 26h8" stroke="#fabb00" stroke-width="3" stroke-linecap="round"/></svg><h3>Campus GPU workstation</h3><p>Build A (16 GB GPU): lab teaching, image generation, local AI model, private data</p><div class="cost">≈ NPR 8.9–9.6 lakh once</div></div>
-      <div class="blk anim" style="--d:6"><svg class="ic" viewBox="0 0 44 44"><circle cx="11" cy="22" r="5" fill="none" stroke="#a3daf3" stroke-width="3"/><circle cx="33" cy="12" r="5" fill="none" stroke="#a3daf3" stroke-width="3"/><circle cx="33" cy="32" r="5" fill="none" stroke="#a3daf3" stroke-width="3"/><path d="M16 20l12-6M16 24l12 6" stroke="#a3daf3" stroke-width="3"/></svg><h3>Automation server</h3><p>Workflow automation (n8n) on King's existing servers; no GPU needed</p><div class="cost">NPR 0 new hardware</div></div>
-    </div>
-    <div class="hub anim" style="--d:7"><span>Yearly running cost (API pool + cloud GPU)</span><span><b>≈ NPR 2.7–3.5 lakh</b> &nbsp;($1,850–2,330)</span></div>
-  </div>
-  <p class="src">Prices checked Dec 2026; NPR at 148.4 per USD. Paid through the college's IT prepaid card (bank to confirm).</p>
-</section>
-
-<!-- 9 -->
-<section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Inside the college</p>
-  <h2 class="anim" style="--d:1">A campus AI model and simple automations, with a person approving every output</h2>
-  <div class="body">
-    <div class="inside">
-      <div class="core anim" style="--d:2">
-        <h3>Campus AI model</h3>
-        <ul>
-          <li><b>Runs on the campus workstation:</b> student and staff data never leave King's</li>
-          <li><b>Sized for 60–70 users at once,</b> confirmed with a load test before any upgrade</li>
-          <li><b>Used for</b> course tutors that give hints, staff drafting, and student apps</li>
-          <li><b>Student interns run it:</b> in-house learning, with a stipend set by the college</li>
-        </ul>
-      </div>
-      <div class="flows">
-        <div class="flowhead anim" style="--d:3"><span>Department</span><span>Routine task</span><span>AI does</span><span>Person approves</span></div>
-        <div class="flow anim" style="--d:4"><div class="dept">Admissions</div><div class="step">Repeated enquiries</div><div class="step">Drafts answers from approved FAQs</div><div class="step ok">Officer reviews and sends</div></div>
-        <div class="flow anim" style="--d:5"><div class="dept">Academic</div><div class="step">Attendance and grade reports from Excel and Moodle</div><div class="step">Combines sheets, drafts the summary</div><div class="step ok">Coordinator checks and signs off</div></div>
-        <div class="flow anim" style="--d:6"><div class="dept">HR</div><div class="step">Onboarding and leave paperwork</div><div class="step">Prepares documents and reminders</div><div class="step ok">HR approves</div></div>
-        <div class="flow anim" style="--d:7"><div class="dept">Research</div><div class="step">Literature and report preparation</div><div class="step">Summarises sources, formats drafts</div><div class="step ok">Researcher verifies</div></div>
+    <div class="two">
+      <table class="tbl anim" style="--d:2">
+        <thead><tr><th>Component</th><th>Specification</th><th>Qty</th><th style="text-align:right">Cost (USD)</th></tr></thead>
+        <tbody>
+          <tr><td>GPU</td><td>NVIDIA RTX 5070 Ti, 16 GB</td><td>1</td><td class="num">1,260–1,340</td></tr>
+          <tr><td>CPU</td><td>AMD Ryzen 9 9950X (16 cores) + X870 board</td><td>1</td><td class="num">≈ 800</td></tr>
+          <tr><td>RAM</td><td>64 GB DDR5 (2 × 32 GB)</td><td>1 kit</td><td class="num">860–900</td></tr>
+          <tr><td>Storage</td><td>2 TB + 4 TB NVMe SSD</td><td>2</td><td class="num">≈ 980</td></tr>
+          <tr><td>Network</td><td>Onboard 2.5 GbE (10 GbE card later)</td><td>—</td><td class="num">0–120</td></tr>
+          <tr><td>Power and cooling</td><td>3 kVA online UPS (NPR 99,000), 1000 W PSU, airflow case and cooler</td><td>1 set</td><td class="num">1,100–1,140</td></tr>
+          <tr class="total"><td>Total</td><td>US price ≈ $5,000–5,300 · landed in Nepal with duty and VAT</td><td></td><td class="num">≈ NPR 8.9–9.6 lakh</td></tr>
+        </tbody>
+      </table>
+      <div class="side">
+        <div class="box anim" style="--d:3"><b class="h">MAJOR BENEFITS</b><ul><li>Always on, no per-hour bills</li><li>Student and research data stay on campus</li><li>Not limited by international card caps</li><li>Hands-on infrastructure learning for interns</li></ul></div>
+        <div class="box anim" style="--d:4"><b class="h">MINIMUM WORK WE CAN DO</b><ul><li>Course deep learning (CNNs, transformers)</li><li>Fine-tune 7B LLMs (QLoRA; up to 14B, tight)</li><li>Image generation with diffusion models</li><li>Run a 7–14B campus AI model for a class</li></ul></div>
       </div>
     </div>
   </div>
-  <p class="src">Candidate workflows, to be confirmed with each department. First step: bring scattered Excel records into one place.</p>
+  <p class="src">US street prices checked Dec 2026; landed = ×1.19 (5% duty + 13% VAT, to confirm with a customs agent). Phase 2 upgrade: 96 GB workstation, NPR 35–44 lakh.</p>
 </section>
 
-<!-- 10 -->
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 3 · Low-cost token and VM resources</p>
+  <h2 class="anim" style="--d:1">Free tiers first, then cheap pay-per-use GPUs and AI models</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:150px">Provider</th><th>Specification</th><th>Token or hour limit</th><th>Cost</th><th>Minimum-level work</th><th>Mid-level work</th></tr></thead>
+      <tbody>
+        <tr><td>Kaggle</td><td>2 × T4 or P100 GPU notebooks</td><td>~30 GPU-hours a week; 12-hour sessions</td><td>Free</td><td>Course deep learning</td><td>Small fine-tunes</td></tr>
+        <tr><td>Google Colab</td><td>T4 GPU notebooks (free tier)</td><td>12-hour sessions; GPU not guaranteed</td><td>Free; paid tiers exist</td><td>Notebooks and coursework</td><td>Short experiments</td></tr>
+        <tr><td>AWS</td><td>L4 and T4 GPU instances</td><td>Pay per hour</td><td>$0.81/h (L4), $0.53/h (T4)</td><td>Cloud labs via AWS Academy</td><td>Research on AWS credits</td></tr>
+        <tr><td>Chinese low-cost providers</td><td>DeepSeek V4.1 Flash, Qwen-flash, GLM-4.7-Flash APIs</td><td>Per million tokens</td><td>$0.05–0.30 in / $0.40–1.20 out; GLM Flash free</td><td>Chatbot prototypes</td><td>Agents, at volume <span class="sub">non-sensitive data only: stored in China</span></td></tr>
+        <tr><td>Others</td><td>RunPod and Vast.ai GPUs; OpenRouter gateway (Claude Haiku, Gemini Flash-Lite)</td><td>Prepaid; per hour or per token</td><td>L4 $0.33–0.44/h; A100 $0.84–1.19/h; Haiku $0.10 / $0.50 per M tokens</td><td>Student app: ~$5 per project</td><td>14B+ fine-tuning on A100</td></tr>
+      </tbody>
+    </table>
+    <p class="note anim" style="--d:3"><b>Our mix:</b> free tiers for coursework · one prepaid GPU account ≈ $800–1,130 a year · shared API pool with a capped key per project ≈ $1,050–1,200 a year · <b>also in Nepal:</b> a local GPU cloud billing in NPR (DataHub / YetiCloud.AI), quote to request.</p>
+  </div>
+  <p class="src">Prices and limits checked Dec 2026. Kaggle's weekly quota is not officially published. Paid via the college's IT prepaid card (bank to confirm); never crypto.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 3 · Educational packages</p>
+  <h2 class="anim" style="--d:1">Free academic programs we can apply for now</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:120px">Program</th><th>Benefit</th><th>Eligibility</th><th style="width:110px">Cost</th><th>How to apply</th></tr></thead>
+      <tbody>
+        <tr><td>NVIDIA</td><td>Deep Learning Institute teaching kits (generative AI, deep learning) and free online course codes for students</td><td>Verified teaching faculty <span class="sub">Academic GPU grant needs a PhD-granting university: not eligible</span></td><td>Free</td><td>Join the NVIDIA Developer Program, then the teaching-kit page</td></tr>
+        <tr><td>AWS</td><td>AWS Academy courses (cloud, ML, generative AI); exam vouchers, 100% for educators and 50% for students; research credits</td><td>Institutions; no Nepal exclusion found; learners 18+</td><td>Free</td><td>AWS Academy member application; research credits by proposal</td></tr>
+        <tr><td>Google</td><td>Gemini for Education and NotebookLM for every student and staff member; Career Certificates scholarship in Nepal (12 certificates)</td><td>Google Workspace for Education edition; scholarship through Nepal partners <span class="sub">Google Cloud credits exclude Nepal</span></td><td>Free <span class="sub">Gemini inside Gmail/Docs is a paid add-on</span></td><td>Confirm our Workspace edition; convert to Education Fundamentals if needed</td></tr>
+        <tr><td>Others</td><td>GitHub Education (Copilot for students and teachers); Microsoft Learn for Educators; Tableau for Teaching; Anthropic AI Fluency courses</td><td>Institutional email; faculty verification</td><td>Free</td><td>Online, per program; faculty sign up individually</td></tr>
+      </tbody>
+    </table>
+    <p class="note anim" style="--d:3"><b>Before applying:</b> one evidence pack (UGC accreditation, Ministry approval, Westcliff affiliation letter) · confirm King's legal status (some programs exclude for-profit institutions) · a working institutional email for every student and faculty member.</p>
+  </div>
+  <p class="src">Program terms checked Dec 2026; they change often.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 4 · Resource sharing and partnerships</p>
+  <h2 class="anim" style="--d:1">Partners: expertise and exposure now, computing later</h2>
+  <div class="body">
+    <div class="tables2">
+      <div class="anim" style="--d:2"><h3>Madan Bhandari University (partnership model)</h3>
+      <table class="tbl">
+        <thead><tr><th style="width:150px">Available resource</th><th>How King's will use it</th><th>King's contribution</th><th style="width:170px">Responsible person</th></tr></thead>
+        <tbody>
+          <tr><td>Faculty expertise</td><td>Guest lectures; co-supervision of MSAI theses; pathway to their MAS and PhD programs (AI, Data Science)</td><td rowspan="3">Kathmandu venue for workshops; student pipeline; business and industry links; co-hosted events</td><td rowspan="3">AI Center lead (to be assigned)</td></tr>
+          <tr><td>Labs</td><td>Joint workshops in their Digital Technology lab; AI lab is planned</td></tr>
+          <tr><td>Computing</td><td>Shared compute once their AI lab exists (no GPU capacity published yet)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="anim" style="--d:3"><h3>IIT Madras exposure for students</h3>
+      <table class="tbl">
+        <thead><tr><th style="width:150px">Area</th><th>What we can do at IIT Madras</th><th>What we can set up at King's</th><th style="width:170px">Expected outcome</th></tr></thead>
+        <tbody>
+          <tr><td>Knowledge sharing</td><td>NPTEL courses and the online BS in Data Science, open to Nepal</td><td>Credit-supplement scheme for selected students</td><td>Certified students</td></tr>
+          <tr><td>Skill gaining</td><td>Summer Fellowship (stipend); Shaastra contests; associate researcher roles for faculty</td><td>Competition teams; faculty research links</td><td>Visible achievements</td></tr>
+          <tr><td>Lab components</td><td>Ideas from the Wadhwani School of Data Science and AI and the Robert Bosch Centre</td><td>Apply to the King's GPU lab design</td><td>A lab built on proven practice</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="note anim" style="--d:4"><b>Also:</b> NAAMII (2023 AI-education MoU to revive) · DataHub / YetiCloud.AI (GPU cloud in NPR) · Fusemachines and Leapfrog (internships, mentoring).</p>
+  </div>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part B · AI institutional readiness · Why resources need rules</p>
+  <h2 class="anim" style="--d:1">Guided AI helps learning. Unguided AI quietly harms it.</h2>
+  <p class="lead anim" style="--d:2">Randomized trial, about 1,000 students: change in scores compared with students who had no AI.</p>
+  <div class="body">
+    <div class="bars">
+      <div class="lab anim" style="--d:3">Practice work<small>unrestricted ChatGPT-style AI</small></div>
+      <div class="track"><div class="zero"></div><div class="bar pos grow" style="--d:3;width:18%"></div><span class="val" style="left:calc(22% + 18% + 10px)">+48%</span></div>
+      <div class="lab anim" style="--d:4">Practice work<small>AI tutor that gives hints, not answers</small></div>
+      <div class="track"><div class="zero"></div><div class="bar pos grow" style="--d:4;width:47%"></div><span class="val" style="left:calc(22% + 47% + 10px)">+127%</span></div>
+      <div class="lab anim" style="--d:5">Later exam, no AI allowed<small>unrestricted ChatGPT-style AI</small></div>
+      <div class="track"><div class="zero"></div><div class="bar neg grow" style="--d:5;width:6.3%"></div><span class="val" style="right:calc(78% + 6.3% + 10px);color:var(--pink)">−17%</span></div>
+      <div class="lab anim" style="--d:6">Later exam, no AI allowed<small>AI tutor that gives hints</small></div>
+      <div class="track"><div class="zero"></div><span class="val" style="left:calc(22% + 12px)">about the same as no AI</span></div>
+    </div>
+    <div class="take">
+      <div class="anim" style="--d:7"><b>So:</b> provide AI tools, but set up the way they are used: tutor-style tools, clear rules, and assessments that check real understanding.</div>
+      <div class="bad anim" style="--d:8"><b>AI detectors are not the answer:</b> they wrongly flagged 61% of essays by non-native English writers.</div>
+    </div>
+  </div>
+  <p class="src">Sources: Bastani et al. 2025, PNAS; Liang et al. 2023, Patterns.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 5 · Student readiness: ethical and responsible use</p>
+  <h2 class="anim" style="--d:1">Where students may use AI, where not, and on what conditions</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:170px">Activity</th><th>Use AI</th><th>Do not use AI</th><th>Conditions</th></tr></thead>
+      <tbody>
+        <tr><td>Classroom learning</td><td>Explaining concepts, practice questions, brainstorming</td><td class="no">Uploading classmates' work or course materials to public tools</td><td>Instructor-led activities; approved tools only</td></tr>
+        <tr><td>Assignments</td><td>Brainstorming, outlining, grammar feedback that does not rewrite</td><td class="no">Submitting AI-written work as your own; AI rewriting; invented sources</td><td>Only where the course allows; disclosure statement; keep drafts</td></tr>
+        <tr><td>Group and case work</td><td>Brainstorming and research support</td><td class="no">One member submitting AI-generated sections for the group</td><td>Team states who used AI and how; de-identified data only</td></tr>
+        <tr><td>Examinations</td><td>Only when the exam is designed for AI</td><td class="no">Any unauthorised AI tool</td><td>Accessibility accommodations; short oral checks</td></tr>
+        <tr><td>Research</td><td>Literature search, coding help, copy-editing with acknowledgement</td><td class="no">AI drafting the substance; fabricating data</td><td>Supervisor agreement; tools disclosed in methods; ethics approval before participant data</td></tr>
+      </tbody>
+    </table>
+    <p class="note anim" style="--d:3"><b>Within Westcliff's rules:</b> no AI without instructor permission · disclosure always required · a detector score is never the only evidence: talk to the student, check drafts, hold a short viva.</p>
+  </div>
+  <p class="src">Synthesised from Westcliff University policy (2026–27 handbook and catalog) and university benchmarks.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 5 · International practices</p>
+  <h2 class="anim" style="--d:1">What other universities do, and what King's can borrow</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:230px">Institution</th><th>Practice</th><th>Benefit gained</th><th>Lesson for King's</th></tr></thead>
+      <tbody>
+        <tr><td>University of Sydney, Australia</td><td>"Two lanes": supervised checks (in class, viva) plus open tasks where AI use is taught</td><td>Every learning outcome assured without banning AI</td><td>Each course gets at least one supervised check per key outcome</td></tr>
+        <tr><td>Auckland Business School, New Zealand</td><td>7-minute interactive orals on coursework, run for 200+ students</td><td>Fairer grades; students saw it as job-relevant</td><td>Short vivas scale: start with high-weight assignments</td></tr>
+        <tr><td>Higher Education Commission, Pakistan</td><td>National framework: 12-month review of major assessments; detection alone is not evidence</td><td>Consistency across a whole system in our region</td><td>Use as our policy template, with stricter rules in first year</td></tr>
+        <tr><td>University of Cape Town, South Africa</td><td>Switched off AI detection; process-focused assessment, AI-use reflection, staff training</td><td>No unfair accusations; effort moved to design</td><td>Spend on faculty redesign time, not detector licences</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">Sources: University of Sydney; Richter &amp; Dodd 2025; HEC Pakistan 2026 framework; University of Cape Town 2025.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 6 · Faculty AI literacy</p>
+  <h2 class="anim" style="--d:1">AI across the teaching cycle: tools, good use, and what faculty get</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:200px">Teaching step</th><th style="width:190px">Suggested AI tools</th><th>How to use effectively</th><th>Expected output</th></tr></thead>
+      <tbody>
+        <tr><td>Design a session, lesson and assignment</td><td>Gemini, NotebookLM</td><td>Draft from the course learning outcomes; faculty edits; set the AI-use level for each task</td><td>Lesson plan and brief with clear AI rules</td></tr>
+        <tr><td>Develop content for class</td><td>NotebookLM, Gemini</td><td>Generate examples from your own sources; check every fact</td><td>Notes, slides, Nepal-specific examples</td></tr>
+        <tr><td>Develop group work, case work and assignments</td><td>Gemini; AI-use levels scale</td><td>Tasks that need local data, drafts and a short oral check</td><td>Authentic cases; rubrics that reward reasoning</td></tr>
+        <tr><td>Execute the plan in the session</td><td>Campus AI tutor (hints, not answers)</td><td>Students attempt first, then use the tutor; critique AI output together</td><td>Visible understanding in class</td></tr>
+        <tr><td>Evaluation</td><td>Gemini with Sheets; Moodle</td><td>AI drafts feedback, faculty decides grades; viva for high-weight work</td><td>Faster feedback; grades that reflect learning</td></tr>
+        <tr><td>Analytics and reporting to senior authorities</td><td>Sheets with Gemini; Looker Studio (free)</td><td>Combine Moodle and Excel data; AI drafts the summary; faculty checks</td><td>Course reports; early-warning list of students</td></tr>
+      </tbody>
+    </table>
+    <p class="note anim" style="--d:3"><b>Training path:</b> AI-aware → AI-proficient → AI-integrative, with faculty AI champions · free courses: Anthropic AI Fluency, Microsoft Learn for Educators, NVIDIA teaching kits.</p>
+  </div>
+  <p class="src">Proposed; to be refined with faculty in Phase 3.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 7 · AI agents and workflow automation</p>
+  <h2 class="anim" style="--d:1">Routine work automated, with a person approving every output</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:150px">Department</th><th>Routine tasks</th><th>AI agent workflow</th><th style="width:150px">Tools</th><th style="width:150px">Human approval</th><th>Institutional benefit</th></tr></thead>
+      <tbody>
+        <tr><td>HR</td><td>Onboarding and leave paperwork</td><td>Prepares documents, sends reminders</td><td>n8n + campus model</td><td>HR officer</td><td>Fewer manual steps</td></tr>
+        <tr><td>Admission</td><td>Repeated enquiries</td><td>Drafts answers from approved FAQs</td><td>n8n + Gemini</td><td>Admissions officer sends</td><td>Faster, consistent replies</td></tr>
+        <tr><td>Academic</td><td>Attendance and grade reports from Excel and Moodle</td><td>Combines sheets, drafts the summary</td><td>n8n + Sheets</td><td>Program coordinator</td><td>Reports in hours, not days</td></tr>
+        <tr><td>Innovation Kitchen</td><td>Startup idea intake and mentor matching</td><td>Summarises pitches, suggests mentors, books meetings</td><td>n8n + campus model</td><td>Team lead</td><td>More ideas reviewed</td></tr>
+        <tr><td>Research</td><td>Literature and report preparation</td><td>Summarises sources, formats drafts</td><td>NotebookLM; campus model</td><td>Researcher verifies</td><td>More time for analysis</td></tr>
+        <tr><td>Others</td><td>Marketing posts and event notices</td><td>Drafts posts and notices</td><td>Gemini</td><td>Marketing lead</td><td>Steady outreach</td></tr>
+      </tbody>
+    </table>
+    <p class="note anim" style="--d:3"><b>Runs on King's existing servers</b> (n8n needs 2–4 CPU cores and 4–8 GB RAM, no GPU) · personal data stays on the campus model · first step: bring scattered Excel records into one place.</p>
+  </div>
+  <p class="src">Candidate workflows, to be confirmed with each department.</p>
+</section>
+
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Costs by phase</p>
@@ -439,7 +556,6 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
   <p class="src">Prices checked Dec 2026 and rising with a global memory shortage; import duty (5% + 13% VAT) to be confirmed by a customs agent. Two written quotes before any purchase.</p>
 </section>
 
-<!-- 11 -->
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">The ask</p>
