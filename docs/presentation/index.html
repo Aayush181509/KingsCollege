@@ -11,12 +11,12 @@
 /* VOICE: calm, institutional, evidence-first; one idea per slide.
    IDEA: an atlas plate: each slide a clean chart printed on deep-sea paper.
    PICTURE: one custom infographic per slide (pyramid, grid, ladder, flow, phases).
-   COLOUR and TYPE: deep sea #0a2540 ground, sky #8fd3ff, white, signal pink #ff5c8a; Hanken Grotesk.
+   COLOUR and TYPE: deep navy ground with King's College brand stripes (#356fb0, #00a0e1, #a3daf3, #fabb00, #ee8220); Hanken Grotesk.
    LAYOUT: 16:9 stage scaled to the window; title top-left, graphic fills the rest. */
 :root {
-  --sea: #0a2540; --sea-2: #0f3157; --sea-3: #163f6d; --line: rgba(143,211,255,0.22);
-  --sky: #8fd3ff; --ink: #ffffff; --muted: #a9c3dc; --pink: #ff5c8a;
-  --t1: #2b5d8f; --t2: #3f7fbc; --t3: #5fa7e0; --t4: #8fd3ff;
+  --sea: #0a2540; --sea-2: #0f3157; --sea-3: #163f6d; --line: rgba(163,218,243,0.22);
+  --sky: #a3daf3; --ink: #ffffff; --muted: #a9c3dc; --pink: #ee8220; --gold: #fabb00; --cyan: #00a0e1; --blue: #356fb0;
+  --t1: #356fb0; --t2: #00a0e1; --t3: #a3daf3; --t4: #fabb00;
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; height: 100%; background: #06182b; overflow: hidden; }
@@ -43,11 +43,14 @@ h2 { font-size: 36px; line-height: 1.08; margin: 0 0 8px; font-weight: 600; lett
 @media (prefers-reduced-motion: reduce) { .anim, .grow { transition: none !important; opacity: 1 !important; transform: none !important; } }
 
 /* title */
-.s-title { background: radial-gradient(1200px 700px at 85% 110%, #164a7e 0%, var(--sea) 60%); justify-content: center; }
-.s-title h1 { font-size: 64px; font-weight: 300; max-width: 900px; }
+.s-title { background: radial-gradient(1100px 700px at 90% 110%, #163f6d 0%, var(--sea) 60%); justify-content: center; }
+.s-title .brand { position: absolute; left: 72px; top: 48px; height: 100px; }
+.s-title .kicker { margin-top: 90px; }
+.stripes { position: absolute; right: -40px; top: 0; height: 720px; width: 560px; }
+.mark { position: absolute; right: 72px; top: 50px; height: 40px; opacity: .95; }
+.s-title h1 { font-size: 60px; font-weight: 300; max-width: 700px; }
 .s-title h1 b { font-weight: 700; color: var(--sky); }
-.s-title .lead { font-size: 22px; }
-.orbit { position: absolute; right: 60px; top: 90px; width: 420px; height: 420px; }
+.s-title .lead { font-size: 21px; max-width: 640px; }
 
 /* tiles */
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 8px; }
@@ -72,7 +75,7 @@ h2 { font-size: 36px; line-height: 1.08; margin: 0 0 8px; font-weight: 600; lett
 .bar + .val { position: absolute; top: 4px; font-size: 18px; font-weight: 700; }
 .take { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .take div { background: rgba(143,211,255,0.10); border: 1px solid rgba(143,211,255,0.35); border-radius: 12px; padding: 16px 20px; font-size: 18px; line-height: 1.4; }
-.take div.bad { background: rgba(255,92,138,0.10); border-color: rgba(255,92,138,0.45); }
+.take div.bad { background: rgba(238,130,32,0.12); border-color: rgba(238,130,32,0.5); }
 
 /* pyramid (slide 4) */
 .pyr { display: grid; grid-template-columns: 560px 1fr; gap: 40px; align-items: center; height: 100%; }
@@ -88,7 +91,7 @@ table.map { width: 100%; border-collapse: separate; border-spacing: 6px; table-l
 table.map th { font-size: 15px; font-weight: 600; text-align: left; padding: 4px 10px; color: var(--muted); }
 table.map th.row { width: 96px; color: var(--ink); font-size: 22px; font-weight: 700; vertical-align: middle; }
 table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-height: 1.3; vertical-align: top; height: 92px; }
-.c1 { background: rgba(43,93,143,.55); } .c2 { background: rgba(63,127,188,.55); } .c3 { background: rgba(95,167,224,.42); } .c4 { background: rgba(143,211,255,.32); }
+.c1 { background: rgba(53,111,176,.45); } .c2 { background: rgba(0,160,225,.30); } .c3 { background: rgba(163,218,243,.22); } .c4 { background: rgba(250,187,0,.20); }
 
 /* needs (slide 6) */
 .needs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; height: 100%; }
@@ -135,7 +138,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 .flow { display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 10px; align-items: stretch; }
 .flow .dept { font-size: 18px; font-weight: 700; align-self: center; }
 .step { background: var(--sea-2); border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-height: 1.3; position: relative; }
-.step.ok { background: rgba(255,92,138,0.14); border: 1px solid rgba(255,92,138,0.45); }
+.step.ok { background: rgba(238,130,32,0.14); border: 1px solid rgba(238,130,32,0.5); }
 .step.ok::before { content: "✓ "; color: var(--pink); font-weight: 700; }
 .flowhead { display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
 
@@ -145,7 +148,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 .ph.two { background: transparent; border: 2px dashed var(--line); }
 .ph h3 { margin: 0 0 4px; font-size: 24px; }
 .ph .when { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
-.ph .big { font-size: 40px; font-weight: 700; color: var(--sky); line-height: 1; }
+.ph .big { font-size: 40px; font-weight: 700; color: var(--gold); line-height: 1; }
 .ph .big small { font-size: 18px; font-weight: 500; color: var(--ink); }
 .ph ul { margin: 14px 0 0; padding-left: 20px; }
 .ph li { font-size: 15.5px; line-height: 1.4; margin-bottom: 5px; }
@@ -158,7 +161,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 .ask { display: grid; grid-template-columns: 470px 1fr; gap: 40px; }
 .asks { display: grid; gap: 12px; }
 .askit { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; background: var(--sea-2); border-radius: 12px; padding: 14px 16px; }
-.askit .no { width: 34px; height: 34px; border-radius: 50%; background: var(--sky); color: var(--sea); display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+.askit .no { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--sea); display: grid; place-items: center; font-weight: 700; font-size: 17px; }
 .askit b { font-size: 17.5px; display: block; }
 .askit span { font-size: 14.5px; color: var(--muted); line-height: 1.35; }
 .time { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
@@ -194,22 +197,22 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 1 -->
 <section class="slide s-title">
-  <svg class="orbit anim" style="--d:2" viewBox="0 0 420 420" aria-hidden="true">
-    <circle cx="210" cy="210" r="196" fill="none" stroke="rgba(143,211,255,.18)" stroke-width="2"/>
-    <circle cx="210" cy="210" r="146" fill="none" stroke="rgba(143,211,255,.26)" stroke-width="2"/>
-    <circle cx="210" cy="210" r="96" fill="none" stroke="rgba(143,211,255,.36)" stroke-width="2"/>
-    <circle cx="210" cy="210" r="46" fill="#8fd3ff"/>
-    <circle cx="356" cy="210" r="12" fill="#8fd3ff"/><circle cx="210" cy="14" r="9" fill="#ff5c8a"/>
-    <circle cx="96" cy="306" r="10" fill="#5fa7e0"/><circle cx="118" cy="140" r="7" fill="#8fd3ff"/>
-    <text x="210" y="216" text-anchor="middle" font-size="18" font-weight="700" fill="#0a2540">AI</text>
+  <img class="brand anim" style="--d:0" src="assets/kingslogo1.png" alt="King's College">
+  <svg class="stripes" viewBox="0 0 560 720" aria-hidden="true">
+    <polygon class="anim" style="--d:1" points="560,40 560,140 120,260 120,160" fill="#fabb00"/>
+    <polygon class="anim" style="--d:2" points="560,190 560,290 300,360 300,260" fill="#ee8220"/>
+    <polygon class="anim" style="--d:3" points="120,250 560,370 560,470 120,350" fill="#a3daf3"/>
+    <polygon class="anim" style="--d:4" points="120,400 560,520 560,620 120,500" fill="#00a0e1"/>
+    <polygon class="anim" style="--d:5" points="120,550 560,670 560,770 120,650" fill="#356fb0"/>
   </svg>
-  <p class="kicker anim" style="--d:0">King's College AI Center · Proposal to College Administration · December 2026</p>
+  <p class="kicker anim" style="--d:1">King's College AI Center · Proposal to College Administration · December 2026</p>
   <h1 class="anim" style="--d:1">AI resources for King's College: <b>what our programs need, and what we ask for</b></h1>
   <p class="lead anim" style="--d:2">Every program now has courses that use AI. This is a phased, low-risk plan to give students and faculty the right tools, computing and rules.</p>
 </section>
 
 <!-- 2 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Where we are today</p>
   <h2 class="anim" style="--d:1">Students already use AI every day, but the college provides almost none of it</h2>
   <div class="body">
@@ -231,6 +234,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 3 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Why resources and rules go together</p>
   <h2 class="anim" style="--d:1">Guided AI helps learning. Unguided AI quietly harms it.</h2>
   <p class="lead anim" style="--d:2">Randomized trial, about 1,000 students: change in scores compared with students who had no AI.</p>
@@ -255,22 +259,23 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 4 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">How we sized the need</p>
   <h2 class="anim" style="--d:1">Four tiers of AI need, from every student to final-year research</h2>
   <div class="body">
     <div class="pyr">
       <svg viewBox="0 0 560 440" class="anim" style="--d:2" role="img" aria-label="Pyramid of four tiers">
-        <polygon points="230,10 330,10 380,110 180,110" fill="#8fd3ff"/>
-        <polygon points="176,118 384,118 434,218 126,218" fill="#5fa7e0"/>
-        <polygon points="122,226 438,226 488,326 72,326" fill="#3f7fbc"/>
-        <polygon points="68,334 492,334 542,434 18,434" fill="#2b5d8f"/>
+        <polygon points="230,10 330,10 380,110 180,110" fill="#fabb00"/>
+        <polygon points="176,118 384,118 434,218 126,218" fill="#a3daf3"/>
+        <polygon points="122,226 438,226 488,326 72,326" fill="#00a0e1"/>
+        <polygon points="68,334 492,334 542,434 18,434" fill="#356fb0"/>
         <text x="280" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#0a2540">4 · Capstone</text>
         <text x="280" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#0a2540">&amp; Industry</text>
         <text x="280" y="92" text-anchor="middle" font-size="13" fill="#0a2540">heaviest compute</text>
         <text x="280" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#0a2540">3 · Specialized</text>
         <text x="280" y="188" text-anchor="middle" font-size="14" fill="#0a2540">GPU + API</text>
-        <text x="280" y="272" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">2 · Core</text>
-        <text x="280" y="296" text-anchor="middle" font-size="14" fill="#fff">CPU or free GPU</text>
+        <text x="280" y="272" text-anchor="middle" font-size="19" font-weight="700" fill="#0a2540">2 · Core</text>
+        <text x="280" y="296" text-anchor="middle" font-size="14" fill="#0a2540">CPU or free GPU</text>
         <text x="280" y="380" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">1 · Foundation</text>
         <text x="280" y="404" text-anchor="middle" font-size="14" fill="#fff">no compute: accounts, skills, rules</text>
       </svg>
@@ -287,6 +292,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 5 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Programs × tiers</p>
   <h2 class="anim" style="--d:1">Every program, business included, has courses in the AI-heavy tiers</h2>
   <div class="body">
@@ -306,6 +312,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 6 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">What each tier needs</p>
   <h2 class="anim" style="--d:1">Most of the need is accounts, skills and rules. Computing is concentrated at the top.</h2>
   <div class="body">
@@ -314,22 +321,22 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
         <div class="row"><b>TOOLS</b>Gemini for Education and NotebookLM (with Google Workspace)</div>
         <div class="row"><b>SKILLS AND RULES</b>AI literacy module; AI-use policy and disclosure, aligned with Westcliff</div>
         <div class="row"><b>PEOPLE</b>Every faculty member at "AI-aware" level</div>
-        <div class="meter">Compute: none<i style="width:6%"></i></div></div>
+        <div class="meter">Compute: none<i style="width:6%;background:var(--t1)"></i></div></div>
       <div class="need anim" style="--d:3;border-color:var(--t2)"><h3>2 · Core</h3>
         <div class="row"><b>TOOLS</b>GitHub Copilot for students; Colab and Kaggle notebooks; Tableau and Power BI</div>
         <div class="row"><b>SKILLS AND RULES</b>Course-level AI rules; assessments with in-class checks</div>
         <div class="row"><b>PEOPLE</b>Faculty at "AI-proficient" level</div>
-        <div class="meter">Compute: CPU or free GPU<i style="width:25%"></i></div></div>
+        <div class="meter">Compute: CPU or free GPU<i style="width:25%;background:var(--t2)"></i></div></div>
       <div class="need anim" style="--d:4;border-color:var(--t3)"><h3>3 · Specialized</h3>
         <div class="row"><b>TOOLS</b>Shared AI API credit pool (about $5 per project); AWS Academy; NVIDIA teaching kits</div>
         <div class="row"><b>COMPUTE</b>Rented cloud GPU hours; the campus GPU workstation; a local AI model</div>
         <div class="row"><b>PEOPLE</b>Student interns running the lab</div>
-        <div class="meter">Compute: GPU + API<i style="width:65%"></i></div></div>
+        <div class="meter">Compute: GPU + API<i style="width:65%;background:var(--t3)"></i></div></div>
       <div class="need anim" style="--d:5;border-color:var(--t4)"><h3>4 · Capstone &amp; Industry</h3>
         <div class="row"><b>TOOLS</b>Reserved GPU time; model fine-tuning; hosting student products on King's servers</div>
         <div class="row"><b>FUNDING</b>Research credits (AWS, Modal); partner programs</div>
         <div class="row"><b>PEOPLE</b>Supervisors plus industry mentors (NAAMII, Fusemachines and others)</div>
-        <div class="meter">Compute: heaviest<i style="width:100%"></i></div></div>
+        <div class="meter">Compute: heaviest<i style="width:100%;background:var(--t4)"></i></div></div>
     </div>
   </div>
   
@@ -337,6 +344,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 7 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">From task to computer</p>
   <h2 class="anim" style="--d:1">Most AI tasks need no GPU. The campus workstation covers the middle; the top needs more.</h2>
   <div class="body">
@@ -357,15 +365,16 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 8 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">How we provide it</p>
   <h2 class="anim" style="--d:1">A hybrid model: use what is free, rent what is occasional, own only what runs every day</h2>
   <div class="body">
     <div class="hyb">
-      <div class="blk anim" style="--d:2"><svg class="ic" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#8fd3ff" stroke-width="3"/><path d="M14 23l6 6 11-13" fill="none" stroke="#8fd3ff" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Free academic programs</h3><p>Gemini for Education, GitHub Education, AWS Academy, NVIDIA teaching kits, Kaggle, Colab</p><div class="cost">NPR 0</div></div>
-      <div class="blk anim" style="--d:3"><svg class="ic" viewBox="0 0 44 44"><rect x="6" y="10" width="32" height="24" rx="5" fill="none" stroke="#8fd3ff" stroke-width="3"/><path d="M13 22h18M22 16v12" stroke="#8fd3ff" stroke-width="3" stroke-linecap="round"/></svg><h3>Shared AI API pool</h3><p>One college account, one capped key per project; cheap models by default</p><div class="cost">≈ $1,050–1,200 / yr</div></div>
-      <div class="blk anim" style="--d:4"><svg class="ic" viewBox="0 0 44 44"><path d="M12 30a8 8 0 0 1 1-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-linejoin="round"/></svg><h3>Rented cloud GPU</h3><p>Prepaid account for deep learning and larger fine-tuning, only when needed</p><div class="cost">≈ $800–1,130 / yr</div></div>
-      <div class="blk anim" style="--d:5" ><svg class="ic" viewBox="0 0 44 44"><rect x="8" y="6" width="28" height="32" rx="4" fill="none" stroke="#ff5c8a" stroke-width="3"/><path d="M14 14h16M14 20h16M14 26h8" stroke="#ff5c8a" stroke-width="3" stroke-linecap="round"/></svg><h3>Campus GPU workstation</h3><p>Build A (16 GB GPU): lab teaching, image generation, local AI model, private data</p><div class="cost">≈ NPR 8.9–9.6 lakh once</div></div>
-      <div class="blk anim" style="--d:6"><svg class="ic" viewBox="0 0 44 44"><circle cx="11" cy="22" r="5" fill="none" stroke="#8fd3ff" stroke-width="3"/><circle cx="33" cy="12" r="5" fill="none" stroke="#8fd3ff" stroke-width="3"/><circle cx="33" cy="32" r="5" fill="none" stroke="#8fd3ff" stroke-width="3"/><path d="M16 20l12-6M16 24l12 6" stroke="#8fd3ff" stroke-width="3"/></svg><h3>Automation server</h3><p>Workflow automation (n8n) on King's existing servers; no GPU needed</p><div class="cost">NPR 0 new hardware</div></div>
+      <div class="blk anim" style="--d:2"><svg class="ic" viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="none" stroke="#a3daf3" stroke-width="3"/><path d="M14 23l6 6 11-13" fill="none" stroke="#a3daf3" stroke-width="3.5" stroke-linecap="round"/></svg><h3>Free academic programs</h3><p>Gemini for Education, GitHub Education, AWS Academy, NVIDIA teaching kits, Kaggle, Colab</p><div class="cost">NPR 0</div></div>
+      <div class="blk anim" style="--d:3"><svg class="ic" viewBox="0 0 44 44"><rect x="6" y="10" width="32" height="24" rx="5" fill="none" stroke="#a3daf3" stroke-width="3"/><path d="M13 22h18M22 16v12" stroke="#a3daf3" stroke-width="3" stroke-linecap="round"/></svg><h3>Shared AI API pool</h3><p>One college account, one capped key per project; cheap models by default</p><div class="cost">≈ $1,050–1,200 / yr</div></div>
+      <div class="blk anim" style="--d:4"><svg class="ic" viewBox="0 0 44 44"><path d="M12 30a8 8 0 0 1 1-16 11 11 0 0 1 21 3 7 7 0 0 1-1 13z" fill="none" stroke="#a3daf3" stroke-width="3" stroke-linejoin="round"/></svg><h3>Rented cloud GPU</h3><p>Prepaid account for deep learning and larger fine-tuning, only when needed</p><div class="cost">≈ $800–1,130 / yr</div></div>
+      <div class="blk anim" style="--d:5" ><svg class="ic" viewBox="0 0 44 44"><rect x="8" y="6" width="28" height="32" rx="4" fill="none" stroke="#fabb00" stroke-width="3"/><path d="M14 14h16M14 20h16M14 26h8" stroke="#fabb00" stroke-width="3" stroke-linecap="round"/></svg><h3>Campus GPU workstation</h3><p>Build A (16 GB GPU): lab teaching, image generation, local AI model, private data</p><div class="cost">≈ NPR 8.9–9.6 lakh once</div></div>
+      <div class="blk anim" style="--d:6"><svg class="ic" viewBox="0 0 44 44"><circle cx="11" cy="22" r="5" fill="none" stroke="#a3daf3" stroke-width="3"/><circle cx="33" cy="12" r="5" fill="none" stroke="#a3daf3" stroke-width="3"/><circle cx="33" cy="32" r="5" fill="none" stroke="#a3daf3" stroke-width="3"/><path d="M16 20l12-6M16 24l12 6" stroke="#a3daf3" stroke-width="3"/></svg><h3>Automation server</h3><p>Workflow automation (n8n) on King's existing servers; no GPU needed</p><div class="cost">NPR 0 new hardware</div></div>
     </div>
     <div class="hub anim" style="--d:7"><span>Yearly running cost (API pool + cloud GPU)</span><span><b>≈ NPR 2.7–3.5 lakh</b> &nbsp;($1,850–2,330)</span></div>
   </div>
@@ -374,6 +383,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 9 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Inside the college</p>
   <h2 class="anim" style="--d:1">A campus AI model and simple automations, with a person approving every output</h2>
   <div class="body">
@@ -401,6 +411,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 10 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Costs by phase</p>
   <h2 class="anim" style="--d:1">Start small and measured; scale only when usage proves the need</h2>
   <div class="body">
@@ -416,7 +427,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
         </ul>
         <div class="rec"><b>Plus ≈ NPR 2.7–3.5 lakh a year</b> for the shared API pool and rented cloud GPU</div>
       </div>
-      <div class="arrow anim" style="--d:3"><svg width="50" height="50" viewBox="0 0 50 50"><path d="M8 25h30M28 13l12 12-12 12" fill="none" stroke="#8fd3ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="arrow anim" style="--d:3"><svg width="50" height="50" viewBox="0 0 50 50"><path d="M8 25h30M28 13l12 12-12 12" fill="none" stroke="#a3daf3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="ph two anim" style="--d:4">
         <h3>Phase 2 · Scale up</h3><div class="when">Only when a trigger is met</div>
         <div class="big">NPR 35–44 lakh <small>one-time</small></div>
@@ -430,6 +441,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <!-- 11 -->
 <section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">The ask</p>
   <h2 class="anim" style="--d:1">Four approvals to start, and what the next 90 days deliver</h2>
   <div class="body">
