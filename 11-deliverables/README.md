@@ -8,7 +8,7 @@ Outputs for stakeholders: the leadership proposal, presentations, the consolidat
 
 | File | Purpose |
 |---|---|
-| [../docs/presentation/index.html](../docs/presentation/index.html) | Stakeholder presentation for College Administration (16 slides in two parts: AI computing resources, then institutional readiness; animated web deck; arrow keys to move, F for full screen). PDF handout beside it |
-| [../docs/index.html](../docs/index.html) | Generated, read-only planning dashboard with charts, served by GitHub Pages. Never edit by hand; run `python3 tools/build_dashboard.py` |
+| [../docs/index.html](../docs/index.html) | Stakeholder presentation for College Administration (16 slides in two parts: AI computing resources, then institutional readiness; animated web deck; arrow keys to move, F for full screen). GitHub Pages home page; PDF handout beside it |
+| [../docs/dashboard/index.html](../docs/dashboard/index.html) | Generated, read-only planning dashboard with charts, served by GitHub Pages at /dashboard/. Never edit by hand; run `python3 tools/build_dashboard.py` |
 
 **Status:** Dashboard in place (2026-12-11). Proposal and presentations produced in Phase 6.

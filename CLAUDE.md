@@ -26,4 +26,4 @@ This repository holds the planning, research and documentation for a proposed AI
 7. **No real-person details beyond roles.** Refer to people by role (e.g., "Academic Director") unless the user supplies names for a specific document.
 8. **Evidence over opinion.** Recommendations cite the literature, benchmarks or discovery findings they rest on.
 9. **Assessment before detection.** The project favors assessment redesign over AI-detection software. Do not recommend detectors as a primary control.
-10. **Rebuild the dashboard after changes.** `docs/index.html` (the GitHub Pages site) is generated from the Markdown by `tools/build_dashboard.py`. Never edit it by hand. Tables marked `<!-- dashboard:name -->` feed the charts; keep their column headers unchanged.
+10. **Rebuild the dashboard after changes.** `docs/dashboard/index.html` (served by GitHub Pages at /dashboard/) is generated from the Markdown by `tools/build_dashboard.py`. Never edit it by hand. The GitHub Pages home page, `docs/index.html`, is the stakeholder presentation. Tables marked `<!-- dashboard:name -->` feed the charts; keep their column headers unchanged.

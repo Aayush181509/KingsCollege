@@ -23,7 +23,8 @@ Planning workspace for a proposed AI Center at King's College, Nepal. The Center
 | AI agents and workflow automation | [09-automation/](09-automation/) |
 | Phases, budget, KPIs | [10-roadmap/](10-roadmap/) |
 | Proposals and presentations | [11-deliverables/](11-deliverables/) |
-| Visual dashboard (generated, read-only) | [docs/index.html](docs/index.html) (served by GitHub Pages from `/docs`). Rebuild with `python3 tools/build_dashboard.py` |
+| Stakeholder presentation (GitHub Pages home page) | [docs/index.html](docs/index.html), PDF handout [docs/AI-resources-Kings-College.pdf](docs/AI-resources-Kings-College.pdf) |
+| Visual dashboard (generated, read-only) | [docs/dashboard/index.html](docs/dashboard/index.html) (GitHub Pages: `/dashboard/`). Rebuild with `python3 tools/build_dashboard.py` |
 | Baseline input documents | [references/](references/) |
 
 ## Plan components
