@@ -15,4 +15,10 @@
 
 **Evidence:** [../01-evidence/literature/ai-learning-and-assessment.md](../01-evidence/literature/ai-learning-and-assessment.md)
 
-**Status:** Evidence gathered (2026-12-11). Design not started.
+**Files**
+
+| File | Purpose |
+|---|---|
+| [free-courses-and-certification-pathway.md](free-courses-and-certification-pathway.md) | Proposed 20-module Bachelor's AI training pathway and curated free certified courses (DeepLearning.AI, WQU Labs, NVIDIA, Anthropic, Hugging Face, Kaggle, AWS, IBM) |
+
+**Status:** Draft 20-module training pathway added (2026-12-16); pending baseline and academic approval.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI resources for King's College</title>
-<meta name="claude:search" content="A 16-slide presentation for college administration on the AI resources a college needs. Part A covers computing needs by level, a minimum GPU lab, low-cost providers, education programs and partnerships; Part B covers student AI-use rules, faculty AI literacy and automation; it ends with a phased budget in Nepali rupees with the approval being asked for. Navy slides with light-blue charts and gentle build-in animations; arrow keys move between slides.">
+<meta name="claude:search" content="A 18-slide presentation for college administration on the AI resources a college needs. Part A covers computing needs by level, a physical GPU tier ladder, separate cloud GPU and CPU VPS servers, an API keys comparison (Gemini, Claude, GPT, Nemotron, Llama, Qwen, DeepSeek, Kimi K3), education programs and partnerships; Part B covers student AI-use rules, a 20-module Bachelor's AI training & free certification pathway, faculty AI literacy and automation; it ends with phased GPU options in Nepali rupees with the approval being asked for. Navy slides with light-blue charts and gentle build-in animations; arrow keys move between slides.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -142,19 +142,27 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 .step.ok::before { content: "✓ "; color: var(--pink); font-weight: 700; }
 .flowhead { display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
 
-/* phases (slide 10) */
+/* phases (slide 15) */
 .phases { display: grid; grid-template-columns: 1fr 70px 1fr; gap: 0; align-items: stretch; margin-top: 18px; }
-.ph { background: var(--sea-2); border-radius: 16px; padding: 22px 24px; border: 1px solid var(--line); }
+.phases.three { grid-template-columns: 1fr 34px 1fr 34px 1fr; margin-top: 10px; }
+.ph { background: var(--sea-2); border-radius: 16px; padding: 22px 24px; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.phases.three .ph { padding: 18px 18px; }
 .ph.two { background: transparent; border: 2px dashed var(--line); }
 .ph h3 { margin: 0 0 4px; font-size: 24px; }
+.phases.three .ph h3 { font-size: 21px; }
 .ph .when { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
-.ph .big { font-size: 40px; font-weight: 700; color: var(--gold); line-height: 1; }
+.phases.three .ph .when { font-size: 14px; margin-bottom: 10px; }
+.ph .big { font-size: 40px; font-weight: 700; color: var(--gold); line-height: 1.05; }
+.phases.three .ph .big { font-size: 27px; }
 .ph .big small { font-size: 18px; font-weight: 500; color: var(--ink); }
+.phases.three .ph .big small { font-size: 14px; }
 .ph ul { margin: 14px 0 0; padding-left: 20px; }
+.phases.three .ph ul { margin: 10px 0 0; padding-left: 18px; }
 .ph li { font-size: 15.5px; line-height: 1.4; margin-bottom: 5px; }
-.ph .rec { margin-top: 12px; font-size: 15.5px; border-top: 1px solid var(--line); padding-top: 12px; }
+.phases.three .ph li { font-size: 13.8px; line-height: 1.35; margin-bottom: 4px; }
+.ph .rec { margin-top: auto; padding-top: 12px; font-size: 14.5px; border-top: 1px solid var(--line); }
 .arrow { display: grid; place-items: center; }
-.trig { margin-top: 14px; font-size: 15px; color: var(--muted); line-height: 1.45; }
+.trig { margin-top: auto; padding-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.38; border-top: 1px solid var(--line); }
 .trig b { color: var(--ink); }
 
 /* ask (slide 11) */
@@ -311,69 +319,104 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Part A · Which AI work needs which computer</p>
-  <h2 class="anim" style="--d:1">Most AI tasks need no GPU. The campus workstation covers the middle; the top needs more.</h2>
+  <h2 class="anim" style="--d:1">Most tasks need no GPU. Phased tiers scale concurrency from 15–25 to 100+ users.</h2>
   <div class="body">
     <div class="ladder">
       <div class="rung anim" style="--d:2"><div class="t">AI assistant<small>writing, research, study · all students</small></div><div class="scale"></div><div class="w"><em>No GPU</em> · Gemini, NotebookLM</div></div>
-      <div class="rung anim" style="--d:3"><div class="t">Chatbot and RAG apps<small>~100 projects a year</small></div><div class="scale"><div class="fill api grow" style="--d:3;width:4%"><span class="gb">API</span></div></div><div class="w"><em>Shared API pool</em> · ~$5 per project</div></div>
-      <div class="rung anim" style="--d:4"><div class="t">Coursework ML<small>notebooks, data analysis</small></div><div class="scale"><div class="fill grow" style="--d:4;width:12%"><span class="gb">≤16 GB</span></div></div><div class="w"><em>Free</em> · Colab, Kaggle, lab PCs</div></div>
-      <div class="rung anim" style="--d:5"><div class="t">Image generation<small>diffusion models · design, AI</small></div><div class="scale"><div class="fill grow" style="--d:5;width:12%"><span class="gb">8–12 GB</span></div></div><div class="w"><em>Campus workstation</em> (Build A)</div></div>
-      <div class="rung anim" style="--d:6"><div class="t">LLM fine-tuning, 7B<small>QLoRA · MSAI, BSCS-AI</small></div><div class="scale"><div class="fill grow" style="--d:6;width:18%"><span class="gb">6–24 GB</span></div></div><div class="w"><em>Build A</em>; 14B+ on rented A100</div></div>
-      <div class="rung anim" style="--d:7"><div class="t">Deep learning training<small>~30 projects a year</small></div><div class="scale"><div class="fill grow" style="--d:7;width:18%"><span class="gb">8–24 GB</span></div></div><div class="w"><em>Cloud GPU</em> ($0.33–0.44/h), then Build A</div></div>
-      <div class="rung anim" style="--d:8"><div class="t">Campus AI model<small>60–70 students at once</small></div><div class="scale"><div class="fill grow" style="--d:8;width:12%"><span class="gb">16 GB+ (load test)</span></div></div><div class="w"><em>Pilot on Build A</em>; Build B if needed</div></div>
-      <div class="rung anim" style="--d:9"><div class="t">Large research models<small>70B · MSAI research</small></div><div class="scale"><div class="fill grow" style="--d:9;width:48%"><span class="gb">48–64 GB</span></div></div><div class="w"><em>Build B only</em> (Phase 2)</div></div>
-      <div class="axis anim" style="--d:10"><div></div><div class="ticks"><span style="left:0">0</span><span style="left:12%">16 GB · Build A</span><span style="left:48%">64 GB</span><span style="left:72%">96 GB · Build B</span></div><div></div></div>
+      <div class="rung anim" style="--d:3"><div class="t">Chatbot &amp; RAG apps<small>~100 projects a year</small></div><div class="scale"><div class="fill api grow" style="--d:3;width:4%"><span class="gb">API</span></div></div><div class="w"><em>OpenRouter pool</em> · ~$5/project (Nemotron, Qwen, Haiku, GPT; Kimi K3 demo-capped)</div></div>
+      <div class="rung anim" style="--d:4"><div class="t">Coursework ML<small>notebooks, data analysis</small></div><div class="scale"><div class="fill grow" style="--d:4;width:11%"><span class="gb">≤16 GB</span></div></div><div class="w"><em>Free</em> · Colab, Kaggle, lab PCs</div></div>
+      <div class="rung anim" style="--d:5"><div class="t">Local 8B &amp; Nemotron Nano<small>15–25 users/node (24 GB) · 35–60 (32–48 GB)</small></div><div class="scale"><div class="fill grow" style="--d:5;width:17%"><span class="gb">24–32 GB</span></div></div><div class="w"><em>Tier 1 (24 GB) + off-hours 4090</em>; Tier 2 step-down (5090 / PRO 5000)</div></div>
+      <div class="rung anim" style="--d:6"><div class="t">Deep learning &amp; QLoRA<small>~30 DL projects/yr · 7B–14B fine-tuning</small></div><div class="scale"><div class="fill grow" style="--d:6;width:17%"><span class="gb">8–24 GB</span></div></div><div class="w"><em>Cloud L4</em> ($0.33–0.44/h) &amp; <em>Tier 1 24 GB</em></div></div>
+      <div class="rung anim" style="--d:7"><div class="t">Campus AI (60–100+ users)<small>Nemotron 3 Nano / Super Q4 · 70B Q4 · MIG</small></div><div class="scale"><div class="fill grow" style="--d:7;width:57%"><span class="gb">80 GB (MIG ×7)</span></div></div><div class="w"><em>Tier 2 Middle: A100 80 GB PCIe</em> (~60–100+ users on 8B–Nano; ~5–15 on Super/70B)</div></div>
+      <div class="rung anim" style="--d:8"><div class="t">Full research &amp; 120B–70B<small>14B 16-bit LoRA · Nemotron Super + high KV</small></div><div class="scale"><div class="fill grow" style="--d:8;width:68%"><span class="gb">96–141 GB</span></div></div><div class="w"><em>Tier 3 Step-up: PRO 6000 96 GB</em> (MIG ×4) or <em>H200 NVL 141 GB</em> (100–200+ users)</div></div>
+      <div class="axis anim" style="--d:9"><div></div><div class="ticks"><span style="left:0">0</span><span style="left:17%">24 GB · T1</span><span style="left:34%">48 GB</span><span style="left:57%">80 GB · A100</span><span style="left:68%">96 GB · T3</span><span style="left:100%">141 GB</span></div><div></div></div>
     </div>
   </div>
-  <p class="src">GPU memory is approximate and depends on settings. Sources: Hugging Face model guidance, Puget Systems, vLLM benchmarks (planning repository, 06-infrastructure).</p>
+  <p class="src">Concurrent interactive users assume intermittent prompting (~10–15% active simultaneously); verify with vLLM load test. Sources: Hugging Face, Unsloth, NVIDIA, vLLM benchmarks (06-infrastructure).</p>
 </section>
 
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Part A · 2 · Minimum GPU lab</p>
-  <h2 class="anim" style="--d:1">A dedicated GPU workstation for about NPR 9 lakh, shared through an access portal</h2>
+  <p class="kicker anim">Part A · 2 · Tier 1 dedicated GPU node</p>
+  <h2 class="anim" style="--d:1">Match the existing 24 GB 4090 with one dedicated 24 GB academic node (~NPR 9–12 lakh)</h2>
   <div class="body">
     <div class="split">
       <table class="tbl anim" style="--d:2">
         <thead><tr><th>Component</th><th>Specification</th><th>Qty</th><th style="text-align:right">Cost (USD)</th></tr></thead>
         <tbody>
-          <tr><td>GPU</td><td>NVIDIA RTX 5070 Ti, 16 GB</td><td>1</td><td class="num">1,260–1,340</td></tr>
+          <tr><td>GPU</td><td>RTX PRO 4000 Blackwell 24 GB ECC <span class="sub">or similar 24 GB card; matches campus 4090</span></td><td>1</td><td class="num">1,200–2,600</td></tr>
           <tr><td>CPU</td><td>AMD Ryzen 9 9950X (16 cores) + X870 board</td><td>1</td><td class="num">≈ 800</td></tr>
           <tr><td>RAM</td><td>64 GB DDR5 (2 × 32 GB)</td><td>1&nbsp;kit</td><td class="num">860–900</td></tr>
           <tr><td>Storage</td><td>2 TB + 4 TB NVMe SSD</td><td>2</td><td class="num">≈ 980</td></tr>
           <tr><td>Network</td><td>Onboard 2.5 GbE (10 GbE card later)</td><td>—</td><td class="num">0–120</td></tr>
           <tr><td>Power and cooling</td><td>3 kVA online UPS (NPR 99,000), 1000 W PSU, airflow case and cooler</td><td>1&nbsp;set</td><td class="num">1,100–1,140</td></tr>
-          <tr class="total"><td>Total</td><td>US price ≈ $5,000–5,300 · landed in Nepal with duty and VAT</td><td></td><td class="num">≈ NPR 8.9–9.6 lakh</td></tr>
+          <tr class="total"><td>Total</td><td>US ≈ $5,000–6,600 · landed in Nepal (×1.19 duty + VAT)</td><td></td><td class="num">≈ NPR 8.9–11.6 lakh</td></tr>
         </tbody>
       </table>
       <div class="side">
-        <div class="box anim" style="--d:3"><b class="h">MAJOR BENEFITS</b><ul><li>Always on, no per-hour bills</li><li>Student and research data stay on campus</li><li>Not limited by international card caps</li><li>Hands-on infrastructure learning for interns</li></ul></div>
-        <div class="box anim" style="--d:4"><b class="h">MINIMUM WORK WE CAN DO</b><ul><li>Course deep learning (CNNs, transformers)</li><li>Fine-tune 7B LLMs (QLoRA; up to 14B, tight)</li><li>Image generation with diffusion models</li><li>Run a 7–14B campus AI model for a class</li></ul></div>
-        <div class="box anim" style="--d:5"><b class="h">SHARED THROUGH A GPU ACCESS PORTAL</b><ul><li>Browser notebooks, college Google login</li><li>Job queue with GPU-hour quotas per student</li><li>Shared campus AI model for student apps</li><li>Usage logs that decide the Phase 2 upgrade</li></ul></div>
+        <div class="box anim" style="--d:3"><b class="h">WHY 24 GB + EXISTING 4090</b><ul><li>Avoids dropping below our existing 24 GB 4090</li><li>Two 24 GB nodes on the portal (1 dedicated + 4090 off-hours)</li><li>~15–25 concurrent interactive users/node on 8B</li><li>Fits <b>Nemotron 3 Nano (30B-A3B)</b> Q4 &amp; 14B QLoRA</li></ul></div>
+        <div class="box anim" style="--d:4"><b class="h">LOCAL MODELS &amp; DATA PRIVACY</b><ul><li>Student records &amp; internal automation stay on campus</li><li>Zero per-token cost for <b>Nemotron 3 Nano</b> &amp; 8B RAG</li><li>Usage logs prove when to trigger Tier 2 (A100)</li></ul></div>
+        <div class="box anim" style="--d:5"><b class="h">SHARED THROUGH A GPU ACCESS PORTAL</b><ul><li>JupyterHub (Google login), Slurm quotas, vLLM endpoint</li><li>D-009 16 GB RTX 5070 Ti remains fallback if 24 GB is out of stock</li></ul></div>
       </div>
     </div>
   </div>
-  <p class="src">Why new hardware: the existing RTX 4090 is shared with video editing; it could join the portal outside editing hours. US prices checked Dec 2026; landed = ×1.19 (5% duty + 13% VAT, to confirm). Portal software is open source.</p>
+  <p class="src">Existing RTX 4090 stays dual-use for video editing (D-010) and joins the portal off-hours if agreed. Prices checked Dec 2026; landed = ×1.19 (5% duty + 13% VAT, to confirm).</p>
 </section>
 
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Part A · 3 · Low-cost token and VM resources</p>
-  <h2 class="anim" style="--d:1">Free tiers first, then cheap pay-per-use GPUs and AI models</h2>
+  <p class="kicker anim">Part A · 3 · Cloud GPU servers &amp; separate CPU VPS</p>
+  <h2 class="anim" style="--d:1">Keep GPU bursts in the cloud and agent/app hosting on a separate CPU VPS</h2>
   <div class="body">
-    <table class="tbl anim" style="--d:2">
-      <thead><tr><th style="width:150px">Provider</th><th>Specification</th><th>Token or hour limit</th><th>Cost</th><th>Minimum-level work</th><th>Mid-level work</th></tr></thead>
-      <tbody>
-        <tr><td>Kaggle</td><td>2 × T4 or P100 GPU notebooks</td><td>~30 GPU-hours a week; 12-hour sessions</td><td>Free</td><td>Course deep learning</td><td>Small fine-tunes</td></tr>
-        <tr><td>Google Colab</td><td>T4 GPU notebooks (free tier)</td><td>12-hour sessions; GPU not guaranteed</td><td>Free; paid tiers exist</td><td>Notebooks and coursework</td><td>Short experiments</td></tr>
-        <tr><td>AWS</td><td>L4 and T4 GPU instances</td><td>Pay per hour</td><td>$0.81/h (L4), $0.53/h (T4)</td><td>Cloud labs via AWS Academy</td><td>Research on AWS credits</td></tr>
-        <tr><td>Chinese low-cost providers</td><td>DeepSeek V4.1 Flash, Qwen-flash, GLM-4.7-Flash APIs</td><td>Per million tokens</td><td>$0.05–0.30 in / $0.40–1.20 out; GLM Flash free</td><td>Chatbot prototypes</td><td>Agents, at volume <span class="sub">non-sensitive data only: stored in China</span></td></tr>
-        <tr><td>Others</td><td>RunPod and Vast.ai GPUs; OpenRouter gateway (Claude Haiku, Gemini Flash-Lite)</td><td>Prepaid; per hour or per token</td><td>L4 $0.33–0.44/h; A100 $0.84–1.19/h; Haiku $0.10 / $0.50 per M tokens</td><td>Student app: ~$5 per project</td><td>14B+ fine-tuning on A100</td></tr>
-      </tbody>
-    </table>
-    <p class="note anim" style="--d:3"><b>Our mix:</b> free tiers for coursework · one prepaid GPU account ≈ $800–1,130 a year · shared API pool with a capped key per project ≈ $1,050–1,200 a year · <b>also in Nepal:</b> a local GPU cloud billing in NPR (DataHub / YetiCloud.AI), quote to request.</p>
+    <div class="tables2">
+      <div class="anim" style="--d:2"><h3>Free compute &amp; cloud GPU servers (for ML/DL &amp; fine-tuning · separate from VPS)</h3>
+      <table class="tbl">
+        <thead><tr><th style="width:205px">Provider</th><th>GPU &amp; Limits</th><th style="width:185px">Cost (checked Dec 2026)</th><th>Role in plan</th></tr></thead>
+        <tbody>
+          <tr><td>Kaggle &amp; Google Colab</td><td>Kaggle: 2×T4 / P100 (~30 h/wk, 12 h) · Colab: T4 (≤12 h)</td><td>Free</td><td>Default coursework ML, small DL &amp; 7B QLoRA</td></tr>
+          <tr><td>Lightning AI, Modal &amp; HF ZeroGPU</td><td>Lightning: 40 cr/mo · Modal: $30/mo + $10k acad · ZeroGPU: 96 GB (5 min/d)</td><td>Free <span class="sub">academic grants / demos</span></td><td>Persistent Studios, serverless bursts &amp; Gradio demos</td></tr>
+          <tr><td>RunPod / Vast.ai / Jarvislabs</td><td>L4, A100 80 GB · prepaid IT card</td><td>L4 $0.33–0.44/h · A100 $0.84–1.49/h</td><td>~30 DL projects/yr + 14B–70B bursts (~$800–1,130/yr)</td></tr>
+          <tr><td>AWS, Azure &amp; Nepal NPR cloud</td><td>AWS Research ($5k) · Azure Students ($100) · DataHub/YetiCloud</td><td>Free credits / NPR quote TBD</td><td>Grant research &amp; local NPR GPU cloud (avoids card caps)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="anim" style="--d:3"><h3>Separate CPU VPS / app server (no GPU · isolated from physical GPU jobs)</h3>
+      <table class="tbl">
+        <thead><tr><th style="width:185px">Option</th><th>Specification</th><th>Cost (checked Dec 2026)</th><th>Runs here (never on GPU box)</th></tr></thead>
+        <tbody>
+          <tr><td>Existing King's CPU server</td><td>2–4 vCPU, 4–8 GB RAM</td><td>$0 new hardware</td><td>Internal <code>n8n</code> workflows, campus <code>LiteLLM</code> proxy, portal SSO</td></tr>
+          <tr><td>Hetzner Cloud (CX33/CAX21)</td><td>4 vCPU, 8 GB RAM, 80 GB NVMe, 20 TB</td><td>~$7–11/mo (€8.49–10.49)</td><td>Low-cost student agentic app backends &amp; public webhooks</td></tr>
+          <tr><td>DigitalOcean / Linode</td><td>4 vCPU, 8 GB RAM, 160 GB SSD, 5 TB</td><td>$48/mo ($0.071–0.072/h)</td><td>Managed-style cloud VPS for student apps &amp; API gateway</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="note anim" style="--d:4"><b>Why separate?</b> Training OOMs or GPU queues on the campus workstation never crash <code>n8n</code> agents, <code>LiteLLM</code> keys, or student web backends. Cloud GPU pool paid via IT prepaid card (bank to confirm); never crypto.</p>
   </div>
-  <p class="src">Prices and limits checked Dec 2026. Kaggle's weekly quota is not officially published. Paid via the college's IT prepaid card (bank to confirm); never crypto.</p>
+  <p class="src">Sources: 06-infrastructure/cloud-gpu-options.md; R-020 (n8n sizing); Hetzner, DigitalOcean &amp; Akamai/Linode pricing (checked Dec 2026).</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 3 · API keys comparison (agentic &amp; LLM projects)</p>
+  <h2 class="anim" style="--d:1">Compare APIs separately from GPUs: one OpenRouter org governs all agentic project keys</h2>
+  <div class="body">
+    <div class="tables2">
+      <table class="tbl anim" style="--d:2">
+        <thead><tr><th style="width:125px">Family</th><th>Representative models</th><th style="width:180px">Input / Output ($/MTok)</th><th style="width:105px">~12M project</th><th>Agentic &amp; privacy fit</th></tr></thead>
+        <tbody>
+          <tr><td>Gemini</td><td>2.5 / 3.1 Flash-Lite · 3.8 Flash · 4-hydrogen</td><td>$0.10–0.25 / $0.40–1.50 <span class="sub">3.8 $0.75→$1.50 in 2027</span></td><td>$1.92–6.00</td><td>Long-context &amp; multimodal agents; free tier logged (no PII)</td></tr>
+          <tr><td>Claude</td><td>Haiku 5.5 · Sonnet 5.5 · Opus 5.5</td><td>$0.10/$0.50 · $2/$10 · $4/$20</td><td>$2.16 · $43.20</td><td>Strong tool-calling; Haiku in $5 pool, Sonnet/Opus demo-gated</td></tr>
+          <tr><td>GPT</td><td>gpt-5-nano · 6-luna · 4o-mini · 6.2-sol</td><td>$0.05–0.15 / $0.40–0.60 <span class="sub">6.2-sol $2.00 / $10.00</span></td><td>$1.44–2.88</td><td>Reliable JSON/function calling; nano/luna default, 6.2 demo-gated</td></tr>
+          <tr><td>Nemotron</td><td>Decision 8B:free · 3 Super · 3 Ultra</td><td>$0 · ~$0.08/$0.40 · ~$0.25/$1.20+</td><td>$0 · ~$1.73</td><td>Built for agent routing/tools; <b>Nano &amp; Super also hostable locally</b></td></tr>
+          <tr><td>Llama</td><td>Llama 4 Scout · Maverick · 3.3 70B (OpenRouter)</td><td>$0.10/$0.30 · $0.35/$1.00 · ~$0.13+/$0.40+</td><td>$1.68 · $5.76</td><td>1.31M context on Scout; OpenRouter-hosted (Groq enterprise-only)</td></tr>
+          <tr><td>Qwen</td><td>qwen3.7-flash · qwen-flash · 3.8-flash</td><td>$0.03–0.15 / $0.13–0.47</td><td>$0.60–2.57</td><td>Ultra-cheap agent loops; use non-PRC host for sensitive data</td></tr>
+          <tr><td>DeepSeek</td><td>deepseek-flash (V4.1) · V4 Pro</td><td>$0.30/$1.20 peak ($0.15/$0.60 off-peak)</td><td>$2.88–5.76</td><td>Good reasoning value off-peak; PRC storage on direct API</td></tr>
+          <tr><td>Kimi</td><td>Kimi K3.1 Pro · Kimi K3 <span class="sub">K2 retiring Dec 2026</span></td><td>$2.00/$10.00 · $3.00/$15.00</td><td>$43.20–64.80</td><td>Frontier 1M reasoning; $25 demo/research cap (20–30× costlier)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note anim" style="--d:3"><b>Key governance:</b> One <b>OpenRouter</b> USD pool (~$1,050–1,200/yr, +5.5% fee) issues <b>$5/project capped keys</b> with model allow-lists (+$10 top-up; $25 demo key). Optional <b>LiteLLM on the separate VPS</b> adds unified logs &amp; routes sensitive data to campus <b>Nemotron</b>.</p>
+  </div>
+  <p class="src">Prices checked Dec 2026 (07-ai-resources/llm-api-options.md). 12M-token estimate assumes 80% input / 20% output without caching.</p>
 </section>
 
 <section class="slide">
@@ -387,7 +430,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
         <tr><td>NVIDIA</td><td>Deep Learning Institute teaching kits (generative AI, deep learning) and free online course codes for students</td><td>Verified teaching faculty <span class="sub">Academic GPU grant needs a PhD-granting university: not eligible</span></td><td>Free</td><td>Join the NVIDIA Developer Program, then the teaching-kit page</td></tr>
         <tr><td>AWS</td><td>AWS Academy courses (cloud, ML, generative AI); exam vouchers, 100% for educators and 50% for students; research credits</td><td>Institutions; no Nepal exclusion found; learners 18+</td><td>Free</td><td>AWS Academy member application; research credits by proposal</td></tr>
         <tr><td>Google</td><td>Gemini for Education and NotebookLM for every student and staff member; Career Certificates scholarship in Nepal (12 certificates)</td><td>Google Workspace for Education edition; scholarship through Nepal partners <span class="sub">Google Cloud credits exclude Nepal</span></td><td>Free <span class="sub">Gemini inside Gmail/Docs is a paid add-on</span></td><td>Confirm our Workspace edition; convert to Education Fundamentals if needed</td></tr>
-        <tr><td>Others</td><td>GitHub Education (Copilot for students and teachers); Microsoft Learn for Educators; Tableau for Teaching; Anthropic AI Fluency courses</td><td>Institutional email; faculty verification</td><td>Free</td><td>Online, per program; faculty sign up individually</td></tr>
+        <tr><td>Others</td><td>GitHub Education (Copilot); Microsoft Learn for Educators; Tableau for Teaching; <b>Anthropic AI Fluency</b>; <b>WQU Labs</b>; <b>Hugging Face Learn</b>; <b>DeepLearning.AI</b></td><td>Institutional email / open online</td><td>Free <span class="sub">DL.AI labs free; cert paid</span></td><td>Online, per program; counted toward student module credits</td></tr>
       </tbody>
     </table>
     <p class="note anim" style="--d:3"><b>Before applying:</b> one evidence pack (UGC accreditation, Ministry approval, Westcliff affiliation letter) · confirm King's legal status (some programs exclude for-profit institutions) · a working institutional email for every student and faculty member.</p>
@@ -470,6 +513,32 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 5 · Student AI training &amp; 20-module certification</p>
+  <h2 class="anim" style="--d:1">Bachelor's students complete 20 modules using free certified courses plus campus verification</h2>
+  <div class="body">
+    <div class="split">
+      <table class="tbl anim" style="--d:2">
+        <thead><tr><th style="width:165px">Free Source</th><th>Courses / Labs Covered</th><th>Free Certificate?</th><th style="width:115px">Pathway Fit</th></tr></thead>
+        <tbody>
+          <tr><td>Anthropic Academy</td><td>AI Fluency (4D framework), Claude 101, Students, API &amp; MCP</td><td><b>Yes</b> (on quiz)</td><td>All Bachelor's (1–4)</td></tr>
+          <tr><td>WorldQuant Univ. Labs <span class="sub">wqu.edu/programs/labs</span></td><td>Data Foundations, Data Science, Deep Learning (PyTorch), Computer Vision</td><td><b>Yes</b> (Credly + cert)</td><td>BSIT / BSCS &amp; analytics</td></tr>
+          <tr><td>NVIDIA DLI</td><td>Self-paced AI courses + faculty Teaching Kit student codes</td><td><b>Yes</b> (select / codes)</td><td>Tech specialized &amp; capstones</td></tr>
+          <tr><td>Hugging Face Learn</td><td>13 courses: LLM, Agents, Context, Diffusion, RL, CV</td><td><b>Yes</b> (Agents &amp; tracks)</td><td>BSIT / BSCS LLM &amp; agents</td></tr>
+          <tr><td>DeepLearning.AI <span class="sub">deeplearning.ai/short-courses</span></td><td>111 short courses (Prompting, RAG, Agentic AI, LangChain)</td><td>Labs free <span class="sub">cert via Pro / check</span></td><td>All / Tech (+ campus check)</td></tr>
+          <tr><td>Kaggle, AWS &amp; IBM</td><td>Kaggle Learn, AWS Educate / Skill Builder, IBM SkillsBuild, OpenAI Academy</td><td><b>Yes</b> (certs / badges)</td><td>BBA &amp; Tech bridge modules</td></tr>
+        </tbody>
+      </table>
+      <div class="side">
+        <div class="box anim" style="--d:3"><b class="h">20-MODULE BACHELOR'S STRUCTURE</b><ul><li><b>1–5 Foundation:</b> 4D AI fluency, verification, citations, disclosure, privacy</li><li><b>6–10 Data &amp; Tools:</b> BI/Workspace (BBA) or Python/SQL/pipelines (Tech)</li><li><b>11–16 Applied / Tech:</b> Agent workflows (BBA) or ML, DL, RAG &amp; local LLMs</li><li><b>17–20 Verification:</b> Applied project + short oral defense + portfolio</li></ul></div>
+        <div class="box anim" style="--d:4"><b class="h">MODULE COMPLETION CERTIFICATE</b><ul><li>External free certificates count toward the <b>20 required modules</b></li><li>Valued inside a <b>King's AI Module Completion Certificate</b></li><li>Paired with a brief practical/oral check (no passive click-throughs)</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">Proposed 20-module Bachelor's requirement (02-student-readiness, A-015); course terms checked Dec 2026 (07-ai-resources/academic-programs.md). Align structure with Westcliff.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="assets/logo.png" alt="">
   <p class="kicker anim">Part B · 5 · International practices</p>
   <h2 class="anim" style="--d:1">What other universities do, and what King's can borrow</h2>
   <div class="body">
@@ -530,32 +599,45 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 
 <section class="slide">
   <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Costs by phase</p>
-  <h2 class="anim" style="--d:1">Start small and measured; scale only when usage proves the need</h2>
+  <p class="kicker anim">Costs by phase · Three resource tiers</p>
+  <h2 class="anim" style="--d:1">Build on our existing 4090 first; scale through A100 or step-up tiers when usage proves it</h2>
   <div class="body">
-    <div class="phases">
+    <div class="phases three">
       <div class="ph anim" style="--d:2">
-        <h3>Phase 1 · Pilot</h3><div class="when">Next 12 months</div>
-        <div class="big">NPR 8.9–9.6 lakh <small>one-time</small></div>
+        <h3>Tier 1 · Phase 1 (24 GB)</h3><div class="when">Now · complements existing 4090</div>
+        <div class="big">NPR 8.9–11.6 lakh <small>one-time</small></div>
         <ul>
-          <li>Build A campus workstation, with power backup (landed in Nepal)</li>
-          <li>Free academic programs: NPR 0</li>
-          <li>GPU access portal (open-source software): NPR 0</li>
-          <li>Automation on existing servers: NPR 0 new hardware</li>
-          <li>Student interns: stipend set by the college</li>
+          <li><b>Hardware:</b> dedicated 24 GB node (RTX PRO 4000 / 4090-class) + off-hours 4090</li>
+          <li><b>Concurrency:</b> ~15–25 users/node on 8B; fits Nemotron 3 Nano Q4</li>
+          <li><b>Software/servers:</b> portal, n8n, free programs = NPR 0</li>
         </ul>
-        <div class="rec"><b>Plus ≈ NPR 2.7–3.5 lakh a year</b> for the shared API pool and rented cloud GPU</div>
+        <div class="rec"><b>+ ≈ NPR 2.7–3.5 lakh/yr</b> for OpenRouter API pool &amp; cloud GPU bursts</div>
       </div>
-      <div class="arrow anim" style="--d:3"><svg width="50" height="50" viewBox="0 0 50 50"><path d="M8 25h30M28 13l12 12-12 12" fill="none" stroke="#a3daf3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="arrow anim" style="--d:3"><svg width="32" height="32" viewBox="0 0 50 50"><path d="M8 25h30M28 13l12 12-12 12" fill="none" stroke="#a3daf3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="ph two anim" style="--d:4">
-        <h3>Phase 2 · Scale up</h3><div class="when">Only when a trigger is met</div>
-        <div class="big">NPR 35–44 lakh <small>one-time</small></div>
-        <ul><li>Build B workstation: 96 GB GPU, runs every task including 70B models and the full campus AI model</li></ul>
-        <div class="trig"><b>Triggers:</b> load test shows Build A cannot serve 60–70 users · GPU use above ~3,000 hours a year · projects regularly need models above 14B · card limits block cloud spending · GPU prices fall</div>
+        <h3>Tier 2 · Phase 2 (A100 / Step-down)</h3><div class="when">Middle target · when demand grows</div>
+        <div class="big">NPR 20–56 lakh <small>one-time</small></div>
+        <ul>
+          <li><b>Middle — A100 80 GB PCIe:</b> ≈ NPR 20–25 lakh used / 38–56 lakh new; <b>MIG ×7</b>, server cooling</li>
+          <li><b>Concurrency:</b> ~60–100+ users (8B–Nano), ~5–15 (Nemotron Super Q4 / 70B Q4)</li>
+          <li><b>Step-down option:</b> RTX 5090 (32 GB) / PRO 5000 (48 GB), ≈ NPR 21–29 lakh (~35–60 users)</li>
+        </ul>
+        <div class="trig"><b>Triggers:</b> 24 GB queue bottlenecks · >3,000 GPU-h/yr · 60–70 user load test fails</div>
+      </div>
+      <div class="arrow anim" style="--d:5"><svg width="32" height="32" viewBox="0 0 50 50"><path d="M8 25h30M28 13l12 12-12 12" fill="none" stroke="#a3daf3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ph two anim" style="--d:6">
+        <h3>Tier 3 · Phase 3 (Step-up)</h3><div class="when">Full research &amp; college scale</div>
+        <div class="big">NPR 35–44 lakh <small>PRO 6000 96 GB</small></div>
+        <ul>
+          <li><b>Workstation step-up:</b> RTX PRO 6000 Max-Q 96 GB (<b>MIG ×4</b>, 300 W blower, fits 3 kVA UPS)</li>
+          <li><b>Concurrency:</b> ~60–100+ (8B–32B), ~15–30 (Nemotron Super Q4 / 70B) + 14B 16-bit LoRA</li>
+          <li><b>Enterprise ceiling:</b> H200 NVL 141 GB (≈ NPR 70–80+ lakh, MIG ×7, ~100–200+ users)</li>
+        </ul>
+        <div class="trig"><b>Triggers:</b> regular >70B/Super multi-user load · full MSAI thesis volume · GPU prices ease</div>
       </div>
     </div>
   </div>
-  <p class="src">Prices checked Dec 2026 and rising with a global memory shortage; import duty (5% + 13% VAT) to be confirmed by a customs agent. Two written quotes before any purchase.</p>
+  <p class="src">Prices checked Dec 2026; import multiplier ×1.19 (5% duty + 13% VAT, to confirm). Two written quotes before any purchase. Intern stipends set by college.</p>
 </section>
 
 <section class="slide">
@@ -565,7 +647,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
   <div class="body">
     <div class="ask">
       <div class="asks">
-        <div class="askit anim" style="--d:2"><div class="no">1</div><div><b>Phase 1 budget</b><span>NPR 8.9–9.6 lakh one-time and about NPR 2.7–3.5 lakh a year</span></div></div>
+        <div class="askit anim" style="--d:2"><div class="no">1</div><div><b>Tier 1 (Phase 1) budget</b><span>NPR 8.9–11.6 lakh one-time (24 GB node) and about NPR 2.7–3.5 lakh a year</span></div></div>
         <div class="askit anim" style="--d:3"><div class="no">2</div><div><b>An AI-use policy for King's</b><span>Drafted within Westcliff's rules: course-level permissions, disclosure, fair handling of cases</span></div></div>
         <div class="askit anim" style="--d:4"><div class="no">3</div><div><b>Student intern positions</b><span>In-house learning opportunity, with a stipend set by the college</span></div></div>
         <div class="askit anim" style="--d:5"><div class="no">4</div><div><b>Authority to apply for free programs</b><span>Google, AWS, NVIDIA, GitHub, Microsoft; and to approach partners</span></div></div>
@@ -584,7 +666,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 </section>
 
 </div></div>
-<div id="nav"><button id="prev" type="button" aria-label="Previous slide">←</button><button id="count" type="button" aria-label="Slide number">1 / 11</button><button id="next" type="button" aria-label="Next slide">→</button><button id="fs" type="button" aria-label="Full screen">⤢</button></div>
+<div id="nav"><button id="prev" type="button" aria-label="Previous slide">←</button><button id="count" type="button" aria-label="Slide number">1 / 18</button><button id="next" type="button" aria-label="Next slide">→</button><button id="fs" type="button" aria-label="Full screen">⤢</button></div>
 <script>
 {
   const slides = [...document.querySelectorAll(".slide")];

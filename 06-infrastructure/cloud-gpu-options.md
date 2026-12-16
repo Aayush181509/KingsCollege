@@ -158,6 +158,18 @@ The "cheapest reliable" case (about $1,200/yr) fits within the **USD 3,000/year 
   - students who cannot get a dollar card;
   - data that must not leave the campus;
   - immunity to card or forex limits.
+
+---
+
+## 6. Separate CPU VPS (for agentic apps, n8n, LiteLLM & portal gateway)
+
+Checked 2026-12. Keep non-GPU orchestration off the physical GPU server and separate from cloud GPU rentals:
+
+| Provider / option | Spec | Cost (checked 2026-12) | Best use | Sources |
+|---|---|---|---|---|
+| **Existing King's CPU server** | 2–4 vCPU, 4–8 GB RAM (`R-020`) | **$0** new hardware | Internal `n8n` automation, campus-only `LiteLLM` proxy, portal auth | `09-automation`, `R-020` |
+| **Hetzner Cloud** (CX33 / CAX21) | 4 vCPU, 8 GB RAM, 80 GB NVMe, 20 TB | **~$7–11/mo** (€8.49–10.49/mo excl. VAT) | Low-cost student agentic app hosting, public webhook endpoints | https://www.hetzner.com/ , https://eucloudcost.com/ |
+| **DigitalOcean / Linode** | 4 vCPU, 8 GB RAM, 160 GB SSD, 5 TB | **$48/mo** ($0.071–0.072/h) | Managed-feel cloud VPS for student agent backends & LiteLLM | https://www.digitalocean.com/ , https://www.akamai.com/ |
 - **Caveats on buying:** budget for load-shedding and UPS, cooling, theft and insurance, no hardware warranty support in Nepal for grey-import cards (**UNVERIFIED**), and a single GPU creating a queueing bottleneck for 30 or more groups.
 - **Revisit in 12 months.** If logged demand passes about 3,000 GPU-h/yr, or consumer GPU prices fall back toward MSRP (RTX 5090 launch MSRP was $1,999), buying becomes attractive.
 

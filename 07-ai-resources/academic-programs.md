@@ -393,8 +393,9 @@ Research date: 2026-12-10. All sources were checked 2026-12 using web search and
 - **Source:** https://help.openai.com/en/articles/20001270-openai-academy-courses (checked 2026-12)
 
 ### 7.6 DeepLearning.AI short courses
-- **Offers:** 137 items: 111 short courses, 15 courses and 11 professional certificates. Short courses have historically been free; current pricing and membership terms are UNVERIFIED.
-- **Source:** https://www.deeplearning.ai/short-courses/ (checked 2026-12)
+- **Offers:** 137 items: 111 short courses, 15 courses and 11 professional certificates (Prompt Engineering, RAG, Agentic AI, LangChain, etc.).
+- **Pricing / Certificates (checked 2026-12):** Watching short-course video lectures and running the hands-on Jupyter notebooks/labs is **free**. Earning formal **Certificates of Completion** and graded quizzes requires **DeepLearning.AI Pro** (`~$25–30/month`) or a Coursera subscription / Financial Aid.
+- **Sources:** https://www.deeplearning.ai/short-courses/ , https://learnwithzavi.com/ (checked 2026-12)
 
 ### 7.7 fast.ai Practical Deep Learning
 - **Offers:** "A free course" in PyTorch, fastai and Hugging Face. It needs about one year of Python experience. No certificate.
@@ -408,6 +409,16 @@ Research date: 2026-12-10. All sources were checked 2026-12 using web search and
 
 ### 7.9 edX
 - Not researched in depth. Individual courses can be audited free; institutional terms are UNVERIFIED.
+
+### 7.10 WorldQuant University (WQU) Labs
+- **Offers:** 100% tuition-free, self-paced, project-based applied labs running on cloud-based virtual machines (no local GPU or installation required), with **free Credly digital badges** per unit and **free completion certificates**:
+  - **Data Foundations Lab** (8 projects, 2 units): data prep, cleaning, reproducible pipelines
+  - **Data Science Lab** (8 projects, 2 units; formerly Applied Data Science Lab): SQL/NoSQL/APIs, regression, classification, clustering, time-series
+  - **Deep Learning Fundamentals Lab** (12 projects, 2 units): neural networks and CNNs in PyTorch
+  - **Computer Vision Lab**: custom classification and object detection with transfer learning
+- **Eligibility:** Open online application (introductory Python/statistics expected for Data Science Lab).
+- **Nepal:** Global. **Cost:** Free (tuition, virtual labs, badges and certificates).
+- **Source:** https://www.wqu.edu/programs/labs (checked 2026-12)
 
 ---
 
@@ -487,7 +498,8 @@ Research date: 2026-12-10. All sources were checked 2026-12 using web search and
 - Databricks Free Edition
 - Oracle Academy (cloud credits)
 - MSLE Azure/AI-900 curriculum
-- fast.ai, DeepLearning.AI
+- fast.ai, DeepLearning.AI (free videos & notebooks; Pro/Coursera for cert)
+- WorldQuant University Labs (Data Foundations, Data Science, Deep Learning, Computer Vision)
 - Anthropic API/MCP courses
 - GDG on Campus
 - Claude Builder Club
@@ -558,4 +570,5 @@ Research date: 2026-12-10. All sources were checked 2026-12 using web search and
 | MATLAB | Engineering | Onramps free; campus licence paid | Yes | Paid | Low |
 | Intel AI programs | Tech | Mostly US/K-12 | UNVERIFIED | — | Low |
 | Coursera for Campus | All | Institutional catalog | Yes | Custom pricing | Low (cost) |
-| fast.ai / DeepLearning.AI | Tech | Free courses | Yes | Free | Medium |
+| fast.ai / DeepLearning.AI | Tech | Free courses (videos/labs free; Pro ~$25–30/mo for DL.AI cert) | Yes | Free / Paid cert | Medium |
+| WorldQuant University (WQU) Labs | Tech, analytics | 4 free self-paced project labs (Data, DS, DL, CV) with cloud VMs, Credly badges & certificates | Yes (global) | Free | High |

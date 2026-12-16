@@ -136,9 +136,38 @@ The pricing page lists no API free tier. The marketing page FAQ quotes Mistral L
 | Fireworks | DeepSeek V4.1 Flash | $0.30 | $1.20 | https://fireworks.ai/pricing |
 | Cerebras | gpt-oss-120b | $0.35 | $0.75 | **UNVERIFIED** (third-party: https://claudelog.com/faqs/cerebras-api-pricing/). The official page did not render. |
 
-- **Llama in late 2026:** Together and Fireworks list no serverless Llama chat model, and Groq has moved Llama to enterprise only. For open-weight models, gpt-oss, Qwen and GLM are now the practical choices.
+- **Llama in late 2026:** Together and Fireworks list no serverless Llama chat model, and Groq has moved Llama to enterprise only. On **OpenRouter** (checked 2026-12, https://openrouter.ai/), Meta Llama remains available via aggregated hosts:
+  - `meta-llama/llama-4-scout` (1.31M context): **$0.10 in / $0.30 out**
+  - `meta-llama/llama-4-maverick` (524K context): **$0.35 in / $1.00 out** ($0.17 cached)
+  - `meta-llama/llama-3.3-70b-instruct` (131K context): **~$0.13–0.59 in / $0.40–0.79 out** ($0.295 cached)
+  For open-weight cheap tiers, Llama 4 Scout, gpt-oss, Nemotron, Qwen and GLM are now the practical choices.
 - **Groq free/Developer limits:** the published base limits for gpt-oss-120b/20b and qwen3.8-27b are 30 RPM, 1K RPD, 8K TPM and 200K TPD (https://console.groq.com/docs/rate-limits, checked 2026-12). The page calls these the "Developer plan" base limits. Free-plan numbers are not shown (**UNVERIFIED**).
 - **Cerebras:** adding a payment method gives a one-time $5 credit that expires after 30 days (https://www.cerebras.ai/pricing, checked 2026-12). Third-party sites disagree on whether the older 1M tokens/day free tier still exists (**UNVERIFIED**).
+
+### 1.11 NVIDIA Nemotron (OpenRouter & NVIDIA endpoints)
+Sources: https://openrouter.ai/ , https://costgoat.com/ (checked 2026-12)
+
+| Model | Active / Total params | Input ($/MTok) | Output ($/MTok) | Notes |
+|---|---|---|---|---|
+| `nemotron-3.5-decision-8b:free`, `nemotron-3-nano-omni-30b-a3b-reasoning:free`, `nemotron-3.5-lightning:free`, `nemotron-3-ultra-550b-a55b:free` | 3B–55B active | **Free** | **Free** | Subject to OpenRouter `:free` rate caps and provider logging; non-sensitive dev/testing only |
+| `nvidia/nemotron-3-super-120b-a12b` | 12B / 120B MoE | ~$0.075–0.08 | ~$0.40 | Cheap-tier price (~$1.73 per 12M-token project); also hostable locally on A100 80 GB / PRO 6000 |
+| `nvidia/nemotron-3.5-super-vl` | Multimodal | ~$0.06–0.15 | ~$0.35–0.47 | Vision-language variant on OpenRouter |
+| `nvidia/nemotron-3-ultra-550b-a55b` | 55B / 550B MoE | ~$0.25–0.30 | ~$1.20–2.00 | Frontier reasoning MoE; too large for single-GPU campus hosting, use via API |
+
+### 1.12 Side-by-side API keys comparison for agentic & LLM projects (checked 2026-12)
+
+Use this table to compare API families for **agentic workflows, tool-calling, RAG, and student app keys** (separate from GPU and VPS hosting). 12M-token project cost assumes an 80% input / 20% output split with no caching.
+
+| Family | Best-value model(s) | Input / Output ($/MTok) | ~12M project | Free tier? | Privacy / Nepal & agentic fit |
+|---|---|---|---|---|---|
+| **Gemini** | `gemini-2.5-flash-lite` · `3.1-flash-lite` · `3.8-flash` (`4-hydrogen` $1.50/$7.50) | $0.10/$0.40 · $0.25/$1.50 · $0.75/$3.75 *(doubles 2027-01-01)* | $1.92 – $16.20 | Yes (logged) | Nepal supported; great long-context & multimodal agents; paid tier not used for training |
+| **Claude** | `Claude Haiku 5.5` · `Sonnet 5.5` · `Opus 5.5` | $0.10/$0.50 · $2.00/$10.00 · $4.00/$20.00 | $2.16 · $43.20 · $86.40 | No ($5 min) | Strong tool-use & coding agents; `Haiku 5.5` fits default $5 key, `Sonnet`/`Opus` demo-gated |
+| **GPT (OpenAI)** | `gpt-5-nano` · `gpt-6-luna` · `gpt-4o-mini` · `gpt-6.2-sol` | $0.05/$0.40 · $0.10/$0.50 · $0.15/$0.60 · $2.00/$10.00 | $1.44 – $2.88 *(Sol $43.20)* | No | Nepal supported; strong structured JSON/function calling for agents |
+| **Nemotron** | `Decision 8B:free` / `Nano:free` · `Nemotron 3 Super` · `Ultra` | $0 · ~$0.08/$0.40 · ~$0.25–0.30/$1.20–2.00 | $0 · ~$1.73 · ~$5.30–7.70 | Yes (`:free`, logged) | Built for agent routing/tool calls; **Nano & Super also hostable locally** on campus GPUs |
+| **Llama** | `Llama 4 Scout` · `Llama 4 Maverick` · `Llama 3.3 70B` (OpenRouter) | $0.10/$0.30 · $0.35/$1.00 · ~$0.13–0.59/$0.40–0.79 | $1.68 · $5.76 · ~$2.20–7.50 | Via `:free` hosts | 1.31M context on `Scout`; host via OpenRouter (Groq/Together dropped serverless Llama) |
+| **Qwen** | `qwen3.7-flash` · `qwen-flash` · `qwen3.8-flash` | $0.03/$0.13 · $0.05/$0.40 · $0.15/$0.47 | $0.60 – $2.57 | 1M/model (90d) | Ultra-cheap high-volume agent loops; route outside mainland PRC for sensitive data |
+| **DeepSeek** | `deepseek-flash` (V4.1) · `deepseek-v4-pro` | $0.30/$1.20 peak ($0.15/$0.60 off-peak) · $1.32/$3.96 | $2.88 – $5.76 *(Flash)* | No | Strong reasoning at low off-peak price; **stored in PRC** on first-party API (use non-PRC OpenRouter host or non-sensitive data only) |
+| **Kimi** | `Kimi K3.1 Pro` · `Kimi K3` *(K2 retiring Dec 2026)* | $2.00/$10.00 · $3.00/$15.00 *(0.1× cached)* | $43.20 – $64.80 | No | Frontier 1M reasoning/thinking; demo-gated ($25 cap) due to cost |
 
 ---
 
@@ -288,11 +317,11 @@ Free models (Gemini free tier, GLM-4.7-Flash, OpenRouter `:free`) can absorb muc
    - Per-key `limit` and guardrails provide per-project caps.
    - The $10+ purchase unlocks 1,000 free-model requests/day for the org.
    - Issue keys from a Google Form + Apps Script workflow, using college Google accounts for identity.
-2. **Default model allow-list:**
-   - Claude Haiku 5.5 and GPT-6 Luna (cheap, reliable, US providers)
-   - Gemini 3.1 Flash-Lite (balanced)
-   - `:free` models for development
-   - Sonnet 5.5 and GPT-6.2 Sol only via a separate "demo" key with a $25 cap
+2. **Default model allow-list (one OpenRouter key per project):**
+   - **Default $5/project pool (cheap & reliable):** `Nemotron 3 Super` (~$0.08/$0.40), `Qwen3.7/3.8 Flash` (~$0.03–0.15/$0.13–0.47, via non-PRC hosts where available), `Claude Haiku 5.5` ($0.10/$0.50), `GPT-5-nano` / `GPT-6-luna` ($0.05–0.10/$0.40–0.50), and `Gemini 3.1 Flash-Lite` ($0.25/$1.50).
+   - **Free development endpoints:** OpenRouter `:free` models (including `Nemotron 3 Nano Omni:free`, `Nemotron 3.5 Decision 8B:free`, `Nemotron 3 Ultra:free`) for prototyping with synthetic/non-sensitive data.
+   - **Demo / research-gated models ($25 hard cap, explicit approval):** `Kimi K3` ($3.00/$15.00; `Kimi K3.1 Pro` $2.00/$10.00 — 20–30× costlier than default pool), `Claude Sonnet 5.5` ($2.00/$10.00), and `GPT-6.2 Sol` ($2.00/$10.00).
+   - **On-campus privacy-safe endpoint:** Locally hosted `Nemotron 3 Nano (30B-A3B)` / `8B` (and `Nemotron 3 Super` in Phase 2/3) on the GPU access portal for student records, college automation, and zero-marginal-cost traffic.
 3. **Students' own free layer:**
    - Students use Gemini API free-tier keys for prototyping with non-personal data (Nepal is supported, no card needed).
    - Students use Azure for Students' $100 credit.

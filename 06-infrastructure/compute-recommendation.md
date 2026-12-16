@@ -25,16 +25,31 @@ Demand from discovery Round 06 [ESTIMATE: user]:
 
 **Key point:** most projects need API credits, not GPUs. GPU hardware matters mainly for deep learning, fine-tuning and hosting models locally.
 
-## 2. The three ways to get compute
+## 2. The four separate infrastructure and API layers
 
-| | Free tiers | Cloud GPU rental | Pay-per-use APIs | Own hardware |
+Keep **physical GPU**, **CPU VPS**, **cloud GPU**, and **agentic API keys** operationally separate so GPU training crashes or queues never disrupt web apps, `n8n` agents, or API gateways:
+
+| Layer | Examples | Typical cost | Strengths | Weaknesses / Role |
 |---|---|---|---|---|
-| Examples | Kaggle (2×T4, ~30 h/week, UNVERIFIED), Colab free, Lightning AI, Modal Starter | RunPod, Vast.ai, Jarvislabs; big clouds cost 2–3× more | OpenRouter gateway to Claude Haiku, GPT small models, Gemini Flash-Lite, DeepSeek, Qwen | GPU workstation on campus |
-| Typical cost | $0 | L4 ~$0.33–0.44/h; A100 80 GB ~$0.73–1.49/h | ~$1–10 per typical student project on cheap models | Upfront purchase plus electricity and maintenance |
-| Strengths | Free; already in use | Cheapest at our volume; any GPU size; no upkeep | Cheapest for app projects; no hardware | Always on; no payment-card limits; data stays on campus; hands-on infrastructure learning |
-| Weaknesses | Quotas, timeouts, no guarantees | Needs international payment; usage must be supervised | Needs international payment; data privacy rules | Very high late-2026 prices; one machine causes queues; upkeep falls to a small team |
+| **1. Physical GPU server** *(on-premise)* | Existing RTX 4090 (24 GB) + Tier 1/2/3 nodes (24 GB / A100 80 GB / PRO 6000 96 GB) | Capex + ~$800–1,300/yr OPEX | Always on; privacy-safe local Nemotron/open models; zero card limits; hands-on learning | High late-2026 prices; queues during peaks; upkeep falls to small team |
+| **2. CPU VPS / app server** *(separate from GPU)* | Existing King's CPU server, or external VPS (4 vCPU, 8 GB RAM: Hetzner ~$7–11/mo; DigitalOcean/Linode $48/mo, checked 2026-12) | $0 on existing server, or ~$84–576/yr external | Isolates `n8n` agentic workflows, `LiteLLM` key proxy, student agent backends & portal SSO from GPU jobs | CPU/RAM only; no GPU inference (calls local GPU endpoint or APIs) |
+| **3. Cloud GPU server** *(free + rental bursts)* | Kaggle (2×T4), Colab free, Modal ($30/mo), RunPod, Vast.ai, Jarvislabs, AWS credits, DataHub/YetiCloud.AI (NPR) | $0 free; L4 ~$0.33–0.44/h; A100 80 GB ~$0.84–1.49/h | Cheapest at current volume; bursts for 30 DL projects & 14B–70B fine-tuning | Needs international card (unless NPR cloud); quotas on free tiers |
+| **4. Agentic & LLM API keys** *(separate pool)* | OpenRouter org + optional LiteLLM on VPS across **Gemini, Claude, GPT, Nemotron, Llama, Qwen, DeepSeek, Kimi K3** | ~$0.60–2.60 per 12M-token project on cheap tier | No GPU needed for ~100 chatbot/RAG/agent apps; hard per-key caps & model allow-lists | Needs international card; PRC-hosted endpoints unsuitable for sensitive data |
 
 ## 3. Costs at our volume
+
+### Free compute resources (NPR 0, checked 2026-12)
+
+Use free tiers before spending cloud GPU or local workstation hours (full limits and sources in [cloud-gpu-options.md](cloud-gpu-options.md) §1 and §3):
+
+| Service | GPU / compute | Free quota | Best fit for King's | Caveat / Nepal note |
+|---|---|---|---|---|
+| **Kaggle Notebooks** | 2× T4 (32 GB) or P100 16 GB; TPU | ~30 GPU-h/wk, 12 h sessions (UNVERIFIED) | Default coursework ML, small DL, 7B QLoRA | Phone verification; works in Nepal |
+| **Google Colab (free)** | T4 reported (dynamic) | ≤12 h sessions, dynamic limits | Quick class notebooks & experiments | Unreliable for long training runs |
+| **Lightning AI (Free)** | T4, L4, L40S, A100, H100 + CPU Studio | 40 credits/mo (~50 L4-h, UNVERIFIED); 50 GB storage | Persistent Studios & short A100/H100 tests (4 h cap) | 2 concurrent single-GPU Studios |
+| **Modal (Starter & Academic)** | T4 to H100 (serverless) | **$30/mo** free; up to **$10,000** academic credits | Python batch jobs, inference endpoints, MSAI research | Not interactive notebooks; academic application |
+| **Hugging Face ZeroGPU** | 48 GB / 96 GB PRO 6000 | 5 min/day free (2 min unauth; 40 min PRO) | Student Gradio AI demo showcases | Inference demos only, not training |
+| **AWS Research / Azure Students** | AWS GPUs / Azure $100 | Up to **$5,000** student / faculty grants (AWS); **$100/yr** (Azure) | Faculty/MSAI research bursts; CPU/API cloud labs | Nepal eligible on AWS; Azure GPU quota often 0 |
 
 ### Recurring, per year
 
@@ -49,13 +64,18 @@ Demand from discovery Round 06 [ESTIMATE: user]:
 
 Landed cost is estimated at about 1.19 × the US price: 5% customs duty, 13% VAT, plus freight. The duty rate is UNVERIFIED against the official 2083/84 tariff.
 
-| Build | Key parts | US price | Landed in Nepal | What it can do |
-|---|---|---|---|---|
-| **A — Entry workstation** | RTX 5070 Ti 16 GB, Ryzen 9 9950X, 64 GB RAM, 6 TB NVMe, 3 kVA online UPS | ~$5,000–5,500 | **~$6,000–6,500 (≈ NPR 9–10 lakh)** | Course deep learning; QLoRA up to 14B; running 7–14B models for student apps; 1–2 heavy users at a time |
-| **B — Full workstation** | RTX PRO 6000 Max-Q 96 GB, 128 GB RAM, 10 TB NVMe, 10 GbE, 3 kVA UPS | ~$22,000 | **~$26,000 (≈ NPR 39 lakh)** | Every listed workload, including 70B models; split into 4 isolated GPU slices; shared model server for 30+ apps |
-| **C — Multi-GPU server** | 4 × RTX PRO 6000 | ~$100,000–130,000 | — | Research-scale; defer to 2027/28, when memory prices are forecast to ease |
+Because King's **already has one RTX 4090 (24 GB)** server (shared with video editing, D-010), the phased hardware ladder below keeps Tier 1 at the **24 GB class** (instead of stepping down to 16 GB) and frames **3 phased options** by resource and budget around an **A100 80 GB** middle target:
 
-Running cost for Build B is about $800–1,300 per year, of which electricity is about $310. Build A costs less to run.
+| Phase / Tier | Hardware option | US price | Landed in Nepal | Concurrent users & local models (incl. Nemotron) |
+|---|---|---|---|---|
+| **Existing baseline** | **1 × RTX 4090 (24 GB)** (shared with video editing) | Already owned | — | Off-hours portal node; ~15–25 users on 8B, ~2–5 on Nemotron 3 Nano Q4; no MIG |
+| **Phase 1 / Tier 1 (Entry 24 GB)** | **Similar 24 GB workstation**: **RTX PRO 4000 Blackwell 24 GB** ECC *(or used RTX 4090 24 GB; D-009 baseline was RTX 5070 Ti 16 GB)* | ~$5,000–6,600 | **~$6,000–7,850 (≈ NPR 8.9–11.6 lakh)** | Doubles 24 GB campus capacity alongside off-hours 4090; ~15–25 users on 8B, fits **Nemotron 3 Nano (30B-A3B)** Q4 tightly |
+| **Phase 2 — Step-down** | **RTX 5090 (32 GB)** *(or **RTX PRO 5000 48 GB** ECC)* | ~$12,000–16,500 | **~$14,300–19,650 (≈ NPR 21–29 lakh)** | **~35–60 users** on 8B / Nemotron 3 Nano Q4; **~10–15** on 32B Q4; workstation-friendly; no MIG on 5090 |
+| **Phase 2 — Middle (A100)** | **NVIDIA A100 80 GB PCIe** server *(used/refurb vs. new enterprise)* | ~$11,500–14,000 (used) · ~$21,500–31,500 (new) | **≈ NPR 20–25 lakh** (used) · **≈ NPR 38–56 lakh** (new) | **~60–100+ users** on 8B–14B / Nemotron 3 Nano; **~5–15** on **Nemotron 3 Super (120B-A12B)** Q4 & 70B Q4; **MIG ×7**; passive server chassis required |
+| **Phase 3 — Step-up** | **RTX PRO 6000 Max-Q (96 GB)** *(Build B; or **H200 NVL 141 GB** ceiling)* | ~$20,000–25,000 *(H200 ~$40–45k+)* | **≈ NPR 35–44 lakh** *(H200 ≈ NPR 70–80+ lakh)* | **~60–100+ users** (H200: 100–200+) on 8B–32B; **~15–30** (H200: 30–50+) on Nemotron 3 Super Q4 / 70B; **MIG ×4** (PRO 6000 fits standard workstation + 3 kVA UPS) |
+| **Future — Multi-GPU** | **4 × RTX PRO 6000** server | ~$100,000–130,000 | — | Research-scale (incl. Nemotron 3 Ultra / full multi-node); defer to 2027/28 |
+
+Running cost for a single 300–500 W workstation (PRO 6000 Max-Q / A100 class) is about $800–1,300 per year, of which electricity is about $310. Tier 1 (24 GB) costs less to run.
 
 ## 4. Buy or rent?
 
@@ -89,15 +109,20 @@ Running cost for Build B is about $800–1,300 per year, of which electricity is
 
 **Year-1 estimate for this recommendation:** about NPR 9–10 lakh one-time, plus about NPR 3.5 lakh recurring. Interns and staff are not included; they are costed in `10-roadmap`.
 
-## 5a. Existing RTX 4090 and the GPU access portal
+## 5a. Existing RTX 4090, 3-tier phased upgrade proposal, and the GPU access portal
 
-- **King's already has one RTX 4090 (24 GB),** but it is shared with video editing and other non-academic work [ESTIMATE: user]. It cannot guarantee GPU time for coursework, projects or a campus AI model, so a dedicated academic machine (Build A) is still needed (D-010).
-- **GPU access portal.** The dedicated machine is shared through one portal, built from open-source software (no licence cost), as described in [onprem-gpu-options.md](onprem-gpu-options.md) §6:
+- **King's already has one RTX 4090 (24 GB),** but it is shared with video editing and other non-academic work [ESTIMATE: user]. It cannot guarantee GPU time for coursework, projects or a campus AI model, so a dedicated academic machine is still needed (D-010).
+- **Proposed Tier 1 update (for user decision vs. D-009):** Because King's already owns a 24 GB RTX 4090, adding **one similar 24 GB-class dedicated GPU workstation** (**RTX PRO 4000 Blackwell 24 GB** ECC at ≈ NPR 8.9–10.3 lakh landed, or used 4090 at ≈ NPR 10.3–11.6 lakh) avoids dropping to 16 GB in Phase 1 while keeping the Phase 1 budget envelope near NPR 9–11 lakh. Combined with off-hours access to the existing 4090, the college gets two 24 GB nodes on the portal.
+- **Proposed Phase 2 / Phase 3 options (for user decision):**
+  1. **Step-down (≈ NPR 21–29 lakh landed):** **RTX 5090 32 GB** or **RTX PRO 5000 48 GB** workstation (~35–60 concurrent interactive users on 8B or Nemotron 3 Nano Q4).
+  2. **Middle — A100 80 GB PCIe (≈ NPR 20–25 lakh used / ≈ NPR 38–56 lakh new):** Data-center server with **MIG ×7** (~60–100+ users on 8B–30B MoE; runs Nemotron 3 Super 120B-A12B Q4 & 70B Q4; needs passive server cooling).
+  3. **Step-up (≈ NPR 35–44 lakh / ≈ NPR 70–80+ lakh ceiling):** **RTX PRO 6000 Max-Q 96 GB** (MIG ×4, fits standard workstation + 3 kVA UPS) or **H200 NVL 141 GB** (MIG ×7, 100–200+ users, server rack).
+- **GPU access portal & separate CPU VPS.** Keep orchestration (`n8n` agent workflows, `LiteLLM` key proxy, student agent backends, and portal SSO/web UI) on a **separate CPU server / VPS** (existing King's server or a 4 vCPU / 8 GB RAM VPS, ~$7–48/mo) rather than inside the GPU box, so training runs or OOM errors never disrupt agent apps or workflow automation. The physical GPU node runs only compute services through one open-source portal ([onprem-gpu-options.md](onprem-gpu-options.md) §6):
   - **JupyterHub** for browser notebooks, each student in their own container with CPU and RAM limits, signing in with the college Google account.
   - **A job queue (Slurm)** for training and fine-tuning runs, with per-student GPU-hour quotas and time limits so deadline peaks stay fair.
-  - **A shared model endpoint (vLLM or Ollama)** that serves the campus AI model to student apps through an OpenAI-compatible API.
-  - **Booking and usage logs,** which also produce the evidence for the Build B triggers in §5.
-- **Option, not decided:** the 4090 could join the portal as a second GPU outside video-editing hours (for example, nights and weekends), if its owners agree.
+  - **A shared model endpoint (vLLM or Ollama)** that serves the campus AI model (e.g., **Nemotron 3 Nano** or 8B/14B models) to student apps through an OpenAI-compatible API.
+  - **Booking and usage logs,** which also produce the evidence for Phase 2/3 upgrade triggers.
+- **Option, not decided:** the existing 4090 joins the portal as a second GPU outside video-editing hours (for example, nights and weekends), if its owners agree.
 
 ## 6. Before any purchase
 
@@ -114,11 +139,15 @@ Numeric extracts of the figures above and in the linked research notes, kept her
 <!-- dashboard:builds -->
 | Build | US low (USD) | US high (USD) | Landed low (USD) | Landed high (USD) |
 |---|---|---|---|---|
-| A — Entry (RTX 5070 Ti 16 GB) | 5000 | 5500 | 6000 | 6500 |
-| B — Full (RTX PRO 6000 96 GB) | 20000 | 25000 | 23800 | 29750 |
-| C — Server (4 × RTX PRO 6000) | 100000 | 130000 | 119000 | 154700 |
+| T1: 24 GB (PRO 4000 / 4090) | 5000 | 6600 | 6000 | 7850 |
+| T2-Down: 32–48 GB (5090 / PRO 5000) | 12000 | 16500 | 14300 | 19650 |
+| T2-Mid: A100 80 GB (used) | 11500 | 14000 | 13700 | 16650 |
+| T2-Mid: A100 80 GB (new) | 21500 | 31500 | 25600 | 37500 |
+| T3-Up: RTX PRO 6000 96 GB | 20000 | 25000 | 23800 | 29750 |
+| T3-Max: H200 NVL 141 GB | 40000 | 45000 | 47600 | 53550 |
+| Future: 4× PRO 6000 Server | 100000 | 130000 | 119000 | 154700 |
 
-Build B and C landed ranges apply the 1.19 planning multiplier to the US range (UNVERIFIED duty rate).
+Landed ranges apply the 1.19 planning multiplier to the US range (UNVERIFIED duty rate). Note: D-009's 16 GB RTX 5070 Ti baseline sits at $5,000–5,500 US ($6,000–6,500 landed).
 
 <!-- dashboard:recurring -->
 | Item | Low (USD) | High (USD) |
@@ -168,7 +197,10 @@ Build B and C landed ranges apply the 1.19 planning multiplier to the US range (
 <!-- dashboard:gpu-capacity -->
 | GPU | VRAM GB |
 |---|---|
-| RTX 5070 Ti (Build A) | 16 |
-| RTX 5090 | 32 |
-| RTX PRO 6000 (Build B) | 96 |
+| RTX PRO 4000 / 4090 (Tier 1) | 24 |
+| RTX 5090 (Tier 2 step-down) | 32 |
+| RTX PRO 5000 (Tier 2 step-down) | 48 |
+| A100 80 GB PCIe (Tier 2 middle) | 80 |
+| RTX PRO 6000 Max-Q (Tier 3 step-up) | 96 |
+| H200 NVL (Tier 3 ceiling) | 141 |
 
