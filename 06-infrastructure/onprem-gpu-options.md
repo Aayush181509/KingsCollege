@@ -336,10 +336,10 @@ Best for course DL, QLoRA up to 14B, inference up to 14B at 8-bit or 32B at 3–
    - Each student gets a container with per-user CPU/RAM limits.
    - GPU access is assigned per container (a specific MIG instance, or the shared GPU).
    - Authenticate with the college Google or LDAP account.
-   - **UNVERIFIED:** standard deployment practice. I did not fetch these docs this session.
+   - Checked 2026-12-17 (R-022); design in [gpu-access-portal.md](gpu-access-portal.md).
 2. **Slurm for batch jobs.**
    - Students submit `sbatch` scripts for training and fine-tuning. Queues enforce fairness through limits and priority.
-   - Slurm's generic resources (GRES) support whole GPUs, **MIG devices**, and GPU sharing via **shards** and **CUDA MPS**: https://slurm.schedmd.com/gres.html. The page timed out when I fetched it, so this is **UNVERIFIED** this session, though it is long-standing Slurm functionality.
+   - Slurm's generic resources (GRES) support whole GPUs, **MIG devices**, and GPU sharing via **shards** and **CUDA MPS**: https://slurm.schedmd.com/gres.html. Checked 2026-12-17 (R-022): shards do not fence memory between jobs by default.
 3. **MIG (hardware partitioning).** RTX PRO 6000 Blackwell only, not GeForce.
    - Up to **4 isolated instances** per card, each with its own memory and fault isolation.
    - Requires driver R580 ≥ 580.82.07 (NVIDIA MIG user guide, https://docs.nvidia.com/datacenter/tesla/mig-user-guide/latest/supported-gpus.html, checked 2026-12).
