@@ -10,7 +10,7 @@ Courses are grouped by how much AI they need, not by year of study.
 
 | Tier | What it covers | Who | How students use AI | What they need |
 |---|---|---|---|---|
-| **1. Foundation** | General education every student takes | All ~1,500 students | Writing feedback, research help, concept explanation, all with disclosure; checking AI output | AI literacy module, institutional AI assistant accounts, the AI-use policy. **No compute** |
+| **1. Foundation** | General education every student takes | All 1,000+ students | Writing feedback, research help, concept explanation, all with disclosure; checking AI output | AI literacy module, institutional AI assistant accounts, the AI-use policy. **No compute** |
 | **2. Core** | Each program's required backbone | Each program | Coding help, data analysis, notebooks, AI-assisted spreadsheets and research | Coding assistant, free notebooks (Colab, Kaggle), lab PCs, analytics tools. **CPU or free GPU** |
 | **3. Specialized** | Concentration courses where AI is the subject or a main tool | Concentration cohorts | Building models and AI apps, generating images and media, predictive analytics | Shared API credit pool, GPU hours, a local model server, BI and cloud tools. **GPU and API** |
 | **4. Capstone & Industry** | Capstones, theses, internships, entrepreneurship | Final-year and Master's students | Fine-tuning, deploying products, research with real data | Reserved GPU time, fine-tuning capacity, hosting on King's servers, research credits, industry mentors. **Heaviest** |

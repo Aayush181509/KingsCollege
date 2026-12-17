@@ -14,7 +14,7 @@ Findings from Phase 1 discovery. Rounds 01–04 were conducted in a ChatGPT sess
 - Programs: BIT, BSCS, BBA, MBA, MSAI, MSIE. [ESTIMATE: user]
 - Two broad divisions: **Technology** and **Business**. [ESTIMATE: user]
 - Program-to-division mapping: Technology = BIT, BSCS, MSAI; Business = BBA, MBA. MSIE's placement is unconfirmed. [ASSUMPTION]
-- About **1,500 students**, mostly undergraduate. [ESTIMATE: user]
+- About **1,500 students**, mostly undergraduate. [ESTIMATE: user] *Superseded by Round 09: 1,000+ students.*
 - About **50–80 faculty members**. [ESTIMATE: user]
 - The Center should serve both divisions. [ESTIMATE: user]
 
@@ -115,6 +115,21 @@ Findings from Phase 1 discovery. Rounds 01–04 were conducted in a ChatGPT sess
 
 ## Round 08 — Sizing for the presentation (2026-12-14)
 
-- Size the college-wide local AI model for **60–70 students using it at the same time**, not all ~1,500 students. [ESTIMATE: user]
+- Size the college-wide local AI model for **60–70 students using it at the same time**, not the whole student body. [ESTIMATE: user]
 - **Correction (2026-12-14):** King's already has **one NVIDIA RTX 4090 GPU (24 GB)** on campus. The earlier finding of "no GPU servers identified" (Round 03) is superseded. It is **dual-use**: it also serves video editing and other non-academic work, so it is not dedicated to teaching or research. [ESTIMATE: user]
 - The college therefore still needs **dedicated academic GPU compute**, shared with students and faculty through a **GPU access portal** (recorded as D-010). [ESTIMATE: user]
+
+## Round 09 — Actual student numbers (2026-12-17)
+
+Supplied by the user as the actual student data. These replace the ~1,500 figure from Round 02.
+
+| Group | Students |
+|---|---|
+| Total | 1,000+ |
+| Technology programs | 500+ |
+| MSAI | 20 |
+| MBA — Data Analytics | 30 |
+| MBA — Applied AI in Business | 30 |
+
+- Not stated: whether the 20 MSAI students are counted inside the 500+ Technology figure, and the split between BSIT and BSCS.
+- *Implication:* the three AI-focused Master's groups total **80 students**. They are the most predictable users of the API pool and, for MSAI, of GPU time.

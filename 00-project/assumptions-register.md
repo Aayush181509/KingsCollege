@@ -4,7 +4,7 @@ Items treated as working assumptions until verified. Remove an item, or mark it 
 
 | ID | Assumption | Why it matters | How to verify | Status |
 |---|---|---|---|---|
-| A-001 | About 1,500 students and 50–80 faculty | Sizing of training, licenses, computing | Official figures from administration | Open |
+| A-001 | 1,000+ students (500+ Technology) and 50–80 faculty | Sizing of training, licenses, computing | Official faculty count from administration | Open for the faculty count. Student numbers supplied by the user (discovery Round 09) |
 | A-002 | MSIE sits in the Business division | Which learning pathway (B or C) MSIE students follow | Program handbook / academic office | Open. MSIE is not listed on the King's website (checked 2026-12-14); confirm whether it is offered |
 | A-003 | No institutional AI policy exists | Whether to draft a new policy or revise an existing one | Ask academic leadership; check Westcliff policies that may already apply | Open |
 | A-004 | No GPU hardware exists on campus | Baseline for the infrastructure gap | Asked the user | **Resolved: false.** King's has one RTX 4090 (24 GB), shared with video editing, so not dedicated to academic use (discovery Round 08) |

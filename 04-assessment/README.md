@@ -10,7 +10,7 @@
 
 - How do we distinguish a student who uses AI to learn from one who outsources the work?
 - Which assessment types in each program carry the highest risk?
-- How do we scale viva or defense to 1,500 students without overloading faculty?
+- How do we scale viva or defense to 1,000+ students without overloading faculty?
 
 **Evidence:** [../01-evidence/literature/ai-learning-and-assessment.md](../01-evidence/literature/ai-learning-and-assessment.md)
 
