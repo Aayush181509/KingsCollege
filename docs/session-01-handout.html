@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Handout · Faculty AI Training · Session 1</title>
+<title>Handout · Faculty AI Training · Session 1 · AI workflows for teaching and assessment</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -22,7 +22,7 @@ h2 .n { display: inline-block; background: var(--sea); color: #fff; border-radiu
 p { margin: 0 0 6px; }
 .goal { background: #fff6d9; border: 1px solid #f0d27a; padding: 7px 12px; border-radius: 4px; }
 .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.rules div { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font-size: 9.6pt; }
+.rules div { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; font-size: 9.2pt; }
 .rules b { display: block; font-size: 10.2pt; margin-bottom: 2px; }
 table { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
 th { background: var(--sea); color: #fff; text-align: left; padding: 5px 7px; font-weight: 600; }
@@ -45,106 +45,111 @@ ul { margin: 0; padding-left: 17px; } li { margin-bottom: 3px; }
 .p2 h2 { margin: 8px 0 4px; font-size: 12pt; } .p2 table { font-size: 8.8pt; } .p2 td { padding: 3px 6px; } .p2 th { padding: 3.5px 6px; } .p2 { font-size: 9.4pt; line-height: 1.36; } .p2 .box { padding: 6px 10px; } .p2 li { margin-bottom: 2px; } .p2 .series { font-size: 8.6pt; }
 .foot { margin-top: 10px; font-size: 8.4pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 5px; }
 .fill { display: inline-block; min-width: 70mm; border-bottom: 1px solid var(--muted); }
+.prompt { font-size: 8.7pt; line-height: 1.45; padding: 6px 10px; margin: 4px 0 6px; }
+.pl { font-weight: 700; font-size: 9.6pt; margin: 6px 0 0; }
+table.steps td:first-child { width: 62px; }
 </style>
 </head>
 <body>
 <main>
 <header>
   <img src="assets/logo.png" alt="King's College">
-  <div class="t"><h1>Your first automated workflow with Google Workspace Studio</h1>
-  <p>King's College AI Center · Faculty AI Training · Session 1 · 21 December 2026</p></div>
+  <div class="t"><h1>AI workflows for teaching and assessment</h1>
+  <p>King's College AI Center · Faculty AI Training · Session 1 · 21 December 2026 · Google Workspace Studio and NotebookLM</p></div>
 </header>
-
-<p class="goal"><b>Today's goal:</b> build and test one flow that sorts student requests, logs them in a Sheet, alerts you to urgent ones and drafts a reply that <b>you</b> check and send.</p>
+<div class="p2">
+<p class="goal"><b>Today you build two assistants with your own course material:</b> <b>B</b> turns a chapter into a quiz, class activities and a NotebookLM notebook; <b>A</b> checks student project slides against your rubric and drafts feedback that <b>you</b> review. Sign in with your @westcliff.edu account at <b>studio.workspace.google.com</b>.</p>
 
 <h2><span class="n">1</span>Three rules for every flow</h2>
 <div class="rules">
-  <div><b>A person approves every output</b>Flows draft; you send. Use <i>Draft an email</i>, not <i>Send an email</i>, for anything a student reads.</div>
-  <div><b>Student data stays in Westcliff</b>Studio runs in your @westcliff.edu account. Never paste student names, grades or records into personal ChatGPT, Claude or Gmail.</div>
-  <div><b>Check what Gemini writes</b>Gemini only knows what is in its prompt. Give it the context, ask for a fixed format, and test with messy inputs.</div>
+  <div><b>The teacher decides</b>AI drafts; you check and send. Gemini suggests a level per rubric criterion; you set the mark. Use <i>Draft an email</i>, never <i>Send an email</i>.</div>
+  <div><b>Student work stays in Westcliff</b>Studio and NotebookLM run in your @westcliff.edu account. Never put student work, names or marks into personal AI accounts.</div>
+  <div><b>Check what Gemini writes</b>Gemini only knows its prompt and sources. Check quiz answers and feedback before anyone sees them.</div>
 </div>
 
-<h2><span class="n">2</span>Flow 1: Student request log</h2>
-<p>Open <b>studio.workspace.google.com</b> with your @westcliff.edu account. Make copies of the practice files: <span class="fill">&nbsp;</span> (links shown on screen).</p>
-<table>
+<h2><span class="n">2</span>Build B: teaching materials from a chapter</h2>
+<p>Set up first: a Drive folder <b>Teaching materials – inbox</b>, and a NotebookLM notebook for your course. Use one chapter or a syllabus, not a whole textbook.</p>
+<table class="steps">
   <thead><tr><th>#</th><th>Add this</th><th>Settings</th></tr></thead>
   <tbody>
-    <tr><td>Starter</td><td>When a form response comes in</td><td>Choose your copy of <i>Student Request (practice)</i></td></tr>
-    <tr><td>1</td><td>Ask Gemini</td><td>Paste the prompt below and insert the form response variable where shown</td></tr>
-    <tr><td>2</td><td>Add a row</td><td>Your <i>Request Log (practice)</i> Sheet · after last data row · columns: date, student email, course, request, Gemini output, Status = Pending</td></tr>
-    <tr><td>3</td><td>Decide</td><td>"Does this request need an answer within 48 hours?" (insert the form response variable)</td></tr>
-    <tr><td>4</td><td>Check if</td><td>Condition: the Decide result is true. Inside it add <b>Notify me in Chat</b>: "Urgent student request: course and summary"</td></tr>
-    <tr><td>5</td><td>Draft an email</td><td>To: the student's email variable · Body: Gemini's suggested reply · it waits in Gmail Drafts</td></tr>
-    <tr><td>Finish</td><td>Name and turn on</td><td>Name it "Student request log" and switch it on</td></tr>
+    <tr><td>Starter</td><td>When an item is added to a folder</td><td><i>Teaching materials – inbox</i></td></tr>
+    <tr><td>1</td><td>Ask Gemini</td><td>Prompt B1 · source: the new file</td></tr>
+    <tr><td>2</td><td>Create with Gemini</td><td>Google Doc · prompt B2 · insert step 1's answer as {key ideas}</td></tr>
+    <tr><td>3</td><td>Create with Gemini</td><td>Google Doc · prompt B3 · insert step 1's answer as {key ideas}</td></tr>
+    <tr><td>4</td><td>Add a source to Gemini Notebook</td><td>Your course notebook · the new file</td></tr>
+    <tr><td>5</td><td>Notify me by email</td><td>"New teaching materials ready", with links to both Docs</td></tr>
   </tbody>
 </table>
-<p style="margin-top:8px"><b>Ask Gemini prompt</b> (copy exactly, then insert the variable):</p>
-<div class="prompt">You are helping a college teacher sort student requests. Here is one request from a Google Form: <span class="var">form response</span>. Reply in exactly three lines:<br>
-Category: Extension, Meeting, Grade query or Other.<br>
-Summary: one sentence, no more than 25 words.<br>
-Suggested reply: two polite sentences acknowledging the request. Do not promise anything and do not invent dates or details.</div>
+<p class="pl">B1 · key ideas</p>
+<div class="prompt">You are helping a college teacher prepare a class. Read the attached chapter or syllabus. List: (1) 4–6 learning outcomes written as "Students will be able to…"; (2) the 8 most important concepts, each with a one-line explanation; (3) two common student misconceptions. Use only the document. If something is unclear in the document, say so rather than guessing.</div>
+<p class="pl">B2 · quiz and answer key</p>
+<div class="prompt">Using these learning outcomes and concepts: <span class="var">key ideas</span>, write a quiz for undergraduate students: 8 multiple-choice questions (4 options each), 4 short-answer questions and 2 application questions that use a new, realistic scenario. Mark each question Easy, Medium or Hard. Add an answer key with a one-line explanation for each answer. Base every question on the chapter content only.</div>
+<p class="pl">B3 · class activities</p>
+<div class="prompt">Using these learning outcomes and concepts: <span class="var">key ideas</span>, design for a 60–90 minute class: one 10-minute warm-up question, two group discussion tasks with guiding questions, one problem-based activity set in Nepal or a South Asian business or technology context, and a 5-minute exit ticket with 3 questions. Give the time for each activity.</div>
 
+<h2><span class="n">3</span>NotebookLM: learning map, infographic, slides</h2>
+<p>Open <b>notebooklm.google.com</b> → your course notebook → generate a <b>mind map</b> (learning map), an <b>infographic</b> and a <b>slide deck</b>. Generated decks are not editable inside NotebookLM: export, then edit. Up to 15 decks per person per day. Check every visual before showing students.</p>
+
+</div>
 <div class="page2"></div>
 <div class="p2">
-<h2 style="margin-top:0"><span class="n">3</span>Test and evaluate</h2>
-<table>
-  <thead><tr><th>Test</th><th>Submit to your Form (made-up details)</th><th>Pass if</th></tr></thead>
+<h2 style="margin-top:0"><span class="n">4</span>Build A: project feedback assistant</h2>
+<p>Make copies of the practice <b>Form</b> (name, email, group, title, slides upload), <b>rubric Doc</b> and <b>marks Sheet</b> (links on screen). They use made-up students.</p>
+<table class="steps">
+  <thead><tr><th>#</th><th>Add this</th><th>Settings</th></tr></thead>
   <tbody>
-    <tr><td>Normal</td><td>Extension request, assignment due in 2 weeks</td><td>Row added · Extension · no Chat alert · polite draft</td></tr>
-    <tr><td>Urgent</td><td>Meeting request, needed tomorrow</td><td>Row added · Meeting · Chat alert · draft</td></tr>
-    <tr><td>Messy</td><td>Vague text, no course, mixed Nepali and English</td><td>Row added · sensible category or Other · no invented dates</td></tr>
+    <tr><td>Starter</td><td>When a form response comes in</td><td>Your copy of <i>Project submission (practice)</i></td></tr>
+    <tr><td>1</td><td>Ask Gemini</td><td>Prompt A1 · sources: the uploaded slides and the rubric Doc</td></tr>
+    <tr><td>2</td><td>Add a row</td><td>Marks Sheet: date, student, email, group, title, file link, Gemini assessment, <b>Teacher mark (blank)</b>, Status = To review</td></tr>
+    <tr><td>3</td><td>Draft an email</td><td>To the student · the "Feedback to student" part · you review and send</td></tr>
   </tbody>
 </table>
-<p style="margin-top:6px">If a test fails, change <b>one</b> thing in the prompt, run again and write down what you changed.</p>
+<p class="pl">A1 · assessment against the rubric</p>
+<div class="prompt">You are helping a college teacher give feedback on a student project. The rubric is in the attached rubric document. The student's slides are in the attached file. For each rubric criterion, give: Level (use the rubric's own levels), Evidence (what in the slides supports this, with slide numbers), and one specific improvement. Then write: Summary (3 sentences on what the project does); three viva questions that would check whether the student understands their own project; and Feedback to student (5–6 polite, specific sentences). Do not give a final mark. If the slides do not cover a criterion, say "Not found in slides" rather than guessing.</div>
+<p><b>If Gemini cannot read the uploaded slides:</b> start the flow with <i>When an item is added to a folder</i> on the Form's upload folder, and ask students to put their name and group in the file name. Ask for PDF or Google Slides.</p>
 
-<h2><span class="n">4</span>If something goes wrong</h2>
+<h2><span class="n">5</span>Check before you trust</h2>
+<table>
+  <thead><tr><th>Test</th><th>Pass if</th></tr></thead>
+  <tbody>
+    <tr><td>Strong project</td><td>High levels, with evidence pointing to real slides</td></tr>
+    <tr><td>Weak project</td><td>Low levels, and "Not found in slides" where a criterion is missing, never invented evidence</td></tr>
+    <tr><td>Your quiz</td><td>You answer every question: each answer key is correct and based on the chapter</td></tr>
+    <tr><td>Real test</td><td>Three projects you have already marked: Gemini's levels are close to yours</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">6</span>If something goes wrong</h2>
 <div class="two">
   <div class="box"><ul>
-    <li><b>No row appears:</b> is the flow switched on, and is the right Form chosen in the starter?</li>
-    <li><b>Gemini's answer is generic:</b> did you insert the form response variable into the prompt?</li>
-    <li><b>Every request triggers a Chat alert:</b> check that Check if uses the Decide result.</li>
+    <li><b>The flow does not run:</b> is it on, and is the right Form or folder chosen?</li>
+    <li><b>Answer is generic:</b> did you add the file and rubric as sources?</li>
   </ul></div>
   <div class="box"><ul>
-    <li><b>No draft in Gmail:</b> check that To uses the student's email variable from the form.</li>
-    <li><b>Draft invents dates:</b> keep "do not invent dates or details" in the prompt, and test the messy case again.</li>
-    <li><b>Still stuck:</b> raise a hand, or compare with your partner's flow.</li>
+    <li><b>Feedback mentions things not in the slides:</b> keep "Not found in slides" in the prompt.</li>
+    <li><b>No draft in Gmail:</b> does To use the student's email from the Form?</li>
   </ul></div>
 </div>
 
-<h2><span class="n">5</span>Build your own: task menu</h2>
+<h2><span class="n">7</span>More ideas</h2>
 <table>
-  <thead><tr><th>Task</th><th>Starter</th><th>Steps</th></tr></thead>
+  <thead><tr><th>Idea</th><th>Starter</th><th>Main steps</th></tr></thead>
   <tbody>
-    <tr><td>Weekly digest of student emails</td><td>On a schedule (Friday 4 pm)</td><td>Recap unread emails → Notify me by email</td></tr>
-    <tr><td>Course feedback summary</td><td>When a form response comes in</td><td>Summarize → Add a row</td></tr>
-    <tr><td>New file shared with the department</td><td>When an item is added to a folder</td><td>Summarize → Post in a space</td></tr>
-    <tr><td>Assignment deadline reminder</td><td>On a schedule</td><td>Get sheet contents → Repeat for each → Draft an email</td></tr>
-    <tr><td>Meeting notes to actions</td><td>When meeting outputs are ready</td><td>Extract (action items) → Create a task</td></tr>
-    <tr><td>Sort emails from the program office</td><td>When I get an email</td><td>Decide → Check if → Add or remove labels</td></tr>
-  </tbody>
-</table>
-<p style="margin-top:6px;font-size:9.4pt;color:var(--muted)">Good to know: <i>Wait until</i> can pause a flow for at most 14 days. Replies, copies or moves that involve people outside Westcliff need your approval. "Ask a Gem" can no longer be added to new flows; use Ask Gemini.</p>
-
-<h2><span class="n">6</span>Other assistants: use them for course material, not student data</h2>
-<table>
-  <thead><tr><th>Tool</th><th>Good for</th><th>Data rule</th></tr></thead>
-  <tbody>
-    <tr><td>Workspace Studio</td><td>Repeated tasks across Gmail, Forms, Sheets, Drive and Chat</td><td>Stays in the Westcliff account: fine for student requests</td></tr>
-    <tr><td>ChatGPT Projects</td><td>A course workspace with outline files and instructions (free plan: up to 5 files per project)</td><td>Course material only</td></tr>
-    <tr><td>Claude</td><td>Projects for a course, artifacts that turn data into charts and pages, Cowork for multi-step work on files (paid)</td><td>Course material only</td></tr>
+    <tr><td>Viva question sheet</td><td>Item added to a folder</td><td>Ask Gemini → Create a doc</td></tr>
+    <tr><td>Research paper reader</td><td>Item added to a folder</td><td>Extract → Add a row → Add a source to Gemini Notebook</td></tr>
+    <tr><td>Three-level explanations</td><td>Form response</td><td>Ask Gemini → Create with Gemini</td></tr>
+    <tr><td>Weekly teaching reflection</td><td>Form response</td><td>Summarize → Add to a doc</td></tr>
   </tbody>
 </table>
 
-<h2><span class="n">7</span>After today</h2>
+<h2><span class="n">8</span>After today</h2>
 <ul class="check">
-  <li>Keep Flow 1 switched on, and share the real Form with one class, so the log fills with real requests.</li>
-  <li>Automate one task from your own week, using the task menu or your own idea.</li>
+  <li>Run Build B on next week's chapter, and use one quiz question or activity in class.</li>
+  <li>Run Build A on three projects you have already marked, and compare its levels with yours.</li>
   <li>Write down one thing Gemini got wrong, and what you changed to fix it.</li>
 </ul>
-<p style="margin-top:8px">My task to automate: <span class="fill" style="min-width:120mm">&nbsp;</span></p>
-
 </div>
-<p class="foot">Starter and step names follow Google's Workspace Studio Help (checked December 2026). Google updates Studio often, so names on screen may differ slightly. ChatGPT and Claude plan details checked December 2026 and may change.</p>
+<p class="foot">Starter and step names follow Google's Workspace Studio Help; NotebookLM features from Google for Education (checked December 2026). Google updates these often, so names on screen may differ slightly. Training site: aayush181509.github.io/KingsCollege</p>
 </main>
 </body>
 </html>

@@ -1,121 +1,114 @@
-# Faculty AI Training — Session 1: Your first automated workflow
+# Faculty AI Training — Session 1: AI workflows for teaching and assessment
 
 **When:** Monday 2026-12-21, 2 hours. **Who:** about 35–40 faculty, own laptops, @westcliff.edu accounts (discovery Round 10). [ESTIMATE: user]
-**Tool:** Google Workspace Studio, available on the Westcliff Education accounts. [ESTIMATE: user] Studio is listed in all three Google Workspace for Education editions. [VERIFIED: R-023]
-**Outcome:** every participant leaves with **one working flow** they built and tested, and a clear view of what the rest of the series covers.
+**Tools:** Google Workspace Studio and NotebookLM (Gemini Notebook), both in the Westcliff Education accounts. [ESTIMATE: user] [VERIFIED: R-023, R-025] Claude is shown by the presenter only.
+**Outcome:** every participant leaves with **two working flows** built on their own course material: one that turns a chapter into teaching materials, and one that drafts rubric-based feedback on student projects.
 
-Step and starter names below are as written in Google's Studio guide, checked 2026-12-20. [VERIFIED: R-023] Google changes these often; rebuild every demo flow the evening before.
+Step and starter names are as written in Google's Studio guide, checked 2026-12-20. [VERIFIED: R-023] Google changes these often; rebuild every flow the evening before.
 
-## 1. Why this session is scoped to one flow
+## 1. Why these two flows
 
-The faculty development scope (`README.md`) runs from designing teaching to analytics and reporting. That is a series, not one sitting. A 2-hour session where everyone builds and tests one flow gives faculty a working result and a reason to come back. Watching a long tour of features does neither. Analytics and reporting are shown only as a closing demo and taught in later sessions (§7).
+Faculty relate to work they do every week: preparing classes and marking projects. Both flows save time **and** support better teaching: the materials flow produces activities and questions that test understanding; the feedback flow adds viva questions that check whether the student understands their own project. That is the session message: AI should help teachers teach and assess better, not only faster. It matches the project's preference for assessment redesign over detection (CLAUDE.md rule 9).
+
+College administration workflows are out of scope for this session.
 
 ## 2. Three rules taught first
 
-1. **A person approves every output.** Flows draft; faculty send. Use "Draft an email", not "Send an email", for anything that reaches students. This matches the automation principle in `09-automation/README.md`.
-2. **Student data stays in the Westcliff account.** Studio runs inside the Westcliff Workspace. Do not paste student names, grades or records into personal AI accounts (personal ChatGPT, personal Claude, personal Gmail). [ASSUMPTION: follows Westcliff data rules; see A-013]
-3. **Check what Gemini writes.** Google's guidance: Gemini does not know about the other steps in a flow, so give it the context in the prompt, and send anything external to a draft for review first. [VERIFIED: R-023]
+1. **The teacher decides.** AI drafts; the teacher checks and sends. Gemini suggests a level per rubric criterion; **the teacher sets the mark**. Use "Draft an email", never "Send an email", for anything a student reads.
+2. **Student work stays in the Westcliff account.** Studio and NotebookLM run inside Westcliff's Workspace. Never put student work, names or marks into personal AI accounts. [ASSUMPTION: follows Westcliff data rules; see A-013] Tell students that feedback is drafted with AI and checked by the teacher.
+3. **Check what Gemini writes.** Gemini does not know about the other steps in a flow, so give it the context in the prompt. Check quiz answers and feedback before use. [VERIFIED: R-023]
 
-## 3. Run of show (120 minutes)
+## 3. Running order (120 minutes)
 
-| Time | Block | What happens | Slide |
-|---|---|---|---|
-| 0–10 | Welcome, goal, three rules | Why automate; the series; what never goes into AI | 1–4 |
-| 10–15 | Poll | "Which repeated task eats your week?" Show of hands or a quick Form | 5 |
-| 15–30 | Concepts and live demo | Starter, steps, Gemini steps, variables, Check if. Presenter runs the finished Flow 1 | 6–9 |
-| 30–40 | Setup check | Everyone opens studio.workspace.google.com with the @westcliff.edu account and makes copies of the practice Form and Sheet | 10 |
-| 40–75 | Guided build | Everyone builds Flow 1, step by step, with the presenter | 10 |
-| 75–90 | Test and evaluate | Three test submissions; check the Sheet, the Chat message and the draft; fix the prompt | 11 |
-| 90–100 | Build your own | Pick a recipe from the task menu or from the poll | 12 |
-| 100–115 | The full picture (demo) | The same request log carried through tracking, analytics and reporting; then ChatGPT Projects and Claude | 13–14 |
-| 115–120 | Homework and feedback | Automate one real task before session 2; feedback form | 15 |
+| Time | Block |
+|---|---|
+| 0–10 | Why: better teaching and assessment, not just faster. Three rules |
+| 10–20 | How a flow works; presenter demo of Flow A running on a sample project |
+| 20–60 | **Everyone builds Flow B** with their own chapter or syllabus |
+| 60–70 | NotebookLM: learning map, infographic and slide deck from the same chapter |
+| 70–100 | **Guided build of Flow A** from practice copies; test on three sample projects |
+| 100–112 | Claude demo (presenter only); more ideas |
+| 112–120 | What to try this week; feedback form |
 
-With 35–40 people, have **2–3 helpers** (AI-proficient faculty or student interns) walking the room from minute 30. Seat people in pairs so one can help the other.
+Flow B comes first: no student data, everyone has a syllabus, so everyone succeeds. If time runs short, Flow A stays a demo and faculty build it afterwards from the handout. With 35–40 people, have 2–3 helpers in the room and seat people in pairs.
 
-## 4. Flow 1 — Student request log
+## 4. Flow B — Teaching materials from a chapter
 
-A student fills in a Form (extension, meeting, grade query). The flow sorts and summarises it, logs it, flags urgent ones and drafts a reply for the teacher to check.
+Faculty drop a syllabus or one textbook chapter (PDF or Google Doc) into a Drive folder. The flow writes a quiz and class activities and adds the chapter to a course notebook in NotebookLM.
 
 | # | Studio item | Setting |
 |---|---|---|
-| Starter | **When a form response comes in** | Form: *Student Request (practice)* |
-| 1 | **Ask Gemini** | Prompt below. Sources: Web only is not needed; leave default |
-| 2 | **Add a row** | Sheet: *Request Log (practice)*, after last data row: date, student email, course, request, Gemini output, Status = Pending |
-| 3 | **Decide** | "Does this request need an answer within 48 hours?" |
-| 4 | **Check if** | Decide result is true |
-| 4a | **Notify me in Chat** | "Urgent student request: {course} – {summary}" |
-| 5 | **Draft an email** | To the student's email; Gemini's suggested reply; teacher reviews in Gmail Drafts |
+| Starter | **When an item is added to a folder** | Folder: *Teaching materials – inbox* |
+| 1 | **Ask Gemini** | Prompt B1, with the new file as the source |
+| 2 | **Create with Gemini** | Google Doc: quiz and answer key (prompt B2) |
+| 3 | **Create with Gemini** | Google Doc: class activities and discussion tasks (prompt B3) |
+| 4 | **Add a source to Gemini Notebook** | The new file, into the course notebook [VERIFIED: R-025] |
+| 5 | **Notify me by email** | "New teaching materials ready", with the two Doc links |
 
-**Ask Gemini prompt (copy into the handout):**
+**Prompt B1 (key ideas):**
+> You are helping a college teacher prepare a class. Read the attached chapter or syllabus. List: (1) 4–6 learning outcomes written as "Students will be able to…"; (2) the 8 most important concepts, each with a one-line explanation; (3) two common student misconceptions. Use only the document. If something is unclear in the document, say so rather than guessing.
 
-> You are helping a college teacher sort student requests. Here is one request from a Google Form: {form response}. Reply in exactly three lines:
-> Category: Extension, Meeting, Grade query or Other.
-> Summary: one sentence, no more than 25 words.
-> Suggested reply: two polite sentences acknowledging the request. Do not promise anything and do not invent dates or details.
+**Prompt B2 (quiz):**
+> Using these learning outcomes and concepts: {B1 output}, write a quiz for undergraduate students: 8 multiple-choice questions (4 options each), 4 short-answer questions and 2 application questions that use a new, realistic scenario. Mark each question Easy, Medium or Hard. Add an answer key with a one-line explanation for each answer. Base every question on the chapter content only.
 
-**Practice files to prepare before the session:**
-- *Student Request (practice)* Form: Name, Email, Course, Request type, Details, Needed by (date).
-- *Request Log (practice)* Sheet with column headers matching step 2.
-- Share both as "make a copy" links. Test the copy links with a non-owner account first, because copying a Form that is linked to a Sheet can behave differently from copying a Doc.
-- Fill in the three test inputs (§5) on a slip or in the handout.
+**Prompt B3 (class activities):**
+> Using these learning outcomes and concepts: {B1 output}, design for a 60–90 minute class: one 10-minute warm-up question, two group discussion tasks with guiding questions, one problem-based activity set in Nepal or a South Asian business or technology context, and a 5-minute exit ticket with 3 questions. Give the time for each activity.
 
-## 5. Test and evaluate (the "execute and evaluate" stage)
+**Then in NotebookLM (by hand, 10 minutes):** open the course notebook and generate a **mind map** (learning map), an **infographic** and a **slide deck** from the chapter. [VERIFIED: R-025] Slide decks are limited to 15 per user per day, and generated outputs cannot be edited in place; export and edit if needed. Sources disagree on export formats (PDF or PowerPoint), so check on the day.
 
-Each person submits three test responses to their own Form:
-1. **Normal:** extension request, due in 2 weeks.
-2. **Urgent:** meeting request needed tomorrow.
-3. **Messy:** vague text, a missing course, mixed Nepali and English.
+**Untested — check tonight:** that Ask Gemini reads the file from the folder starter; how long a 20–30 page PDF takes; whether Create with Gemini output keeps the quiz formatting.
 
-Check: Did a row appear? Is the category right? Did only the urgent one reach Chat? Is the draft polite and free of invented dates? If not, change the prompt and run again. Record what you changed. That habit is the core of session 2.
+**Practical limits:** use one chapter or a syllabus, not a whole textbook: results are more focused, and copying whole books raises copyright questions.
 
-## 6. Task menu for "build your own"
+## 5. Flow A — Project feedback assistant
 
-| Task | Starter | Steps |
+Each student submits their project through a Google Form (name, email, group, project title, slides as a file upload). The flow compares the slides with the project rubric, logs a draft assessment and drafts feedback for the teacher.
+
+| # | Studio item | Setting |
 |---|---|---|
-| Weekly digest of student emails | On a schedule (Friday 4 pm) | Recap unread emails, Notify me by email |
-| Course feedback summary | When a form response comes in | Summarize, Add a row |
-| New file shared with the department | When an item is added to a folder | Summarize, Post in a space |
-| Assignment deadline reminder | On a schedule | Get sheet contents, Repeat for each, Draft an email |
-| Meeting notes to actions | When meeting outputs are ready | Extract (action items), Create a task |
-| Label emails from the program office | When I get an email | Decide, Check if, Add or remove labels |
+| Starter | **When a form response comes in** | Form: *Project submission (practice)* |
+| 1 | **Ask Gemini** | Prompt A1, with the uploaded slides and the *Project rubric* Doc as sources |
+| 2 | **Add a row** | Sheet: *Project marks (practice)*: date, student, email, group, title, file link, Gemini assessment, **Teacher mark (blank)**, Status = To review |
+| 3 | **Draft an email** | To the student; feedback section from A1; teacher reviews in Gmail Drafts before sending |
 
-[VERIFIED: R-023] for the starter and step names. The recipes themselves are untested; build each one before showing it.
+**Prompt A1 (assessment against the rubric):**
+> You are helping a college teacher give feedback on a student project. The rubric is in the attached rubric document. The student's slides are in the attached file. For each rubric criterion, give: Level (use the rubric's own levels), Evidence (what in the slides supports this, with slide numbers), and one specific improvement. Then write: Summary (3 sentences on what the project does); three viva questions that would check whether the student understands their own project; and Feedback to student (5–6 polite, specific sentences). Do not give a final mark. If the slides do not cover a criterion, say "Not found in slides" rather than guessing.
 
-## 7. The series (the closing demo shows all of it)
+**Grading position:** Gemini gives a level and evidence per criterion; the teacher sets the mark in the *Teacher mark* column. Before relying on it, run 3 projects the teacher has already marked and compare. Faculty will ask "how accurate is it?"; that comparison is the honest answer.
 
-One running example, the student request log, carries through every session, so each one builds on the last. Session spacing: every 2–4 weeks, 60–90 minutes, with homework between. [ASSUMPTION: A-017] Discovery Round 05 recorded workshops every 3 months; that is too slow for a skills series.
+**Untested — check tonight:**
+- Whether Ask Gemini can read a file uploaded through a Form question. A Form upload saves the file to the owner's Drive and passes a link; Google's help does not say whether Ask Gemini reads it. **Fallback:** start the flow with "When an item is added to a folder" on the Form's upload folder, and ask students to put their name and group in the file name.
+- File types: ask students to upload PDF or Google Slides; check whether PowerPoint files are read.
+- Form file uploads require respondents to sign in with a Google account.
 
-| Session | Stage | Skills | Tools |
-|---|---|---|---|
-| 1 (this one) | Design, develop | Starters, steps, Gemini steps, one flow | Workspace Studio |
-| 2 | Execute, evaluate | Test cases, prompt fixing, run history, failure handling | Workspace Studio |
-| 3 | Track | A clean log Sheet, status columns, updating rows from flows | Studio "Update rows", Sheets |
-| 4 | Analytics | Pivot tables and charts, Gemini in Sheets, a simple dashboard | Sheets, Looker Studio |
-| 5 | Reporting | Scheduled report to the Head of Department, slides from data | Studio "On a schedule", "Get sheet contents", "Create with Gemini" |
+**Practice materials (made-up data only):** a copy of the project Form, a rubric Doc (4–5 criteria with levels), a marks Sheet, and three sample project decks of different quality (strong, average, weak). Do not use the real submission form or real student work in the session.
 
-**Closing demo script (15 minutes):**
-1. *Track* (2 min): open a Request Log with a month of sample rows (made-up data, no real students).
-2. *Analytics* (3 min): a pivot chart of requests by category and course; ask Gemini in Sheets "Which course has the most extension requests?"
-3. *Reporting* (3 min): run a prepared Flow 2 (On a schedule, Get sheet contents, Create with Gemini) that writes a monthly summary Doc for the Head of Department.
-4. *Beyond Google* (7 min): the same monthly summary task in other assistants:
-   - **ChatGPT Projects:** a project with the course outline and instructions; available on free accounts with up to 5 files per project. [VERIFIED: R-024]
-   - **Claude:** Projects (shared files and instructions), an artifact that turns the sample Sheet into an interactive chart, and Cowork (paid plans, works with files on the computer). [VERIFIED: R-024] Confirm the features on the presenter's own account before the session; sources disagree on which plans have Cowork on web versus desktop.
-   - Message: Workspace Studio is the default for faculty work because data stays in the Westcliff account. Other assistants are for course design and writing, using no student data.
+## 6. Claude demo (presenter only)
 
-## 8. Known limits to say out loud
+Faculty do not all have Claude; they all have Google Education accounts, so the hands-on work stays in Google. The presenter shows, in about 10 minutes:
+- a **Claude project** holding the same chapter and rubric, answering questions about them;
+- an **artifact** built from the sample marks Sheet (for example, a chart of levels per rubric criterion);
+- **Cowork** (paid plans) preparing a feedback summary from a folder of files. [VERIFIED: R-024] Confirm features on the presenter's account first.
+Message: same tasks, different tool; student work only goes where the college's account and rules allow.
 
-- A flow can wait at most 14 days with "Wait until". [VERIFIED: R-023]
-- Gmail "Send a reply" and Drive copy or move need approval when the run includes people outside the organization. [VERIFIED: R-023]
-- "Ask a Gem" steps can no longer be added; Google says to use Ask Gemini instead. Do not teach Gems in flows. [VERIFIED: R-023]
-- Under-18 school accounts cannot use AI steps, so do not share AI flows with such students. [VERIFIED: R-023]
-- Google lifts some usage limits for a promotion; per-user limits apply later. [ASSUMPTION] Check the current limits before session 2.
+## 7. More ideas to show (not built in the session)
 
-## 9. Checklist for the evening before
+| Idea | Starter | Main steps |
+|---|---|---|
+| Viva question sheet for presentations | When an item is added to a folder | Ask Gemini (conceptual, application and follow-up questions), Create a doc |
+| Research paper reading assistant | When an item is added to a folder | Extract (title, method, findings, limitations), Add a row, Add a source to Gemini Notebook |
+| Three-level explanations of a topic | When a form response comes in | Ask Gemini (beginner, intermediate, advanced versions with practice questions), Create with Gemini |
+| Weekly teaching reflection | When a form response comes in | Summarize, Add to a doc |
 
-- [ ] Build Flow 1 and Flow 2 from scratch on a faculty (non-admin) @westcliff.edu account; run all three test inputs.
-- [ ] Test the "make a copy" links from a second account.
-- [ ] Prepare the sample month of Request Log data (made-up names).
-- [ ] Prepare the ChatGPT Project and the Claude project with the same outline file; log in on the presenting laptop.
-- [ ] Print the handout (one per pair is enough) and put the PDF link on the first slide.
-- [ ] Brief the helpers on Flow 1.
-- [ ] Prepare the feedback Form (3 questions: useful? what next? which task will you automate?).
+[VERIFIED: R-023] for starter and step names; the recipes are untested.
+
+## 8. Checklist for the evening before
+
+- [ ] Build Flow B on a faculty (non-admin) @westcliff.edu account; run it on one PDF chapter and one Google Doc syllabus.
+- [ ] Generate a mind map, infographic and slide deck in NotebookLM from the same chapter; note export options.
+- [ ] Build Flow A; test Form uploads as PDF, Google Slides and PowerPoint; switch to the folder starter if Gemini cannot read Form uploads.
+- [ ] Run Flow A on 3 already-marked projects and compare with your marks.
+- [ ] Prepare practice copies (Form, rubric Doc, marks Sheet, folder) and test "make a copy" links from a second account.
+- [ ] Prepare 3 sample project decks and one sample chapter for anyone who forgets theirs.
+- [ ] Set up the Claude project and artifact on the presenting laptop.
+- [ ] Brief helpers; print handouts (one per pair); prepare the feedback form.

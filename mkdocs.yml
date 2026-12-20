@@ -45,11 +45,12 @@ nav:
       - Overview: session-1/index.md
       - Three rules: session-1/rules.md
       - How a flow works: session-1/how-flows-work.md
-      - Build Flow 1: session-1/build-flow-1.md
-      - Test and fix: session-1/test-and-fix.md
-      - Build your own: session-1/task-menu.md
-      - The full picture: session-1/full-picture.md
-      - Other assistants: session-1/other-assistants.md
+      - "Build B: teaching materials": session-1/teaching-materials.md
+      - NotebookLM: session-1/notebooklm.md
+      - "Build A: project feedback": session-1/project-feedback.md
+      - Check before you trust: session-1/check.md
+      - More ideas: session-1/more-ideas.md
+      - Claude demo: session-1/claude-demo.md
       - After today: session-1/after-today.md
       - Slides: slides/index.html
       - Handout (PDF): session-01-handout.pdf

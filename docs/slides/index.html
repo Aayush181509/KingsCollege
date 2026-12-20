@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Faculty AI Training · Session 1 · Workspace Studio</title>
-<meta name="claude:search" content="A 14-slide training deck for King's College faculty: building a first automated workflow (a student request log) in Google Workspace Studio, with rules, step-by-step build, testing, a task menu, the full picture (tracking, analytics, reporting) and a comparison with ChatGPT Projects and Claude. Navy slides; arrow keys move between slides.">
+<title>Faculty AI Training · Session 1 · AI workflows for teaching and assessment</title>
+<meta name="claude:search" content="A 14-slide training deck for King's College faculty: building two Google Workspace Studio flows for teaching and assessment (teaching materials from a chapter, with NotebookLM for learning maps, infographics and slides; and a project feedback assistant that checks student slides against a rubric), with rules, prompts, testing, more ideas and a Claude demo. Navy slides; arrow keys move between slides.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -274,7 +274,7 @@ table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-
 .an:not(:last-child)::after { content: ""; position: absolute; right: -20px; top: 50%; width: 10px; height: 10px; border-top: 3px solid var(--sky); border-right: 3px solid var(--sky); transform: translateY(-50%) rotate(45deg); }
 ol.build { margin: 0; padding-left: 24px; font-size: 16px; line-height: 1.4; }
 ol.build li { margin-bottom: 7px; } ol.build li::marker { color: var(--gold); font-weight: 700; }
-.prompt { background: #071a2e; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 10px; padding: 16px 18px; font: 15px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); align-self: start; }
+.prompt { background: #071a2e; border: 1px solid rgba(250,187,0,.45); border-radius: 10px; padding: 16px 18px; font: 15px/1.55 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); align-self: start; }
 .prompt .h { display: block; font: 700 13px "Hanken Grotesk", sans-serif; color: var(--gold); margin-bottom: 8px; }
 .var { background: rgba(0,160,225,.3); border-radius: 5px; padding: 1px 6px; color: var(--sky); }
 .pic3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 6px; }
@@ -297,6 +297,7 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 .big17 .box { font-size: 17px; line-height: 1.5; } .big17 .box b.h { font-size: 14px; } .big17 li { margin-bottom: 8px; }
 .needs.auto { height: auto; } .needs.auto .need { min-height: 430px; } .needs.auto .row { font-size: 16px; } .needs.auto .need h3 { font-size: 24px; }
 .tiles.big .tile { min-height: 300px; padding: 30px 28px; } .tiles.big .v { font-size: 84px; } .tiles.big .k { font-size: 22px; margin-top: 18px; } .tiles.big .n { font-size: 16.5px; }
+.needs.auto.short .need { min-height: 270px; } .needs.auto.short .row { font-size: 18px; line-height: 1.45; } .needs.auto.short .need h3 { font-size: 27px; }
 </style>
 </head>
 <body>
@@ -314,151 +315,169 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
     <polygon class="anim" style="--d:5" points="120,550 560,670 560,770 120,650" fill="#356fb0"/>
   </svg>
   <p class="kicker anim" style="--d:1">King's College AI Center · Faculty AI Training · Session 1 · 21 December 2026</p>
-  <h1 class="anim" style="--d:1">Your first automated workflow with <b>Google Workspace Studio</b></h1>
-  <p class="lead anim" style="--d:2">Today you build one flow that sorts student requests, logs them, flags urgent ones and drafts a reply for you to check.</p>
-  <p class="lead anim" style="--d:3;font-size:16px">Sign in with your <b style="color:var(--sky)">@westcliff.edu</b> account · Handout: <a style="color:var(--sky)" href="../session-01-handout.pdf">session-01-handout.pdf</a></p>
+  <h1 class="anim" style="--d:1">AI workflows for <b>teaching and assessment</b></h1>
+  <p class="lead anim" style="--d:2">Build two small AI assistants with Google Workspace Studio and NotebookLM, using your own course material. No code.</p>
+  <p class="lead anim" style="--d:3;font-size:16px">Sign in with your <b style="color:var(--sky)">@westcliff.edu</b> account · Bring one chapter or syllabus · Handout: <a style="color:var(--sky)" href="../session-01-handout.pdf">session-01-handout.pdf</a></p>
 </section>
 
 <!-- 2 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
-  <p class="kicker anim">Today</p>
-  <h2 class="anim" style="--d:1">One goal: everyone leaves with one working, tested flow</h2>
+  <p class="kicker anim">Why today</p>
+  <h2 class="anim" style="--d:1">AI should help us teach and assess better, not only faster</h2>
   <div class="body">
     <div class="tiles big" style="grid-template-columns:repeat(3,1fr);margin-top:24px">
-      <div class="tile anim" style="--d:2"><div class="v">1</div><div class="k">flow built by you, from a blank page</div><div class="n">Student request log: Form → Gemini → Sheet → Chat → draft email</div></div>
-      <div class="tile anim" style="--d:3"><div class="v">3</div><div class="k">test cases you run yourself</div><div class="n">Normal, urgent and messy. You fix the prompt until all three pass.</div></div>
-      <div class="tile anim" style="--d:4"><div class="v pink">0</div><div class="k">emails sent without you</div><div class="n">The flow drafts. You read and press Send.</div></div>
+      <div class="tile anim" style="--d:2"><div class="v">B</div><div class="k">Teaching materials from a chapter</div><div class="n">Drop a chapter in a folder: get a quiz with answers, class activities, and a NotebookLM notebook for learning maps and slides.</div></div>
+      <div class="tile anim" style="--d:3"><div class="v">A</div><div class="k">Project feedback assistant</div><div class="n">Each submission is checked against your rubric, with evidence, viva questions and draft feedback for you.</div></div>
+      <div class="tile anim" style="--d:4"><div class="v pink">0</div><div class="k">marks given by AI</div><div class="n">Gemini suggests levels and evidence. You decide the mark and send the feedback.</div></div>
     </div>
   </div>
   <p class="src">King's College AI Center · Faculty AI Training</p>
 </section>
 
-<!-- 4 -->
+<!-- 3 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">Before we build</p>
   <h2 class="anim" style="--d:1">Three rules for every flow</h2>
   <div class="body">
     <div class="asks" style="gap:18px;max-width:1040px">
-      <div class="askit anim" style="--d:2"><div class="no">1</div><div><b style="font-size:22px">A person approves every output</b><span style="font-size:17px">Flows draft; you send. Use <em class="kw">Draft an email</em>, not <em class="kw">Send an email</em>, for anything a student will read.</span></div></div>
-      <div class="askit anim" style="--d:3"><div class="no">2</div><div><b style="font-size:22px">Student data stays in your Westcliff account</b><span style="font-size:17px">Studio runs inside Westcliff's Google Workspace. Never paste student names, grades or records into personal ChatGPT, Claude or Gmail.</span></div></div>
-      <div class="askit anim" style="--d:4"><div class="no">3</div><div><b style="font-size:22px">Check what Gemini writes</b><span style="font-size:17px">Gemini does not know the other steps in your flow. Give it the context in the prompt, and test before you trust it.</span></div></div>
+      <div class="askit anim" style="--d:2"><div class="no">1</div><div><b style="font-size:22px">The teacher decides</b><span style="font-size:17px">AI drafts; you check and send. Gemini suggests a level per rubric criterion; <em class="kw">you set the mark</em>. Use Draft an email, never Send an email.</span></div></div>
+      <div class="askit anim" style="--d:3"><div class="no">2</div><div><b style="font-size:22px">Student work stays in your Westcliff account</b><span style="font-size:17px">Studio and NotebookLM run inside Westcliff's Google Workspace. Never put student work, names or marks into personal AI accounts. Tell students feedback is AI-drafted and teacher-checked.</span></div></div>
+      <div class="askit anim" style="--d:4"><div class="no">3</div><div><b style="font-size:22px">Check what Gemini writes</b><span style="font-size:17px">Gemini only knows its prompt and sources. Check quiz answers and feedback before anyone sees them.</span></div></div>
     </div>
   </div>
   <p class="src">Rule 3 follows Google's "Tips to use AI steps in flows" (Workspace Studio Help, checked Dec 2026).</p>
 </section>
 
-<!-- 5 -->
-<section class="slide" style="justify-content:center">
-  <img class="mark" src="../assets/logo.png" alt="">
-  <p class="kicker anim">Quick poll</p>
-  <h1 class="anim" style="--d:1;font-size:56px;max-width:1000px">Which repeated task eats most of your week?</h1>
-  <div class="strip anim" style="--d:2;margin-top:30px">
-    <span class="chip"><i>A</i>Answering the same student emails</span>
-    <span class="chip"><i>B</i>Collecting and sorting form responses</span>
-    <span class="chip"><i>C</i>Reminders before deadlines</span>
-    <span class="chip"><i>D</i>Turning meeting notes into actions</span>
-    <span class="chip"><i>E</i>Reports for the department</span>
-    <span class="chip"><i>F</i>Something else: tell us</span>
-  </div>
-  <p class="note anim" style="--d:3;font-size:16px;margin-top:26px">We use your answers to pick the "build your own" examples later today.</p>
-</section>
-
-<!-- 6 -->
+<!-- 4 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">How a flow works</p>
   <h2 class="anim" style="--d:1">Every flow is a starter, then steps that pass information along</h2>
   <div class="body">
     <div class="anat">
-      <div class="an st anim" style="--d:2"><i>Starter</i><b>When does it run?</b><span>A form response comes in · an email arrives · every Friday at 4 pm · a file lands in a folder</span></div>
-      <div class="an anim" style="--d:3"><i>Steps</i><b>What should happen?</b><span>Ask Gemini · Add a row · Draft an email · Notify me in Chat</span></div>
-      <div class="an anim" style="--d:4"><i>Logic</i><b>Only sometimes?</b><span>Decide (yes/no from Gemini) · Check if · Repeat for each</span></div>
-      <div class="an out anim" style="--d:5"><i>Result</i><b>What do you get?</b><span>A logged row · a draft waiting in Gmail · a Chat ping for urgent cases</span></div>
+      <div class="an st anim" style="--d:2"><i>Starter</i><b>When does it run?</b><span>A student submits a form · a chapter lands in a folder · every Friday at 4 pm</span></div>
+      <div class="an anim" style="--d:3"><i>Gemini</i><b>What should it think about?</b><span>Ask Gemini with the file and your rubric as sources</span></div>
+      <div class="an anim" style="--d:4"><i>Steps</i><b>What should it make?</b><span>Create with Gemini · Add a row · Add a source to Gemini Notebook</span></div>
+      <div class="an out anim" style="--d:5"><i>Result</i><b>What do you get?</b><span>A quiz Doc · a row in your marks Sheet · feedback waiting in Gmail Drafts</span></div>
     </div>
-    <div class="box anim" style="--d:6;margin-top:26px;font-size:17px;padding:16px 20px"><b class="h" style="font-size:15px">Variables: the one idea to remember</b>Each step's output becomes a <b>variable</b> you can drop into later steps. The form answers, Gemini's summary and the Decide result all travel down the flow this way.</div>
+    <div class="box anim" style="--d:6;margin-top:26px;font-size:17px;padding:16px 20px"><b class="h" style="font-size:15px">Variables: the one idea to remember</b>Each step's output becomes a <b>variable</b> you can drop into later steps. The form answers, the uploaded file and Gemini's answer all travel down the flow this way.</div>
   </div>
   <p class="src">Starter and step names as written in Google's "Guide to Starters &amp; Steps in Workspace Studio" (checked Dec 2026).</p>
 </section>
 
-<!-- 7 -->
-<section class="slide">
-  <img class="mark" src="../assets/logo.png" alt="">
-  <p class="kicker anim">The building blocks</p>
-  <h2 class="anim" style="--d:1">The starters and steps faculty will use most</h2>
-  <div class="body">
-    <div class="split big17" style="grid-template-columns:1fr 1.5fr">
-      <div class="box anim" style="--d:2"><b class="h">Starters</b><ul>
-        <li>When a form response comes in</li><li>When I get an email</li><li>On a schedule</li><li>When an item is added to a folder</li><li>When a sheet changes</li><li>Based on a meeting</li><li>When meeting outputs are ready</li></ul></div>
-      <div class="side">
-        <div class="box anim" style="--d:3"><b class="h">Gemini</b>Ask Gemini · Summarize · Extract · Decide · Recap unread emails · Create with Gemini</div>
-        <div class="box anim" style="--d:4"><b class="h">Gmail · Chat</b>Draft an email · Notify me by email · Add or remove labels · Notify me in Chat · Post in a space</div>
-        <div class="box anim" style="--d:5"><b class="h">Sheets · Docs · Drive · Tasks</b>Add a row · Update rows · Get sheet contents · Create a doc · Add to a doc · Create a task</div>
-        <div class="box anim" style="--d:6"><b class="h">Logic</b>Check if · Filter a list · Repeat for each · Wait until (up to 14 days)</div>
-      </div>
-    </div>
-  </div>
-  <p class="src">Workspace Studio Help, checked Dec 2026. "Ask a Gem" can no longer be added to new flows; use Ask Gemini.</p>
-</section>
-
-<!-- 8 -->
+<!-- 5 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">Gemini steps</p>
   <h2 class="anim" style="--d:1">Four habits that make Gemini steps reliable</h2>
   <div class="body">
     <div class="tiles" style="grid-template-columns:repeat(2,1fr);gap:16px">
-      <div class="tile anim" style="--d:2"><div class="k"><b>1. Give it the context</b></div><div class="n" style="font-size:15.5px">Gemini only sees what you put in the prompt. Insert the form answers as a variable and say who you are and what you want.</div></div>
-      <div class="tile anim" style="--d:3"><div class="k"><b>2. Ask for a fixed format</b></div><div class="n" style="font-size:15.5px">"Reply in exactly three lines: Category, Summary, Suggested reply." Fixed formats are easy to log and to check.</div></div>
-      <div class="tile anim" style="--d:4"><div class="k"><b>3. Use the ready-made steps</b></div><div class="n" style="font-size:15.5px">Summarize, Extract and Decide already have built-in prompts. Use Ask Gemini only when they do not fit.</div></div>
-      <div class="tile anim" style="--d:5"><div class="k"><b>4. Say what it must not do</b></div><div class="n" style="font-size:15.5px">"Do not promise anything. Do not invent dates." Then test with a messy input to see whether it obeys.</div></div>
+      <div class="tile anim" style="--d:2"><div class="k"><b>1. Give it the sources</b></div><div class="n" style="font-size:15.5px">Attach the chapter, the student's slides and your rubric. Gemini only sees what you give it.</div></div>
+      <div class="tile anim" style="--d:3"><div class="k"><b>2. Ask for a fixed format</b></div><div class="n" style="font-size:15.5px">"For each rubric criterion give Level, Evidence and one Improvement." Fixed formats are easy to check and log.</div></div>
+      <div class="tile anim" style="--d:4"><div class="k"><b>3. One output per step</b></div><div class="n" style="font-size:15.5px">One step for the quiz, another for activities. A single huge prompt gives thin results.</div></div>
+      <div class="tile anim" style="--d:5"><div class="k"><b>4. Say what it must not do</b></div><div class="n" style="font-size:15.5px">"Do not give a final mark. Say Not found in slides rather than guessing." Then test with a weak submission.</div></div>
     </div>
   </div>
-  <p class="src">Habits 1 and 3 follow Google's "Tips to use AI steps in flows" (Workspace Studio Help, checked Dec 2026).</p>
+  <p class="src">Habit 1 follows Google's "Tips to use AI steps in flows" (Workspace Studio Help, checked Dec 2026).</p>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Build B · Teaching materials from a chapter</p>
+  <h2 class="anim" style="--d:1">Drop a chapter in a folder; get a quiz, activities and a course notebook</h2>
+  <div class="body">
+    <div class="pflow big" style="grid-template-columns:repeat(6,1fr);gap:22px;margin-top:10px">
+      <div class="pstep anim" style="--d:2;border-color:var(--gold)"><b>Starter</b>When an item is added to a folder</div>
+      <div class="pstep anim" style="--d:3"><b>1 · Ask Gemini</b>Learning outcomes, key concepts, misconceptions</div>
+      <div class="pstep anim" style="--d:4"><b>2 · Create with Gemini</b>Quiz Doc with answer key</div>
+      <div class="pstep anim" style="--d:5"><b>3 · Create with Gemini</b>Class activities Doc</div>
+      <div class="pstep anim" style="--d:6"><b>4 · Add a source to Gemini Notebook</b>Your course notebook</div>
+      <div class="pstep anim" style="--d:7;border-color:var(--pink)"><b>5 · Notify me by email</b>Links to both Docs</div>
+    </div>
+    <div class="split anim" style="--d:8;margin-top:30px;grid-template-columns:1fr 1fr">
+      <div class="box"><b class="h">Set up first</b>A Drive folder <b>Teaching materials – inbox</b>, and a NotebookLM notebook for your course.</div>
+      <div class="box"><b class="h">Use one chapter</b>Not a whole textbook: results are more focused, it runs faster, and copyright is simpler.</div>
+    </div>
+  </div>
+  <p class="src">All three prompts are in the handout and on the training site.</p>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Build B · step by step</p>
+  <h2 class="anim" style="--d:1">Build the teaching materials flow</h2>
+  <div class="body">
+    <div class="split" style="grid-template-columns:1fr 1fr;gap:28px">
+      <ol class="build anim" style="--d:2">
+        <li><b>New flow</b> → starter <b>When an item is added to a folder</b> → your inbox folder.</li>
+        <li>Add <b>Ask Gemini</b> → prompt B1 → the new file as the source.</li>
+        <li>Add <b>Create with Gemini</b> → Google Doc → prompt B2 (quiz) → insert the Ask Gemini answer.</li>
+        <li>Add <b>Create with Gemini</b> → Google Doc → prompt B3 (activities) → insert the Ask Gemini answer.</li>
+        <li>Add <b>Add a source to Gemini Notebook</b> → your course notebook → the new file.</li>
+        <li>Add <b>Notify me by email</b> with links to the two Docs.</li>
+        <li>Name it, switch it <b>on</b>, and drop your chapter into the folder.</li>
+      </ol>
+      <div class="prompt anim" style="--d:3"><b class="h">Prompt B1 · key ideas</b>You are helping a college teacher prepare a class. Read the attached chapter or syllabus. List: (1) 4–6 learning outcomes written as "Students will be able to…"; (2) the 8 most important concepts, each with a one-line explanation; (3) two common student misconceptions. Use only the document. If something is unclear in the document, say so rather than guessing.</div>
+    </div>
+  </div>
+  <p class="src">Prompts B2 (quiz) and B3 (class activities): handout and training site.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">NotebookLM</p>
+  <h2 class="anim" style="--d:1">From the same chapter: a learning map, an infographic and slides</h2>
+  <div class="body">
+    <div class="needs auto short" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+      <div class="need anim" style="--d:2;border-color:var(--gold)"><h3>Mind map</h3><div class="row"><b>USE IT FOR</b>A learning map of the chapter: open the class with it, or give it to students for revision</div><div class="meter">The structure at a glance</div></div>
+      <div class="need anim" style="--d:3;border-color:var(--sky)"><h3>Infographic</h3><div class="row"><b>USE IT FOR</b>A one-page visual summary for the class or the course page</div><div class="meter">One page, one idea</div></div>
+      <div class="need anim" style="--d:4;border-color:var(--cyan)"><h3>Slide deck</h3><div class="row"><b>USE IT FOR</b>A first draft of lecture slides to review and adapt</div><div class="row"><b>NOTE</b>Not editable inside NotebookLM: export, then edit. Up to 15 decks per person per day.</div><div class="meter">A starting point, not the lecture</div></div>
+    </div>
+  </div>
+  <p class="src">NotebookLM (also called Gemini Notebook), Google for Education and Workspace Updates (checked Dec 2026). Check every visual before showing students.</p>
 </section>
 
 <!-- 9 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
-  <p class="kicker anim">Flow 1 · Student request log</p>
-  <h2 class="anim" style="--d:1">A request comes in; you get a log, an alert if urgent, and a draft reply</h2>
+  <p class="kicker anim">Build A · Project feedback assistant</p>
+  <h2 class="anim" style="--d:1">A student submits; you get evidence per criterion, viva questions and a draft</h2>
   <div class="body">
-    <div class="pflow big" style="grid-template-columns:repeat(6,1fr);gap:22px;margin-top:10px">
-      <div class="pstep anim" style="--d:2;border-color:var(--gold)"><b>Starter</b>When a form response comes in</div>
-      <div class="pstep anim" style="--d:3"><b>1 · Ask Gemini</b>Category, one-line summary, suggested reply</div>
-      <div class="pstep anim" style="--d:4"><b>2 · Add a row</b>Log it in the Request Log Sheet, status Pending</div>
-      <div class="pstep anim" style="--d:5"><b>3 · Decide</b>Needs an answer within 48 hours?</div>
-      <div class="pstep anim" style="--d:6"><b>4 · Check if</b>Yes: <em class="kw">Notify me in Chat</em></div>
-      <div class="pstep anim" style="--d:7;border-color:var(--pink)"><b>5 · Draft an email</b>Reply waits in Gmail Drafts for you</div>
+    <div class="pflow big" style="grid-template-columns:repeat(4,1fr);gap:26px;margin-top:10px">
+      <div class="pstep anim" style="--d:2;border-color:var(--gold)"><b>Starter</b>When a form response comes in: name, group, title, slides</div>
+      <div class="pstep anim" style="--d:3"><b>1 · Ask Gemini</b>Slides + your rubric: level and evidence per criterion, summary, 3 viva questions, feedback</div>
+      <div class="pstep anim" style="--d:4"><b>2 · Add a row</b>Marks Sheet: Gemini's assessment, <em class="kw">Teacher mark</em> left blank, Status = To review</div>
+      <div class="pstep anim" style="--d:5;border-color:var(--pink)"><b>3 · Draft an email</b>Feedback to the student waits in Gmail Drafts for you</div>
     </div>
-    <div class="split anim" style="--d:8;margin-top:30px;grid-template-columns:1fr 1fr">
-      <div class="box"><b class="h">Why this flow first</b>Every teacher gets requests. It uses a starter, a Gemini step, logging, logic and human approval: the whole toolkit in six blocks.</div>
-      <div class="box"><b class="h">Why it matters later</b>The Request Log Sheet it fills can later be tracked, analysed and turned into reports.</div>
+    <div class="split anim" style="--d:6;margin-top:30px;grid-template-columns:1fr 1fr">
+      <div class="box"><b class="h">Why the viva questions matter</b>They check whether the student understands the work they submitted, which a polished deck alone cannot show.</div>
+      <div class="box"><b class="h">If Gemini cannot read the upload</b>Start from <b>When an item is added to a folder</b> on the Form's upload folder. Ask for PDF or Google Slides.</div>
     </div>
   </div>
-  <p class="src">Full settings and the prompt are in the handout and on the training site.</p>
+  <p class="src">Practice Form, rubric, marks Sheet and three sample projects use made-up students.</p>
 </section>
 
 <!-- 10 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
-  <p class="kicker anim">Build it together</p>
-  <h2 class="anim" style="--d:1">Build Flow 1, step by step</h2>
+  <p class="kicker anim">Build A · step by step</p>
+  <h2 class="anim" style="--d:1">Build the project feedback flow</h2>
   <div class="body">
-    <div class="split" style="grid-template-columns:1fr 1fr;gap:28px">
+    <div class="split" style="grid-template-columns:1fr 1.15fr;gap:28px">
       <ol class="build anim" style="--d:2">
-        <li>Open <b>studio.workspace.google.com</b> with your @westcliff.edu account.</li>
-        <li>Make copies of the practice <b>Form</b> and <b>Sheet</b> (links in the handout).</li>
-        <li><b>New flow</b> → starter <b>When a form response comes in</b> → choose your Form.</li>
-        <li>Add <b>Ask Gemini</b> → paste the prompt → insert the form response variable.</li>
-        <li>Add <b>Add a row</b> → your Sheet → after last data row → map the columns.</li>
-        <li>Add <b>Decide</b> → "Does this need an answer within 48 hours?"</li>
-        <li>Add <b>Check if</b> (Decide is true) → inside it, <b>Notify me in Chat</b>.</li>
-        <li>Add <b>Draft an email</b> → to the student's email → body: Gemini's suggested reply.</li>
-        <li>Name the flow and turn it <b>on</b>.</li>
+        <li>Make copies of the practice <b>Form</b>, <b>rubric</b> and <b>marks Sheet</b>.</li>
+        <li><b>New flow</b> → starter <b>When a form response comes in</b> → your Form.</li>
+        <li>Add <b>Ask Gemini</b> → prompt A1 → sources: the uploaded slides and the rubric Doc.</li>
+        <li>Add <b>Add a row</b> → marks Sheet → Gemini's assessment, Teacher mark blank, Status = To review.</li>
+        <li>Add <b>Draft an email</b> → to the student → the "Feedback to student" part.</li>
+        <li>Switch it <b>on</b>, then submit the three sample projects.</li>
       </ol>
-      <div class="prompt anim" style="--d:3"><b class="h">Ask Gemini prompt</b>You are helping a college teacher sort student requests. Here is one request from a Google Form: <span class="var">form response</span>. Reply in exactly three lines:<br>Category: Extension, Meeting, Grade query or Other.<br>Summary: one sentence, no more than 25 words.<br>Suggested reply: two polite sentences acknowledging the request. Do not promise anything and do not invent dates or details.</div>
+      <div class="prompt anim" style="--d:3;font-size:13.6px"><b class="h">Prompt A1 · assessment against the rubric</b>You are helping a college teacher give feedback on a student project. The rubric is in the attached rubric document. The student's slides are in the attached file. For each rubric criterion, give: Level (use the rubric's own levels), Evidence (what in the slides supports this, with slide numbers), and one specific improvement. Then write: Summary (3 sentences on what the project does); three viva questions that would check whether the student understands their own project; and Feedback to student (5–6 polite, specific sentences). Do not give a final mark. If the slides do not cover a criterion, say "Not found in slides" rather than guessing.</div>
     </div>
   </div>
   <p class="src">Stuck? Raise a hand: helpers are walking the room. Work in pairs.</p>
@@ -467,95 +486,68 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 <!-- 11 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
-  <p class="kicker anim">Execute and evaluate</p>
-  <h2 class="anim" style="--d:1">Test with three requests, then fix the prompt until all pass</h2>
+  <p class="kicker anim">Check before you trust</p>
+  <h2 class="anim" style="--d:1">Test on strong, average and weak work, then against your own marks</h2>
   <div class="body">
     <table class="tbl anim" style="--d:2">
-      <thead><tr><th style="width:150px">Test</th><th>Submit this to your Form</th><th>What should happen</th></tr></thead>
+      <thead><tr><th style="width:200px">Test</th><th>What should happen</th></tr></thead>
       <tbody>
-        <tr><td>1 · Normal</td><td>Extension request, assignment due in 2 weeks</td><td>Row added · Category: Extension · no Chat alert · polite draft</td></tr>
-        <tr><td>2 · Urgent</td><td>Meeting request, needed tomorrow</td><td>Row added · Category: Meeting · <b>Chat alert</b> · draft</td></tr>
-        <tr><td>3 · Messy</td><td>Vague text, no course, mixed Nepali and English</td><td>Row added · sensible category or Other · <b>no invented dates</b></td></tr>
+        <tr><td>Strong project</td><td>High levels, with evidence pointing to real slides</td></tr>
+        <tr><td>Average project</td><td>Mixed levels and specific improvements</td></tr>
+        <tr><td>Weak project</td><td>Low levels, and <b>"Not found in slides"</b> where a criterion is missing, never invented evidence</td></tr>
+        <tr><td>Your quiz</td><td>Answer every question yourself: is each answer key correct, and based on the chapter?</td></tr>
       </tbody>
     </table>
-    <div class="split anim" style="--d:3;margin-top:22px;grid-template-columns:1fr 1fr">
-      <div class="box"><b class="h">Check</b>Did the row appear? Is the category right? Did only the urgent one reach Chat? Does the draft promise anything?</div>
-      <div class="box"><b class="h">Fix and record</b>Change one thing in the prompt, run again, and write down what you changed.</div>
-    </div>
+    <div class="box anim" style="--d:3;margin-top:22px;font-size:16.5px;padding:14px 18px"><b class="h">The real test</b>Run three projects you have already marked and compare Gemini's levels with yours. If it is consistently off on one criterion, make that criterion clearer in the rubric or the prompt.</div>
   </div>
-  <p class="src">Use made-up student details for every test.</p>
+  <p class="src">Use made-up students for every test in the session.</p>
 </section>
 
 <!-- 12 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
-  <p class="kicker anim">Your turn</p>
-  <h2 class="anim" style="--d:1">Pick one task and build it on your own</h2>
+  <p class="kicker anim">More ideas</p>
+  <h2 class="anim" style="--d:1">The same building blocks, for other academic work</h2>
   <div class="body">
     <table class="tbl anim" style="--d:2">
-      <thead><tr><th style="width:280px">Task</th><th style="width:300px">Starter</th><th>Steps</th></tr></thead>
+      <thead><tr><th style="width:300px">Idea</th><th style="width:300px">Starter</th><th>Main steps</th></tr></thead>
       <tbody>
-        <tr><td>Weekly digest of student emails</td><td>On a schedule (Friday 4 pm)</td><td>Recap unread emails → Notify me by email</td></tr>
-        <tr><td>Course feedback summary</td><td>When a form response comes in</td><td>Summarize → Add a row</td></tr>
-        <tr><td>New file shared with the department</td><td>When an item is added to a folder</td><td>Summarize → Post in a space</td></tr>
-        <tr><td>Assignment deadline reminder</td><td>On a schedule</td><td>Get sheet contents → Repeat for each → Draft an email</td></tr>
-        <tr><td>Meeting notes to actions</td><td>When meeting outputs are ready</td><td>Extract (action items) → Create a task</td></tr>
-        <tr><td>Sort emails from the program office</td><td>When I get an email</td><td>Decide → Check if → Add or remove labels</td></tr>
+        <tr><td>Viva question sheet for presentations</td><td>When an item is added to a folder</td><td>Ask Gemini (conceptual, application, follow-up) → Create a doc</td></tr>
+        <tr><td>Research paper reading assistant</td><td>When an item is added to a folder</td><td>Extract (method, findings, limitations) → Add a row → Add a source to Gemini Notebook</td></tr>
+        <tr><td>Three-level explanations of a topic</td><td>When a form response comes in</td><td>Ask Gemini (beginner, intermediate, advanced) → Create with Gemini</td></tr>
+        <tr><td>Weekly teaching reflection</td><td>When a form response comes in</td><td>Summarize → Add to a doc</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="src">Step names from Workspace Studio Help (checked Dec 2026). Recipes are starting points; test each one.</p>
+  <p class="src">Step names from Workspace Studio Help (checked Dec 2026). Starting points: test each one before relying on it.</p>
 </section>
 
 <!-- 13 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
-  <p class="kicker anim">The full picture</p>
-  <h2 class="anim" style="--d:1">A month later, the same log becomes tracking, analytics and a report</h2>
+  <p class="kicker anim">Demo · beyond Google</p>
+  <h2 class="anim" style="--d:1">The same tasks in Claude</h2>
   <div class="body">
-    <div class="pic3">
-      <div class="pc anim" style="--d:2"><i>Track</i>
-        <table class="mini"><tr><th>Course</th><th>Category</th><th>Status</th></tr><tr><td>BIT 201</td><td>Extension</td><td class="ok">Done</td></tr><tr><td>MBA 510</td><td>Meeting</td><td class="pd">Pending</td></tr><tr><td>BSCS 110</td><td>Grade query</td><td class="ok">Done</td></tr><tr><td>BIT 201</td><td>Extension</td><td class="pd">Pending</td></tr></table>
-        <span>Flows update the Status column; nothing is lost in the inbox.</span></div>
-      <div class="pc anim" style="--d:3"><i>Analytics</i>
-        <div class="hb"><em>Extension</em><b class="grow" style="--d:4;width:88%"></b></div>
-        <div class="hb"><em>Meeting</em><b class="grow" style="--d:5;width:54%"></b></div>
-        <div class="hb"><em>Grade query</em><b class="grow" style="--d:6;width:36%"></b></div>
-        <div class="hb"><em>Other</em><b class="grow" style="--d:7;width:18%"></b></div>
-        <span>Pivot chart plus Gemini in Sheets: "Which course has the most extension requests?"</span></div>
-      <div class="pc anim" style="--d:4"><i>Reporting</i>
-        <div class="doc"><b>Monthly request summary</b><p></p><p></p><p style="width:70%"></p><p></p><p style="width:55%"></p></div>
-        <span>Flow 2: On a schedule → Get sheet contents → Create with Gemini → Doc for the Head of Department.</span></div>
+    <div class="needs auto short" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+      <div class="need anim" style="--d:2;border-color:var(--sky)"><h3>Projects</h3><div class="row"><b>SHOWN</b>The same chapter and rubric in one project, answering questions about them</div></div>
+      <div class="need anim" style="--d:3;border-color:var(--cyan)"><h3>Artifacts</h3><div class="row"><b>SHOWN</b>A chart built from the sample marks Sheet: levels per rubric criterion across the class</div></div>
+      <div class="need anim" style="--d:4;border-color:var(--gold)"><h3>Cowork</h3><div class="row"><b>SHOWN</b>A feedback summary prepared from a folder of files</div><div class="row"><b>COST</b>Paid plans</div></div>
     </div>
+    <p class="note anim" style="--d:5;font-size:17px;margin-top:28px">Everyone has Google tools through Westcliff, so today's hands-on work is in Google. <b>Personal AI accounts are for course material only, never student work.</b></p>
   </div>
-  <p class="src">Demo with made-up data. Example numbers are illustrations, not King's figures.</p>
+  <p class="src">Cowork plans: Anthropic and eWeek (checked Dec 2026). Plans change often.</p>
 </section>
 
 <!-- 14 -->
 <section class="slide">
   <img class="mark" src="../assets/logo.png" alt="">
-  <p class="kicker anim">Beyond Google · demo</p>
-  <h2 class="anim" style="--d:1">Other assistants help with course design, not with student data</h2>
-  <div class="body">
-    <div class="needs auto" style="grid-template-columns:repeat(3,1fr)">
-      <div class="need anim" style="--d:2;border-color:var(--gold)"><h3>Workspace Studio</h3><div class="row"><b>BEST FOR</b>Repeated tasks across Gmail, Forms, Sheets, Drive and Chat</div><div class="row"><b>DATA</b>Stays in the Westcliff account: fine for student requests</div><div class="row"><b>COST</b>Included in the Westcliff Education account</div><div class="meter">Our default for faculty workflows</div></div>
-      <div class="need anim" style="--d:3;border-color:var(--sky)"><h3>ChatGPT Projects</h3><div class="row"><b>BEST FOR</b>A course workspace: outline files, instructions and past chats in one place</div><div class="row"><b>DATA</b>Personal account: course material only, no student records</div><div class="row"><b>COST</b>Free plan: up to 5 files per project</div><div class="meter">Lesson and assignment drafting</div></div>
-      <div class="need anim" style="--d:4;border-color:var(--cyan)"><h3>Claude</h3><div class="row"><b>BEST FOR</b>Projects for a course · artifacts that turn data into charts and pages · Cowork for multi-step work on files</div><div class="row"><b>DATA</b>Personal account: course material only, no student records</div><div class="row"><b>COST</b>Cowork needs a paid plan</div><div class="meter">Rubrics, case studies, reports</div></div>
-    </div>
-  </div>
-  <p class="src">ChatGPT Projects limits: Engadget; Cowork: Anthropic and eWeek (checked Dec 2026). Plans change often.</p>
-</section>
-
-<!-- 15 -->
-<section class="slide">
-  <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">After today</p>
-  <h2 class="anim" style="--d:1">Keep Flow 1 running, and automate one real task</h2>
+  <h2 class="anim" style="--d:1">Use both assistants on real work this week</h2>
   <div class="body">
     <div class="asks" style="gap:16px;max-width:1040px">
-      <div class="askit anim" style="--d:2"><div class="no">1</div><div><b>Keep Flow 1 on</b><span>Share the real Form with one class, so the log fills with real requests.</span></div></div>
-      <div class="askit anim" style="--d:3"><div class="no">2</div><div><b>Automate one task from your own week</b><span>Use the task menu or the poll. Working or broken, it is worth trying.</span></div></div>
-      <div class="askit anim" style="--d:4"><div class="no">3</div><div><b>Note one thing Gemini got wrong</b><span>Change the prompt, test again, and note what fixed it.</span></div></div>
+      <div class="askit anim" style="--d:2"><div class="no">1</div><div><b>Run Build B on next week's chapter</b><span>Use one quiz question or activity in class, and see how students respond.</span></div></div>
+      <div class="askit anim" style="--d:3"><div class="no">2</div><div><b>Run Build A on three projects you have already marked</b><span>Compare its levels with yours before using it on new work.</span></div></div>
+      <div class="askit anim" style="--d:4"><div class="no">3</div><div><b>Note one thing Gemini got wrong</b><span>And what you changed in the prompt or rubric to fix it.</span></div></div>
     </div>
     <p class="closing anim" style="--d:5">Feedback form: 3 questions, 1 minute. · Handout: <a href="../session-01-handout.pdf">session-01-handout.pdf</a></p>
   </div>
