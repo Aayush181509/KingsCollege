@@ -19,4 +19,12 @@
 .hero b { display: block; font-size: 1.9em; color: #356fb0; line-height: 1.1; }
 .hero div.zero b { color: #ee8220; }
 @media (max-width: 700px) { .hero { grid-template-columns: 1fr; } }
-.md-typeset pre > code { white-space: pre-wrap; word-break: break-word; }
+.md-typeset .language-text pre > code { white-space: pre-wrap; word-break: break-word; }
+
+/* Collapsible navigation (button in the header, wide screens only) */
+.nav-toggle { display: none; }
+@media screen and (min-width: 76.25em) {
+  .nav-toggle { display: inline-block; }
+  .nav-collapsed .md-sidebar--primary { display: none; }
+  .nav-collapsed .md-main__inner { max-width: 61rem; }
+}

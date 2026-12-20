@@ -27,6 +27,9 @@ theme:
 extra_css:
   - stylesheets/brand.css
 
+extra_javascript:
+  - javascripts/sidebar-toggle.js
+
 markdown_extensions:
   - admonition
   - attr_list
