@@ -3,9 +3,10 @@
 Drop one chapter or syllabus into a Drive folder. The flow writes a **quiz with answers** and **class activities**, and adds the chapter to your **course notebook** in NotebookLM for maps, infographics and slides.
 
 ```
-New file in folder → Ask Gemini (key ideas) → Create with Gemini (quiz)
-                                           → Create with Gemini (class activities)
-                                           → Add a source to Gemini Notebook → Notify me by email
+New file in folder → Ask Gemini (key ideas)
+                   → Ask Gemini (quiz)       → Create a doc
+                   → Ask Gemini (activities) → Create a doc
+                   → Add a source to Gemini Notebook → Notify me by email
 ```
 
 ## Set up (5 minutes)
@@ -18,11 +19,16 @@ New file in folder → Ask Gemini (key ideas) → Create with Gemini (quiz)
 1. Open **studio.workspace.google.com** → **New flow**.
 2. Starter: **When an item is added to a folder** → choose *Teaching materials – inbox*.
 3. Add **Ask Gemini** → paste prompt B1 → add the new file as the source.
-4. Add **Create with Gemini** → Google Doc → paste prompt B2 → insert the output of step 3 where shown. Name: "Quiz – " plus the file name.
-5. Add **Create with Gemini** → Google Doc → paste prompt B3 → insert the output of step 3. Name: "Class activities – " plus the file name.
-6. Add **Add a source to Gemini Notebook** → your course notebook → the new file.
-7. Add **Notify me by email** → "New teaching materials ready", with links to the two Docs.
-8. Name the flow "Teaching materials" and switch it **on**. Drop your chapter into the folder to run it.
+4. Add **Ask Gemini** → paste prompt B2 (quiz) → insert the answer from step 3 where shown.
+5. Add **Create a doc** → name "Quiz – " plus the file name → starting content: the answer from step 4.
+6. Add **Ask Gemini** → paste prompt B3 (class activities) → insert the answer from step 3.
+7. Add **Create a doc** → name "Class activities – " plus the file name → starting content: the answer from step 6.
+8. Add **Add a source to Gemini Notebook** → your course notebook → the new file.
+9. Add **Notify me by email** → "New teaching materials ready", with links to the two Docs.
+10. Name the flow "Teaching materials" and switch it **on**. Drop your chapter into the folder to run it.
+
+!!! info "Why not Create with Gemini?"
+    The **Create with Gemini** step is switched off by the Westcliff Workspace admin, so it appears greyed out. **Ask Gemini** followed by **Create a doc** gives the same result: Gemini writes the text, and Create a doc saves it as a Google Doc.
 
 ## Prompts
 

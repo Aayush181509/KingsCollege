@@ -6,7 +6,7 @@ Starting points you can build after today. Each uses only steps available in Wor
 |---|---|---|
 | Viva question sheet for presentations | When an item is added to a folder | Ask Gemini (conceptual, application and follow-up questions) → Create a doc |
 | Research paper reading assistant | When an item is added to a folder | Extract (title, method, findings, limitations) → Add a row → Add a source to Gemini Notebook |
-| Three-level explanations of a topic | When a form response comes in | Ask Gemini (beginner, intermediate and advanced versions with practice questions) → Create with Gemini |
+| Three-level explanations of a topic | When a form response comes in | Ask Gemini (beginner, intermediate and advanced versions with practice questions) → Create a doc |
 | Weekly teaching reflection | When a form response comes in | Summarize → Add to a doc |
 
 !!! info "Good to know"

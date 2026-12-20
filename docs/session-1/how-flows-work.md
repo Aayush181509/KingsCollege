@@ -5,7 +5,7 @@ Every flow is a **starter**, then **steps** that pass information along.
 | Part | Question it answers | Examples |
 |---|---|---|
 | **Starter** | When does it run? | A student submits a form · a chapter lands in a folder · every Friday at 4 pm |
-| **Steps** | What should happen? | Ask Gemini · Create with Gemini · Add a row · Draft an email |
+| **Steps** | What should happen? | Ask Gemini · Create a doc · Add a row · Draft an email |
 | **Logic** | Only sometimes? | Decide (yes or no from Gemini) · Check if · Repeat for each |
 | **Result** | What do you get? | A quiz Doc · a row in your marks Sheet · feedback waiting in Gmail Drafts |
 
@@ -18,7 +18,7 @@ Every flow is a **starter**, then **steps** that pass information along.
 
 | Group | Steps |
 |---|---|
-| Gemini | Ask Gemini · Summarize · Extract · Decide · Recap unread emails · Create with Gemini |
+| Gemini | Ask Gemini · Summarize · Extract · Decide · Recap unread emails |
 | Gmail and Chat | Draft an email · Notify me by email · Add or remove labels · Notify me in Chat · Post in a space |
 | Sheets, Docs, Drive and Tasks | Add a row · Update rows · Get sheet contents · Create a doc · Add to a doc · Create a task |
 | Gemini Notebook (NotebookLM) | Add a source to Gemini Notebook · Ask Gemini Notebook |

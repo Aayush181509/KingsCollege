@@ -40,10 +40,12 @@ Faculty drop a syllabus or one textbook chapter (PDF or Google Doc) into a Drive
 |---|---|---|
 | Starter | **When an item is added to a folder** | Folder: *Teaching materials – inbox* |
 | 1 | **Ask Gemini** | Prompt B1, with the new file as the source |
-| 2 | **Create with Gemini** | Google Doc: quiz and answer key (prompt B2) |
-| 3 | **Create with Gemini** | Google Doc: class activities and discussion tasks (prompt B3) |
-| 4 | **Add a source to Gemini Notebook** | The new file, into the course notebook [VERIFIED: R-025] |
-| 5 | **Notify me by email** | "New teaching materials ready", with the two Doc links |
+| 2 | **Ask Gemini** | Quiz and answer key (prompt B2) |
+| 3 | **Create a doc** | "Quiz – " + file name; starting content: step 2's answer |
+| 4 | **Ask Gemini** | Class activities and discussion tasks (prompt B3) |
+| 5 | **Create a doc** | "Class activities – " + file name; starting content: step 4's answer |
+| 6 | **Add a source to Gemini Notebook** | The new file, into the course notebook [VERIFIED: R-025] |
+| 7 | **Notify me by email** | "New teaching materials ready", with the two Doc links |
 
 **Prompt B1 (key ideas):**
 > You are helping a college teacher prepare a class. Read the attached chapter or syllabus. List: (1) 4–6 learning outcomes written as "Students will be able to…"; (2) the 8 most important concepts, each with a one-line explanation; (3) two common student misconceptions. Use only the document. If something is unclear in the document, say so rather than guessing.
@@ -56,7 +58,9 @@ Faculty drop a syllabus or one textbook chapter (PDF or Google Doc) into a Drive
 
 **Then in NotebookLM (by hand, 10 minutes):** open the course notebook and generate a **mind map** (learning map), an **infographic** and a **slide deck** from the chapter. [VERIFIED: R-025] Slide decks are limited to 15 per user per day, and generated outputs cannot be edited in place; export and edit if needed. Sources disagree on export formats (PDF or PowerPoint), so check on the day.
 
-**Untested — check tonight:** that Ask Gemini reads the file from the folder starter; how long a 20–30 page PDF takes; whether Create with Gemini output keeps the quiz formatting.
+**Untested — check tonight:** that Ask Gemini reads the file from the folder starter; how long a 20–30 page PDF takes; whether Create a doc keeps the quiz formatting.
+
+**Create with Gemini is restricted** on the Westcliff accounts (greyed out with "Access to some steps is restricted by your Workspace admin", seen by the user 2026-12-20). [ESTIMATE: user] Ask Gemini followed by Create a doc replaces it. If Ask Gemini is also unavailable, make the quiz in NotebookLM from the course notebook instead.
 
 **Practical limits:** use one chapter or a syllabus, not a whole textbook: results are more focused, and copying whole books raises copyright questions.
 
@@ -97,7 +101,7 @@ Message: same tasks, different tool; student work only goes where the college's 
 |---|---|---|
 | Viva question sheet for presentations | When an item is added to a folder | Ask Gemini (conceptual, application and follow-up questions), Create a doc |
 | Research paper reading assistant | When an item is added to a folder | Extract (title, method, findings, limitations), Add a row, Add a source to Gemini Notebook |
-| Three-level explanations of a topic | When a form response comes in | Ask Gemini (beginner, intermediate, advanced versions with practice questions), Create with Gemini |
+| Three-level explanations of a topic | When a form response comes in | Ask Gemini (beginner, intermediate, advanced versions with practice questions), Create a doc |
 | Weekly teaching reflection | When a form response comes in | Summarize, Add to a doc |
 
 [VERIFIED: R-023] for starter and step names; the recipes are untested.

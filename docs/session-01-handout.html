@@ -74,10 +74,12 @@ table.steps td:first-child { width: 62px; }
   <tbody>
     <tr><td>Starter</td><td>When an item is added to a folder</td><td><i>Teaching materials – inbox</i></td></tr>
     <tr><td>1</td><td>Ask Gemini</td><td>Prompt B1 · source: the new file</td></tr>
-    <tr><td>2</td><td>Create with Gemini</td><td>Google Doc · prompt B2 · insert step 1's answer as {key ideas}</td></tr>
-    <tr><td>3</td><td>Create with Gemini</td><td>Google Doc · prompt B3 · insert step 1's answer as {key ideas}</td></tr>
-    <tr><td>4</td><td>Add a source to Gemini Notebook</td><td>Your course notebook · the new file</td></tr>
-    <tr><td>5</td><td>Notify me by email</td><td>"New teaching materials ready", with links to both Docs</td></tr>
+    <tr><td>2</td><td>Ask Gemini</td><td>Prompt B2 (quiz) · insert step 1's answer as {key ideas}</td></tr>
+    <tr><td>3</td><td>Create a doc</td><td>"Quiz – " + file name · starting content: step 2's answer</td></tr>
+    <tr><td>4</td><td>Ask Gemini</td><td>Prompt B3 (activities) · insert step 1's answer as {key ideas}</td></tr>
+    <tr><td>5</td><td>Create a doc</td><td>"Class activities – " + file name · starting content: step 4's answer</td></tr>
+    <tr><td>6</td><td>Add a source to Gemini Notebook</td><td>Your course notebook · the new file</td></tr>
+    <tr><td>7</td><td>Notify me by email</td><td>"New teaching materials ready", with links to both Docs</td></tr>
   </tbody>
 </table>
 <p class="pl">B1 · key ideas</p>
@@ -137,7 +139,7 @@ table.steps td:first-child { width: 62px; }
   <tbody>
     <tr><td>Viva question sheet</td><td>Item added to a folder</td><td>Ask Gemini → Create a doc</td></tr>
     <tr><td>Research paper reader</td><td>Item added to a folder</td><td>Extract → Add a row → Add a source to Gemini Notebook</td></tr>
-    <tr><td>Three-level explanations</td><td>Form response</td><td>Ask Gemini → Create with Gemini</td></tr>
+    <tr><td>Three-level explanations</td><td>Form response</td><td>Ask Gemini → Create a doc</td></tr>
     <tr><td>Weekly teaching reflection</td><td>Form response</td><td>Summarize → Add to a doc</td></tr>
   </tbody>
 </table>
