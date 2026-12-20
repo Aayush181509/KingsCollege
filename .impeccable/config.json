@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-14T14:40:50.437Z",
         "reason": "Claude: title-slide orbit is a deliberate abstract motif (concentric rings), not a scene illustration"
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "docs/session-01-handout.html"
+        ],
+        "createdAt": "2026-12-20T09:18:42.888Z",
+        "reason": "Claude: printed A4 handout; the h1 is 17pt, five words, one line in the header, not a web hero"
       }
     ]
   }
