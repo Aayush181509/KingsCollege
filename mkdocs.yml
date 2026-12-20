@@ -3,7 +3,7 @@ site_description: King's College AI Center. Session 1, your first automated work
 site_url: https://aayush181509.github.io/KingsCollege/
 repo_url: https://github.com/Aayush181509/KingsCollege
 docs_dir: docs
-copyright: King's College AI Center
+copyright: Copyright &copy; 2026 Aayush Raj Regmi
 
 theme:
   name: material
