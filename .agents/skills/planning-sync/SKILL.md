@@ -46,11 +46,11 @@ python3 tools/build_dashboard.py
 
 Verify:
 - Command exits with code `0` and prints updated counts for decisions, assumptions, sources, programs, and partners.
-- `docs/dashboard/index.html` was regenerated (never edit it manually).
+- `docs/planning/dashboard/index.html` was regenerated (never edit it manually).
 
 ## 4. Sync Stakeholder Presentation & PDF (When Applicable)
 
-If changes affect content shown on the stakeholder slides (`docs/index.html`):
+If changes affect content shown on the stakeholder slides (`docs/planning/index.html`):
 
-1. Update the affected slides in `docs/index.html` strictly from the updated module facts.
-2. Re-export `docs/AI-resources-Kings-College.pdf` (or remind the user to re-export if no headless PDF/browser step is run) so the GitHub Pages handout matches `docs/index.html`.
+1. Update the affected slides in `docs/planning/index.html` strictly from the updated module facts.
+2. Re-export `docs/planning/AI-resources-Kings-College.pdf` (or remind the user to re-export if no headless PDF/browser step is run) so the GitHub Pages handout matches `docs/planning/index.html`.

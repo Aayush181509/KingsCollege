@@ -133,3 +133,13 @@ Supplied by the user as the actual student data. These replace the ~1,500 figure
 
 - Not stated: whether the 20 MSAI students are counted inside the 500+ Technology figure, and the split between BSIT and BSCS.
 - *Implication:* the three AI-focused Master's groups total **80 students**. They are the most predictable users of the API pool and, for MSAI, of GPU time.
+
+## Round 10 — Faculty training series, session 1 (2026-12-20)
+
+- Faculty AI training will run as a **series**. Session 1 is a **2-hour** hands-on session on **Monday 2026-12-21**, on automating faculty workflows with **Google Workspace Studio**. [ESTIMATE: user]
+- Faculty use **@westcliff.edu** accounts on a Google Workspace **Education** plan (2 TB storage), and **Workspace Studio is available** on those accounts. [ESTIMATE: user]
+- About **35–40 faculty** will attend, with their own laptops; campus Wi-Fi is reliable. [ESTIMATE: user]
+- Scope agreed: session 1 builds **one flow** per person. The closing demo shows the **whole series** (design, develop, execute, evaluate, track, analytics, reporting) and other assistants (ChatGPT Projects, Claude). The presenter has a **paid Claude** account. [ESTIMATE: user]
+  - *Implications:*
+    - The @westcliff.edu domain is administered by Westcliff, not King's. Workspace settings, data rules and any flow shared outside the domain fall under Westcliff's administration.
+    - Faculty training is a series rather than one workshop every 3 months (Round 05). Session spacing is open; see `03-faculty-readiness/session-01-workspace-studio.md` §7.

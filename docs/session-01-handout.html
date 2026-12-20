@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handout · Faculty AI Training · Session 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 13mm 14mm; }
+:root { --sea: #0a2540; --blue: #356fb0; --cyan: #00a0e1; --sky: #a3daf3; --gold: #fabb00; --orange: #ee8220; --muted: #4a5d73; --line: #d4dee9; }
+* { box-sizing: border-box; }
+body { font-family: "Hanken Grotesk", system-ui, sans-serif; color: var(--sea); font-size: 10.6pt; line-height: 1.42; margin: 0; }
+main { max-width: 182mm; margin: 0 auto; }
+header { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid var(--gold); padding-bottom: 8px; margin-bottom: 10px; }
+header img { height: 40px; }
+header .t { flex: 1; }
+header h1 { font-size: 17pt; margin: 0; line-height: 1.15; }
+header p { margin: 2px 0 0; color: var(--muted); font-size: 9.5pt; }
+h2 { font-size: 12.5pt; margin: 14px 0 6px; color: var(--blue); }
+h2 .n { display: inline-block; background: var(--sea); color: #fff; border-radius: 50%; width: 20px; height: 20px; text-align: center; font-size: 10pt; line-height: 20px; margin-right: 6px; }
+p { margin: 0 0 6px; }
+.goal { background: #fff6d9; border-left: 4px solid var(--gold); padding: 7px 12px; border-radius: 4px; }
+.rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rules div { border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; font-size: 9.6pt; }
+.rules b { display: block; font-size: 10.2pt; margin-bottom: 2px; }
+table { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
+th { background: var(--sea); color: #fff; text-align: left; padding: 5px 7px; font-weight: 600; }
+td { padding: 5px 7px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td:first-child { font-weight: 700; white-space: nowrap; }
+tr:nth-child(even) td { background: #f4f8fb; }
+.prompt { font: 9.4pt/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: #f1f5f9; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 4px; padding: 8px 11px; margin: 6px 0; }
+.var { background: #d6eefa; border-radius: 3px; padding: 0 4px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+ul { margin: 0; padding-left: 17px; } li { margin-bottom: 3px; }
+.box { border: 1px solid var(--line); border-radius: 6px; padding: 8px 11px; }
+.box b.h { display: block; color: var(--blue); margin-bottom: 3px; }
+.check li { list-style: none; position: relative; } .check { padding-left: 4px; }
+.check li::before { content: "☐ "; color: var(--blue); }
+.series { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; font-size: 8.9pt; }
+.series div { border: 1px solid var(--line); border-radius: 6px; padding: 6px 7px; }
+.series div.now { border: 2px solid var(--gold); background: #fff6d9; }
+.series b { display: block; font-size: 9.6pt; }
+.page2 { break-before: page; }
+.p2 h2 { margin: 8px 0 4px; font-size: 12pt; } .p2 table { font-size: 8.8pt; } .p2 td { padding: 3px 6px; } .p2 th { padding: 3.5px 6px; } .p2 { font-size: 9.4pt; line-height: 1.36; } .p2 .box { padding: 6px 10px; } .p2 li { margin-bottom: 2px; } .p2 .series { font-size: 8.6pt; }
+.foot { margin-top: 10px; font-size: 8.4pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 5px; }
+.fill { display: inline-block; min-width: 70mm; border-bottom: 1px solid var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="assets/logo.png" alt="King's College">
+  <div class="t"><h1>Your first automated workflow with Google Workspace Studio</h1>
+  <p>King's College AI Center · Faculty AI Training · Session 1 · 21 December 2026</p></div>
+</header>
+
+<p class="goal"><b>Today's goal:</b> build and test one flow that sorts student requests, logs them in a Sheet, alerts you to urgent ones and drafts a reply that <b>you</b> check and send.</p>
+
+<h2><span class="n">1</span>Three rules for every flow</h2>
+<div class="rules">
+  <div><b>A person approves every output</b>Flows draft; you send. Use <i>Draft an email</i>, not <i>Send an email</i>, for anything a student reads.</div>
+  <div><b>Student data stays in Westcliff</b>Studio runs in your @westcliff.edu account. Never paste student names, grades or records into personal ChatGPT, Claude or Gmail.</div>
+  <div><b>Check what Gemini writes</b>Gemini only knows what is in its prompt. Give it the context, ask for a fixed format, and test with messy inputs.</div>
+</div>
+
+<h2><span class="n">2</span>Flow 1: Student request log</h2>
+<p>Open <b>studio.workspace.google.com</b> with your @westcliff.edu account. Make copies of the practice files: <span class="fill">&nbsp;</span> (links shown on screen).</p>
+<table>
+  <thead><tr><th>#</th><th>Add this</th><th>Settings</th></tr></thead>
+  <tbody>
+    <tr><td>Starter</td><td>When a form response comes in</td><td>Choose your copy of <i>Student Request (practice)</i></td></tr>
+    <tr><td>1</td><td>Ask Gemini</td><td>Paste the prompt below and insert the form response variable where shown</td></tr>
+    <tr><td>2</td><td>Add a row</td><td>Your <i>Request Log (practice)</i> Sheet · after last data row · columns: date, student email, course, request, Gemini output, Status = Pending</td></tr>
+    <tr><td>3</td><td>Decide</td><td>"Does this request need an answer within 48 hours?" (insert the form response variable)</td></tr>
+    <tr><td>4</td><td>Check if</td><td>Condition: the Decide result is true. Inside it add <b>Notify me in Chat</b>: "Urgent student request: course and summary"</td></tr>
+    <tr><td>5</td><td>Draft an email</td><td>To: the student's email variable · Body: Gemini's suggested reply · it waits in Gmail Drafts</td></tr>
+    <tr><td>Finish</td><td>Name and turn on</td><td>Name it "Student request log" and switch it on</td></tr>
+  </tbody>
+</table>
+<p style="margin-top:8px"><b>Ask Gemini prompt</b> (copy exactly, then insert the variable):</p>
+<div class="prompt">You are helping a college teacher sort student requests. Here is one request from a Google Form: <span class="var">form response</span>. Reply in exactly three lines:<br>
+Category: Extension, Meeting, Grade query or Other.<br>
+Summary: one sentence, no more than 25 words.<br>
+Suggested reply: two polite sentences acknowledging the request. Do not promise anything and do not invent dates or details.</div>
+
+<div class="page2"></div>
+<div class="p2">
+<h2 style="margin-top:0"><span class="n">3</span>Test and evaluate</h2>
+<table>
+  <thead><tr><th>Test</th><th>Submit to your Form (made-up details)</th><th>Pass if</th></tr></thead>
+  <tbody>
+    <tr><td>Normal</td><td>Extension request, assignment due in 2 weeks</td><td>Row added · Extension · no Chat alert · polite draft</td></tr>
+    <tr><td>Urgent</td><td>Meeting request, needed tomorrow</td><td>Row added · Meeting · Chat alert · draft</td></tr>
+    <tr><td>Messy</td><td>Vague text, no course, mixed Nepali and English</td><td>Row added · sensible category or Other · no invented dates</td></tr>
+  </tbody>
+</table>
+<p style="margin-top:6px">If a test fails, change <b>one</b> thing in the prompt, run again and write down what you changed.</p>
+
+<h2><span class="n">4</span>If something goes wrong</h2>
+<div class="two">
+  <div class="box"><ul>
+    <li><b>No row appears:</b> is the flow switched on, and is the right Form chosen in the starter?</li>
+    <li><b>Gemini's answer is generic:</b> did you insert the form response variable into the prompt?</li>
+    <li><b>Every request triggers a Chat alert:</b> check that Check if uses the Decide result.</li>
+  </ul></div>
+  <div class="box"><ul>
+    <li><b>No draft in Gmail:</b> check that To uses the student's email variable from the form.</li>
+    <li><b>Draft invents dates:</b> keep "do not invent dates or details" in the prompt, and test the messy case again.</li>
+    <li><b>Still stuck:</b> raise a hand, or compare with your partner's flow.</li>
+  </ul></div>
+</div>
+
+<h2><span class="n">5</span>Build your own: task menu</h2>
+<table>
+  <thead><tr><th>Task</th><th>Starter</th><th>Steps</th></tr></thead>
+  <tbody>
+    <tr><td>Weekly digest of student emails</td><td>On a schedule (Friday 4 pm)</td><td>Recap unread emails → Notify me by email</td></tr>
+    <tr><td>Course feedback summary</td><td>When a form response comes in</td><td>Summarize → Add a row</td></tr>
+    <tr><td>New file shared with the department</td><td>When an item is added to a folder</td><td>Summarize → Post in a space</td></tr>
+    <tr><td>Assignment deadline reminder</td><td>On a schedule</td><td>Get sheet contents → Repeat for each → Draft an email</td></tr>
+    <tr><td>Meeting notes to actions</td><td>When meeting outputs are ready</td><td>Extract (action items) → Create a task</td></tr>
+    <tr><td>Sort emails from the program office</td><td>When I get an email</td><td>Decide → Check if → Add or remove labels</td></tr>
+  </tbody>
+</table>
+<p style="margin-top:6px;font-size:9.4pt;color:var(--muted)">Good to know: <i>Wait until</i> can pause a flow for at most 14 days. Replies, copies or moves that involve people outside Westcliff need your approval. "Ask a Gem" can no longer be added to new flows; use Ask Gemini.</p>
+
+<h2><span class="n">6</span>Other assistants: use them for course material, not student data</h2>
+<table>
+  <thead><tr><th>Tool</th><th>Good for</th><th>Data rule</th></tr></thead>
+  <tbody>
+    <tr><td>Workspace Studio</td><td>Repeated tasks across Gmail, Forms, Sheets, Drive and Chat</td><td>Stays in the Westcliff account: fine for student requests</td></tr>
+    <tr><td>ChatGPT Projects</td><td>A course workspace with outline files and instructions (free plan: up to 5 files per project)</td><td>Course material only</td></tr>
+    <tr><td>Claude</td><td>Projects for a course, artifacts that turn data into charts and pages, Cowork for multi-step work on files (paid)</td><td>Course material only</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">7</span>The series</h2>
+<div class="series">
+  <div class="now"><b>1 · Today</b>Design and develop: build one flow</div>
+  <div><b>2</b>Execute and evaluate: testing, better prompts, failures</div>
+  <div><b>3</b>Track: a clean log Sheet, status updates</div>
+  <div><b>4</b>Analytics: pivot charts, Gemini in Sheets, dashboard</div>
+  <div><b>5</b>Reporting: a scheduled monthly report</div>
+</div>
+
+<h2><span class="n">8</span>Before session 2</h2>
+<ul class="check">
+  <li>Keep Flow 1 switched on, and share the real Form with one class. Its log is our data for sessions 3 to 5.</li>
+  <li>Automate one task from your own week. Bring it to session 2, working or broken.</li>
+  <li>Write down one thing Gemini got wrong, and what you changed to fix it.</li>
+</ul>
+<p style="margin-top:8px">My task to automate: <span class="fill" style="min-width:120mm">&nbsp;</span></p>
+
+</div>
+<p class="foot">Starter and step names follow Google's Workspace Studio Help (checked December 2026). Google updates Studio often, so names on screen may differ slightly. ChatGPT and Claude plan details checked December 2026 and may change.</p>
+</main>
+</body>
+</html>

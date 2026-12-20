@@ -2,7 +2,7 @@
 """Build the project dashboard from the Markdown source files.
 
 The Markdown files are the single source of truth. This script only reads them
-and writes docs/dashboard/index.html, served by GitHub Pages at /dashboard/. Run it after any update:
+and writes docs/planning/dashboard/index.html, served by GitHub Pages at /planning/dashboard/. Run it after any update:
 
     python3 tools/build_dashboard.py
 """
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "tools" / "dashboard_template.html"
-OUTPUT = ROOT / "docs" / "dashboard" / "index.html"  # GitHub Pages: /dashboard/
+OUTPUT = ROOT / "docs" / "planning" / "dashboard" / "index.html"  # GitHub Pages: /planning/dashboard/
 
 MODULES = [
     "00-project", "01-evidence", "02-student-readiness", "03-faculty-readiness",

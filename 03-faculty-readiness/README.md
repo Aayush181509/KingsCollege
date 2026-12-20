@@ -10,4 +10,4 @@
 - Which tools fit each teaching step, considering cost and access in Nepal?
 - What format and cadence of training is realistic given faculty workload?
 
-**Status:** Not started. Depends on discovery Round 05.
+**Status:** In progress. Session 1 of the faculty training series is planned in [session-01-workspace-studio.md](session-01-workspace-studio.md) (discovery Round 10).

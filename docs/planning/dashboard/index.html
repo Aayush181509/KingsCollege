@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King's College AI Center — Planning Dashboard</title>
+<meta name="claude:search" content="A read-only planning dashboard for a college AI center initiative. It shows phase progress, decisions and open assumptions, and charts comparing GPU hardware and cloud costs, AI API costs per student project, research findings on AI and learning, academic programs and partner candidates. Tabs switch between overview, compute, evidence, programs, partners and decisions.">
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f6f7f9;
+  --surface-1: #ffffff;
+  --surface-2: #f1f3f6;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --neutral: #efefef;
+  --neg: #ec4647;
+  --good: #0aac23;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --accent: #1757ac;
+  --range-fill: #9dc8f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface-1: #191919;
+    --surface-2: #222222;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255,255,255,0.10);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --series-3: #00a888;
+    --neutral: #383838;
+    --neg: #eb6263;
+    --accent: #84b9f3;
+    --range-fill: #1b64be;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface-1: #191919;
+  --surface-2: #222222;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255,255,255,0.10);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --neutral: #383838;
+  --neg: #eb6263;
+  --accent: #84b9f3;
+  --range-fill: #1b64be;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.viz-root {
+  background: var(--page);
+  color: var(--text-primary);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header.top {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+}
+.top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px 0; }
+.title-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h1 { font-size: 19px; margin: 0; font-weight: 650; }
+.meta { color: var(--text-secondary); font-size: 12.5px; }
+.theme-toggle {
+  margin-left: auto; font: inherit; font-size: 12.5px; color: var(--text-primary);
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 3px 10px; cursor: pointer;
+}
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; margin-top: 10px; }
+nav.tabs button {
+  font: inherit; font-size: 13.5px; background: none; border: 0; color: var(--text-secondary);
+  padding: 8px 12px; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap;
+}
+nav.tabs button[aria-selected="true"] { color: var(--text-primary); border-bottom-color: var(--accent); font-weight: 600; }
+main { max-width: 1180px; margin: 0 auto; padding: 20px; }
+section.tab { display: none; }
+section.tab.active { display: block; }
+h2 { font-size: 16px; margin: 0 0 4px; font-weight: 650; }
+.lede { color: var(--text-secondary); margin: 0 0 16px; max-width: 760px; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); margin-bottom: 16px; }
+.card {
+  background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px;
+  min-width: 0;
+}
+.card.wide { grid-column: 1 / -1; }
+.card h3 { font-size: 14px; margin: 0 0 2px; font-weight: 600; }
+.card .sub { color: var(--text-secondary); font-size: 12.5px; margin: 0 0 10px; }
+.card .caveat { color: var(--text-secondary); font-size: 12px; margin: 8px 0 0; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 16px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+.tile .v { font-size: 26px; font-weight: 650; line-height: 1.2; }
+.tile .k { color: var(--text-secondary); font-size: 12.5px; }
+table.data { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.data th, table.data td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+table.data th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.scroll { overflow-x: auto; }
+details.tv { margin-top: 8px; }
+details.tv summary { color: var(--text-secondary); font-size: 12.5px; cursor: pointer; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--surface-2); white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.phases { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.phase { padding: 8px; border-radius: 6px; background: var(--surface-2); font-size: 12px; min-height: 64px; }
+.phase b { display: block; font-size: 12.5px; }
+.phase.done { background: var(--series-1); color: #fff; }
+.phase.next { outline: 2px solid var(--series-1); outline-offset: -2px; }
+.filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; font-size: 13px; }
+.filters select, .filters input {
+  font: inherit; font-size: 13px; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px;
+}
+svg text { fill: var(--text-primary); font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; }
+svg text.muted { fill: var(--text-secondary); }
+#tip {
+  position: fixed; pointer-events: none; z-index: 20; display: none; max-width: 280px;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15); border-radius: 8px; padding: 8px 10px; font-size: 12.5px;
+}
+#tip b { display: block; margin-bottom: 2px; }
+.footnote { color: var(--text-secondary); font-size: 12px; margin-top: 24px; }
+@media (max-width: 720px) { .phases { grid-template-columns: repeat(3, 1fr); } }
+@media print { header.top { position: static; } section.tab { display: block; page-break-before: always; } nav.tabs, .theme-toggle { display: none; } }
+</style>
+</head>
+<body class="viz-root">
+<header class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <h1>King's College AI Center — Planning Dashboard</h1>
+      <span class="meta" id="meta"></span>
+      <button class="theme-toggle" id="themeBtn" type="button">Theme: auto</button>
+    </div>
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+  </div>
+</header>
+<main id="main"></main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const D = {"generated": "2026-12-20", "updated": "2026-12-10", "phases": [{"Phase": "1", "Focus": "Discovery and strategic definition", "Status": "Complete (approved 2026-12-10)"}, {"Phase": "2", "Focus": "Literature review and benchmarking", "Status": "In progress"}, {"Phase": "3", "Focus": "Institutional readiness assessment", "Status": "Not started"}, {"Phase": "4", "Focus": "Center architecture and strategy", "Status": "Not started"}, {"Phase": "5", "Focus": "Financial and implementation planning", "Status": "Not started"}, {"Phase": "6", "Focus": "Final institutional proposal", "Status": "Not started"}], "objectives": [{"ID": "O1", "Objective": "Every student builds foundational AI literacy and responsible-use habits, with pathways suited to the Business and Technology divisions", "Addresses problems": "1", "Home modules": "02"}, {"ID": "O2", "Objective": "Assessments reliably show individual understanding when AI is available", "Addresses problems": "2", "Home modules": "04"}, {"ID": "O3", "Objective": "Faculty in both divisions can use AI confidently across the teaching cycle", "Addresses problems": "3", "Home modules": "03"}, {"ID": "O4", "Objective": "An institutional AI-use policy, aligned with Westcliff, gives clear and consistent rules", "Addresses problems": "3", "Home modules": "05"}, {"ID": "O5", "Objective": "Students have fair access to AI APIs and computing at the minimal-baseline level, with a clear path to scale", "Addresses problems": "4, 5", "Home modules": "06, 07, 08"}, {"ID": "O6", "Objective": "Research and innovation capacity grows, with LLM projects, MSAI research and publications", "Addresses problems": "5", "Home modules": "06, 08"}, {"ID": "O7", "Objective": "Institutional operations improve through consolidated data and human-supervised automation", "Addresses problems": "6, 7, 8", "Home modules": "09"}], "stakeholders": [{"Stakeholder": "College leadership", "Role in the initiative": "Sponsor; approves the proposal and budget", "Influence": "High", "Engagement": "Proposal presentation; phase checkpoints"}, {"Stakeholder": "Academic leadership and program coordinators", "Role in the initiative": "Approve academic changes; coordinate across programs", "Influence": "High", "Engagement": "Co-design of policy and assessment"}, {"Stakeholder": "Westcliff University", "Role in the initiative": "Runs Moodle; approves major assessment and course changes; parent academic policy", "Influence": "High", "Engagement": "Policy alignment review; integration requests"}, {"Stakeholder": "Faculty (Technology and Business)", "Role in the initiative": "Deliver teaching and assessment changes; potential AI Champions", "Influence": "High", "Engagement": "Survey, training, pilots"}, {"Stakeholder": "Students (undergraduate and Master's)", "Role in the initiative": "Primary beneficiaries; potential AI Ambassadors", "Influence": "Medium", "Engagement": "Survey, literacy pathways, API pool"}, {"Stakeholder": "Administrative departments (HR, Admission, Academic, Research, Innovation Kitchen)", "Role in the initiative": "Automation pilot owners", "Influence": "Medium", "Engagement": "Workflow mapping"}, {"Stakeholder": "IT and website or server staff", "Role in the initiative": "Host in-house AI services", "Influence": "Medium", "Engagement": "Infrastructure planning"}, {"Stakeholder": "Initiative lead", "Role in the initiative": "Strategy, technical direction, coordination", "Influence": "High", "Engagement": "Owner of this plan"}, {"Stakeholder": "Student interns and new hires", "Role in the initiative": "Build and run Center services", "Influence": "Low to medium", "Engagement": "Hiring and handover documentation"}, {"Stakeholder": "External partners (industry, universities, alumni, cloud and AI providers)", "Role in the initiative": "Credits, expertise, shared resources, mentoring", "Influence": "Medium", "Engagement": "Partnership pipeline in 08-partnerships"}], "modules": [{"module": "00-project", "title": "00 — Project", "status": "Discovery complete (Phase 1 approved 2026-12-10). Outreach checks (assumptions) ongoing.", "stage": "Research done"}, {"module": "01-evidence", "title": "01 — Evidence", "status": "In progress. Literature synthesis on AI, learning and assessment complete (2026-12-11); faculty frameworks and policy benchmarks pending.", "stage": "Research done"}, {"module": "02-student-readiness", "title": "02 — Student Readiness", "status": "Draft 20-module training pathway added (2026-12-16); pending baseline and academic approval.", "stage": "In progress"}, {"module": "03-faculty-readiness", "title": "03 — Faculty Readiness", "status": "In progress. Session 1 of the faculty training series is planned in [session-01-workspace-studio.md](session-01-workspace-studio.md) (discovery Round 10).", "stage": "In progress"}, {"module": "04-assessment", "title": "04 — Assessment and Academic Integrity", "status": "Evidence gathered (2026-12-11). Design not started.", "stage": "Evidence gathered"}, {"module": "05-governance", "title": "05 — Governance and Policy", "status": "Evidence gathered (2026-12-11). Policy drafting not started.", "stage": "Evidence gathered"}, {"module": "06-infrastructure", "title": "06 — Infrastructure", "status": "First research complete (2026-12-10). Hybrid compute model approved (D-009). Pre-purchase checks pending.", "stage": "Research done"}, {"module": "07-ai-resources", "title": "07 — AI Resources", "status": "Research complete (2026-12-10). Application pipeline started; prerequisites pending.", "stage": "Research done"}, {"module": "08-partnerships", "title": "08 — Partnerships", "status": "Candidate research complete (2026-12-10). Outreach not started.", "stage": "Research done"}, {"module": "09-automation", "title": "09 — AI Agents and Workflow Automation", "status": "Not started. Depends on discovery Round 05 (IT capability).", "stage": "Not started"}, {"module": "10-roadmap", "title": "10 — Roadmap", "status": "Not started. Built in Phase 5 from the other modules.", "stage": "Not started"}, {"module": "11-deliverables", "title": "11 — Deliverables", "status": "Dashboard in place (2026-12-11). Proposal and presentations produced in Phase 6.", "stage": "In progress"}], "decisions": [{"ID": "D-001", "Date": "2026-12", "Decision": "The Center's mandate is hybrid: academic teaching and research, plus institution-wide transformation.", "Rationale": "The problems span students, faculty, operations and infrastructure; a technical lab alone would not address them.", "Source": "Discovery with user (ChatGPT session)"}, {"ID": "D-002", "Date": "2026-12", "Decision": "The primary audience for the initial proposal is college leadership.", "Rationale": "Leadership must sponsor, fund and approve; the initiative is not yet formally approved.", "Source": "Discovery with user"}, {"ID": "D-003", "Date": "2026-12", "Decision": "The investment approach is phased: start small and scale.", "Rationale": "Avoid buying hardware before actual academic and research demand is known.", "Source": "Discovery with user"}, {"ID": "D-004", "Date": "2026-12", "Decision": "The initial scope covers student readiness, faculty readiness, assessment transformation, automation and agents, research and innovation, and infrastructure.", "Rationale": "The user selected all areas.", "Source": "Discovery with user"}, {"ID": "D-005", "Date": "2026-12-10", "Decision": "Adopt the modular repository structure (modules 00–11) with the conventions in CLAUDE.md. Structure may change as work progresses.", "Rationale": "Single source of truth, one home per fact, deliverables derived from modules.", "Source": "User approval in Claude Code session"}, {"ID": "D-006", "Date": "2026-12-10", "Decision": "Computing resources start with a minimal baseline sized to known demand, then scale up as LLM, research and Master's workloads grow.", "Rationale": "LLM project numbers and research workloads are not yet known; avoids over-buying while keeping a clear growth path.", "Source": "User, discovery Round 06"}, {"ID": "D-007", "Date": "2026-12-10", "Decision": "Start at Tier 2 (Tier 1 free resources plus interns, paid cloud GPU time and one GPU workstation); expand by use case; actively pursue free academic programs and partnerships.", "Rationale": "Balances visible capability with low risk; no fixed budget yet; aligns with D-003 and D-006.", "Source": "User, discovery Round 07"}, {"ID": "D-008", "Date": "2026-12-10", "Decision": "Approve Phase 1 outputs: problem definition, objectives O1–O7, success indicators (targets after baseline), stakeholders, constraints.", "Rationale": "Discovery Rounds 01–07 complete.", "Source": "User approval"}, {"ID": "D-009", "Date": "2026-12-10", "Decision": "Compute model: hybrid. Free tiers for coursework; a shared API credit pool (OpenRouter, per-project capped keys); one prepaid cloud GPU account (RunPod primary); buy Build A entry workstation (RTX 5070 Ti 16 GB, ≈ NPR 9–10 lakh landed); apply for academic credits. Upgrade to Build B when defined triggers are met.", "Rationale": "Renting is 2–4× cheaper at current volume; hardware prices are inflated in late 2026; a modest on-campus machine covers teaching, privacy and card-limit risks. See 06-infrastructure/compute-recommendation.md.", "Source": "User approval"}, {"ID": "D-010", "Date": "2026-12-14", "Decision": "The college needs dedicated academic GPU compute (Build A under D-009), shared with students and faculty through a GPU access portal. The existing RTX 4090 stays dual-use for video editing.", "Rationale": "The 4090 is shared with non-academic work, so it cannot guarantee access for coursework, projects or the campus AI model.", "Source": "User, discovery Round 08"}], "assumptions": [{"ID": "A-001", "Assumption": "1,000+ students (500+ Technology) and 50–80 faculty", "Why it matters": "Sizing of training, licenses, computing", "How to verify": "Official faculty count from administration", "Status": "Open for the faculty count. Student numbers supplied by the user (discovery Round 09)", "state": "Open"}, {"ID": "A-002", "Assumption": "MSIE sits in the Business division", "Why it matters": "Which learning pathway (B or C) MSIE students follow", "How to verify": "Program handbook / academic office", "Status": "Open. MSIE is not listed on the King's website (checked 2026-12-14); confirm whether it is offered", "state": "Open"}, {"ID": "A-003", "Assumption": "No institutional AI policy exists", "Why it matters": "Whether to draft a new policy or revise an existing one", "How to verify": "Ask academic leadership; check Westcliff policies that may already apply", "Status": "Open", "state": "Open"}, {"ID": "A-004", "Assumption": "No GPU hardware exists on campus", "Why it matters": "Baseline for the infrastructure gap", "How to verify": "Asked the user", "Status": "Resolved: false. King's has one RTX 4090 (24 GB), shared with video editing, so not dedicated to academic use (discovery Round 08)", "state": "Resolved"}, {"ID": "A-005", "Assumption": "Westcliff University's own AI and academic-integrity policies may constrain or guide King's policy", "Why it matters": "Avoid conflicting with the affiliate university", "How to verify": "Obtain Westcliff's current AI guidance", "Status": "Resolved: true. Westcliff requires instructor permission, disclosure, and Turnitin review; see 05-governance/policy-research.md", "state": "Resolved"}, {"ID": "A-006", "Assumption": "Moodle is self-hosted by King's", "Why it matters": "Determines whether plugins and AI integrations can be installed", "How to verify": "Asked the user", "Status": "Resolved: false. Moodle is run by Westcliff (discovery Round 05)", "state": "Resolved"}, {"ID": "A-007", "Assumption": "King's Google Workspace is an Education edition, so Gemini for Education and NotebookLM are free for staff and students", "Why it matters": "Free or low-cost AI access for the whole institution", "How to verify": "Check the Workspace admin console", "Status": "Open", "state": "Open"}, {"ID": "A-008", "Assumption": "King's website and any on-campus servers are managed by King's", "Why it matters": "Determines where King's can host its own AI applications", "How to verify": "Asked the user", "Status": "Resolved: true (discovery Round 05)", "state": "Resolved"}, {"ID": "A-009", "Assumption": "King's is eligible for programs that exclude for-profit institutions", "Why it matters": "Several academic programs exclude for-profit institutions", "How to verify": "Confirm King's legal status with administration", "Status": "Open", "state": "Open"}, {"ID": "A-010", "Assumption": "King's 2023 AI-education MoU with NAAMII (reported by Kathmandu Post, 3 Aug 2023) is still active or can be revived", "Why it matters": "Fastest route to research collaboration and thesis co-supervision", "How to verify": "Check college records; ask administration", "Status": "Open", "state": "Open"}, {"ID": "A-011", "Assumption": "DataHub / YetiCloud.AI (Nepal GPU cloud, NPR billing) offers prices competitive with RunPod", "Why it matters": "NPR billing avoids international card limits and could change the cloud choice in D-009", "How to verify": "Request a quote", "Status": "Open", "state": "Open"}, {"ID": "A-012", "Assumption": "Westcliff's first-offence sanction for AI misuse is discretionary (\"may\" give a zero, Catalog) rather than mandatory (\"will\", Faculty Handbook)", "Why it matters": "Determines how much discretion King's faculty have", "How to verify": "Ask Westcliff's academic office which text governs", "Status": "Open", "state": "Open"}, {"ID": "A-013", "Assumption": "Westcliff's full \"AI Use Policy 9/25\" text matches the quotes in its Writing Center guide", "Why it matters": "The full policy may contain rules not yet seen", "How to verify": "Request the full document from Westcliff", "Status": "Open", "state": "Open"}, {"ID": "A-014", "Assumption": "King's students and staff fall under Westcliff's Turnitin AI-detection process (20% guideline)", "Why it matters": "Detector scores are unreliable for non-native writers (R-012); King's needs a local evidence rule within Westcliff's process", "How to verify": "Confirm with Westcliff how affiliate submissions are checked", "Status": "Open", "state": "Open"}, {"ID": "A-015", "Assumption": "Bachelor's students complete 20 AI training modules, with approved free external course certificates recognized toward a King's module completion certificate", "Why it matters": "Defines curriculum load, verification workload, and partner/scholarship prioritization (02-student-readiness)", "How to verify": "Confirm structure and credit/co-curricular status with academic leadership and Westcliff", "Status": "Open", "state": "Open"}, {"ID": "A-016", "Assumption": "GPU access portal design: four access levels, starting shares (MSAI 30%, classes 25%, Technology projects 25%, MBA 10%, faculty and services 10%) and a class/project/night timetable", "Why it matters": "Decides who gets GPU time and how the system is configured", "How to verify": "Review with academic leadership; test in the Month 3 pilot; check server, public IP and Workspace admin access (06-infrastructure/gpu-access-portal.md §12)", "Status": "Open", "state": "Open"}, {"ID": "A-017", "Assumption": "Faculty AI training runs as a series of 5 sessions every 2–4 weeks, each building on one shared example (a student request log)", "Why it matters": "Decides training load and whether skills stick between sessions", "How to verify": "Agree cadence with academic leadership after session 1 feedback", "Status": "Open", "state": "Open"}], "register": [{"ID": "R-001", "Source": "UNESCO, *AI Competency Framework for Students* (2024). https://www.unesco.org/en/articles/ai-competency-framework-students", "Type": "Framework", "Relevant to": "02, 03", "Status": "candidate"}, {"ID": "R-002", "Source": "UNESCO, *AI Competency Framework for Teachers* (2024). https://www.unesco.org/en/articles/ai-competency-framework-teachers", "Type": "Framework", "Relevant to": "03", "Status": "candidate"}, {"ID": "R-003", "Source": "UNESCO, *Guidance for Generative AI in Education and Research* (2023). https://www.unesco.org/en/articles/guidance-generative-ai-education-and-research", "Type": "Guidance", "Relevant to": "04, 05", "Status": "candidate"}, {"ID": "R-004", "Source": "EDUCAUSE, *AI Landscape Study* (2025). https://www.educause.edu/", "Type": "Survey report", "Relevant to": "03, 05, 10", "Status": "candidate"}, {"ID": "R-005", "Source": "Research note: on-premise GPU hardware options (inline sources, checked 2026-12). 06-infrastructure/onprem-gpu-options.md", "Type": "Price research", "Relevant to": "06", "Status": "reviewed"}, {"ID": "R-006", "Source": "Research note: cloud GPU, free tiers and academic credits (inline sources, checked 2026-12). 06-infrastructure/cloud-gpu-options.md", "Type": "Price research", "Relevant to": "06, 07", "Status": "reviewed"}, {"ID": "R-007", "Source": "Research note: LLM API prices, gateways and education programs (inline sources, checked 2026-12). 07-ai-resources/llm-api-options.md", "Type": "Price research", "Relevant to": "07", "Status": "reviewed"}, {"ID": "R-008", "Source": "Research note: free and academic AI programs (inline sources, checked 2026-12). 07-ai-resources/academic-programs.md", "Type": "Program research", "Relevant to": "03, 07", "Status": "reviewed"}, {"ID": "R-009", "Source": "Research note: partnership candidates in Nepal and abroad (inline sources, checked 2026-12). 08-partnerships/partner-candidates.md", "Type": "Partner research", "Relevant to": "06, 08", "Status": "reviewed"}, {"ID": "R-010", "Source": "Bastani, H. et al. (2025). Generative AI without guardrails can harm learning: evidence from high school mathematics. *PNAS*. https://doi.org/10.1073/pnas.2422633122", "Type": "RCT", "Relevant to": "02, 04", "Status": "reviewed (full text)"}, {"ID": "R-011", "Source": "Kestin, G. et al. (2025). AI tutoring outperforms in-class active learning: an RCT. *Scientific Reports*. https://doi.org/10.1038/s41598-025-97652-6", "Type": "RCT", "Relevant to": "02, 03", "Status": "reviewed (full text)"}, {"ID": "R-012", "Source": "Liang, W. et al. (2023). GPT detectors are biased against non-native English writers. *Patterns*. https://doi.org/10.1016/j.patter.2023.100779", "Type": "Study", "Relevant to": "04, 05", "Status": "reviewed (full text)"}, {"ID": "R-013", "Source": "Liu, D. & Bridgeman, A. University of Sydney two-lane assessment approach. https://educational-innovation.sydney.edu.au/teaching@sydney/what-to-do-about-assessments-if-we-cant-out-design-or-out-run-ai/", "Type": "Institutional practice", "Relevant to": "04, 05", "Status": "reviewed (full text)"}, {"ID": "R-014", "Source": "Higher Education Commission Pakistan (2026). Framework on Generative AI. https://www.hec.gov.pk/english/policies/Documents/Framework-Gene-AI.pdf", "Type": "Regional policy", "Relevant to": "05", "Status": "reviewed (full text)"}, {"ID": "R-015", "Source": "Corbin, T., Dawson, P. & Liu, D. (2025). Talk is cheap: why structural assessment changes are needed for a time of GenAI. *Assessment & Evaluation in Higher Education*. https://doi.org/10.1080/02602938.2025.2503964", "Type": "Article", "Relevant to": "04", "Status": "reviewed"}, {"ID": "R-016", "Source": "Westcliff University: Faculty Handbook 2026-27 (pp. 48-49), Catalog 2026-27 (pp. 63-64), AI Use Policy 9/25 as quoted in its Writing Center guide. Quotes and URLs in 05-governance/policy-research.md", "Type": "Affiliate policy", "Relevant to": "04, 05", "Status": "reviewed"}, {"ID": "R-017", "Source": "Research note: AI policy benchmarks, Nepal legal context (National AI Policy 2082, Privacy Act 2075, Copyright Act 2059, TU decisions), activity matrix and policy components (inline sources, checked 2026-12). 05-governance/policy-research.md", "Type": "Policy research", "Relevant to": "05", "Status": "reviewed"}, {"ID": "R-018", "Source": "King's College website, program pages for BSIT, BSCS, BBA, MBA and MSAI (curricula by trimester and concentration). https://www.kingscollege.edu.np/courses/bsit , /bscs , /bba , /mba , /msai (checked 2026-12-14)", "Type": "Institutional", "Relevant to": "02, 06", "Status": "reviewed"}, {"ID": "R-019", "Source": "SDXL VRAM guides: Synpix Cloud, SDXL VRAM requirements (2026), https://www.synpixcloud.com/de/blog/sdxl-vram-requirements-guide ; citing Puget Systems LoRA training measurements, https://www.pugetsystems.com/labs/articles/stable-diffusion-lora-training-professional-gpu-analysis/ (secondhand; checked 2026-12)", "Type": "Technical guide", "Relevant to": "06", "Status": "reviewed (secondary)"}, {"ID": "R-020", "Source": "n8n self-hosting requirements: Hostinger, https://www.hostinger.com/tutorials/n8n-vps-requirements ; DreamHost, https://www.dreamhost.com/blog/n8n-self-hosted/ (vendor blogs; checked 2026-12)", "Type": "Technical guide", "Relevant to": "09", "Status": "reviewed (secondary)"}, {"ID": "R-021", "Source": "vLLM concurrency on a 16 GB card: Markaicode RTX 5080 benchmark, https://markaicode.com/benchmarks/cuda-llama-33-rtx-5080-concurrent-load-benchmark/ (blog, internally inconsistent; rough guide only; checked 2026-12)", "Type": "Benchmark", "Relevant to": "06", "Status": "reviewed (low confidence)"}, {"ID": "R-022", "Source": "GPU portal software documentation: JupyterHub (TLJH) Google login and idle culler, https://tljh.jupyter.org/ ; batchspawner, https://github.com/jupyterhub/batchspawner ; Slurm GRES/sharding, limits, reservations and fair-share, https://slurm.schedmd.com/gres.html , /resource_limits.html , /reservations.html , /priority_multifactor.html ; Cloudflare Tunnel, https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/ ; DCGM Exporter, https://github.com/NVIDIA/dcgm-exporter ; Open WebUI, https://docs.openwebui.com/features/ (checked 2026-12-17)", "Type": "Technical documentation", "Relevant to": "06", "Status": "reviewed"}, {"ID": "R-023", "Source": "Google Workspace Studio Help: Guide to starters and steps, https://support.google.com/workspace-studio/table/17176961 ; Tips to use AI steps in flows, https://support.google.com/workspace-studio/answer/16431105 ; Compare Education editions (Studio listed in Education Fundamentals, Standard and Plus), https://knowledge.workspace.google.com/admin/getting-started/editions/compare-education-editions (checked 2026-12-20)", "Type": "Product documentation", "Relevant to": "03, 09", "Status": "reviewed"}, {"ID": "R-024", "Source": "Other assistants for the session 1 demo: ChatGPT Projects on free plans (5 files per project; Plus 25), Engadget, https://engadget.com/ai/openai-rolls-out-chatgpt-projects-to-free-users-215027802.html ; Claude Cowork on paid plans, https://claude.com/blog/cowork-research-preview and eWeek, https://www.eweek.com/news/claude-cowork-general-availability-enterprise-controls/ (news and vendor pages; plan details conflict between sources; checked 2026-12-20)", "Type": "Product news", "Relevant to": "03", "Status": "reviewed (secondary)"}], "builds": [{"label": "T1: 24 GB (PRO 4000 / 4090)", "us": [5000.0, 6600.0], "landed": [6000.0, 7850.0]}, {"label": "T2-Down: 32–48 GB (5090 / PRO 5000)", "us": [12000.0, 16500.0], "landed": [14300.0, 19650.0]}, {"label": "T2-Mid: A100 80 GB (used)", "us": [11500.0, 14000.0], "landed": [13700.0, 16650.0]}, {"label": "T2-Mid: A100 80 GB (new)", "us": [21500.0, 31500.0], "landed": [25600.0, 37500.0]}, {"label": "T3-Up: RTX PRO 6000 96 GB", "us": [20000.0, 25000.0], "landed": [23800.0, 29750.0]}, {"label": "T3-Max: H200 NVL 141 GB", "us": [40000.0, 45000.0], "landed": [47600.0, 53550.0]}, {"label": "Future: 4× PRO 6000 Server", "us": [100000.0, 130000.0], "landed": [119000.0, 154700.0]}], "recurring": [{"label": "Cloud GPU, deep learning projects", "low": 200.0, "high": 530.0}, {"label": "Cloud GPU, MSAI fine-tuning", "low": 600.0, "high": 600.0}, {"label": "Shared API credit pool", "low": 1050.0, "high": 1200.0}], "gpuPrices": [{"provider": "Vast.ai (median)", "gpu": "L4", "value": 0.33}, {"provider": "RunPod Community", "gpu": "L4", "value": 0.44}, {"provider": "Jarvislabs", "gpu": "L4", "value": 0.44}, {"provider": "Modal", "gpu": "L4", "value": 0.74}, {"provider": "GCP", "gpu": "L4", "value": 0.71}, {"provider": "AWS", "gpu": "L4", "value": 0.81}, {"provider": "Vast.ai (median)", "gpu": "A100 80 GB", "value": 0.84}, {"provider": "RunPod Community", "gpu": "A100 80 GB", "value": 1.19}, {"provider": "Jarvislabs", "gpu": "A100 80 GB", "value": 1.49}, {"provider": "Modal", "gpu": "A100 80 GB", "value": 2.69}, {"provider": "Lambda", "gpu": "A100 80 GB", "value": 3.19}, {"provider": "Azure", "gpu": "A100 80 GB", "value": 3.67}], "breakeven": [{"label": "$3,000 used RTX 3090 build vs RunPod L4", "value": 3250.0}, {"label": "$3,000 build vs A6000-class rental", "value": 4480.0}, {"label": "$5,000 build vs RunPod L4", "value": 5420.0}, {"label": "$10,000 RTX 5090 build vs RunPod A100", "value": 3770.0}, {"label": "$10,000 RTX 5090 build vs Vast A100 median", "value": 6280.0}, {"label": "Projected demand (estimate)", "value": 1400.0}], "vram": [{"label": "Course CNNs and transformers", "min": 8.0, "comfortable": 16.0}, {"label": "QLoRA fine-tuning 7B", "min": 6.0, "comfortable": 24.0}, {"label": "QLoRA fine-tuning 14B", "min": 9.0, "comfortable": 24.0}, {"label": "LoRA 16-bit 14B", "min": 33.0, "comfortable": 48.0}, {"label": "Inference 7B–14B", "min": 8.0, "comfortable": 24.0}, {"label": "Inference 32B (4-bit)", "min": 24.0, "comfortable": 32.0}, {"label": "Inference 70B (4-bit)", "min": 48.0, "comfortable": 64.0}, {"label": "RAG stack", "min": 16.0, "comfortable": 32.0}], "gpuCapacity": [{"label": "RTX PRO 4000 / 4090 (Tier 1)", "value": 24.0}, {"label": "RTX 5090 (Tier 2 step-down)", "value": 32.0}, {"label": "RTX PRO 5000 (Tier 2 step-down)", "value": 48.0}, {"label": "A100 80 GB PCIe (Tier 2 middle)", "value": 80.0}, {"label": "RTX PRO 6000 Max-Q (Tier 3 step-up)", "value": 96.0}, {"label": "H200 NVL (Tier 3 ceiling)", "value": 141.0}], "apiCost": [{"tier": "Cheap", "model": "Claude Haiku 5.5 or GPT-6 Luna ($0.10 / $0.50)", "light": 0.9, "typical": 2.16, "heavy": 3.6}, {"tier": "Balanced", "model": "Gemini 3.1 Flash-Lite ($0.25 / $1.50)", "light": 2.5, "typical": 6.0, "heavy": 10.0}, {"tier": "Strong", "model": "Claude Sonnet 5.5 or GPT-6.2 Sol ($2.00 / $10.00)", "light": 18.0, "typical": 43.2, "heavy": 72.0}], "litFigures": [{"study": "Bastani 2025", "measure": "Practice grades vs control", "group": "Unrestricted GPT (\"GPT Base\")", "value": 48.0, "unit": "% change"}, {"study": "Bastani 2025", "measure": "Practice grades vs control", "group": "Hint-giving tutor (\"GPT Tutor\")", "value": 127.0, "unit": "% change"}, {"study": "Bastani 2025", "measure": "Later exam without AI vs control", "group": "Unrestricted GPT (\"GPT Base\")", "value": -17.0, "unit": "% change"}, {"study": "Bastani 2025", "measure": "Later exam without AI vs control", "group": "Hint-giving tutor (\"GPT Tutor\")", "value": 0.0, "unit": "% change"}, {"study": "Liang 2023", "measure": "Detector false-positive rate", "group": "Non-native (TOEFL) essays", "value": 61.3, "unit": "%"}, {"study": "Liang 2023", "measure": "Detector false-positive rate", "group": "After vocabulary enrichment", "value": 11.6, "unit": "%"}, {"study": "Perkins 2024", "measure": "Detector accuracy", "group": "Unmodified AI text", "value": 39.5, "unit": "%"}, {"study": "Perkins 2024", "measure": "Detector accuracy", "group": "After adversarial edits", "value": 17.4, "unit": "%"}], "litVerification": {"Full text": 20, "Abstract only": 22, "Landing page": 4}, "practices": [{"Institution": "University of Sydney (Australia) [Liu & Bridgeman 2023/2025]", "Practice": "Two-lane assessment. Lane 1: secured in-class tasks, viva/interactive orals, supervised tests. Lane 2: open tasks where AI use is assumed and taught.", "Benefit": "Simple and honest. Assures every learning outcome without banning AI.", "Lesson for King's": "Adopt as the King's master model. In each course, map every learning outcome to at least one Lane-1 checkpoint. All take-home work is Lane 2."}, {"Institution": "Auckland Business School (NZ) [Richter & Dodd 2025]", "Practice": "7-minute interactive orals on coursework. Scaled to 200+ students with group sessions, individual marking and parallel assessors.", "Benefit": "Fairer grade spread. Richer evidence of understanding. Students saw it as fair and job-relevant.", "Lesson for King's": "Short orals are feasible with 1,000+ students. Start with high-weight assignments, train examiners on rubrics, and use tutorial practice runs to reduce anxiety."}, {"Institution": "Griffith University (Australia) [Sotiriadou 2020]", "Practice": "Scaffolded authentic tasks ending in an interactive oral.", "Benefit": "Reduced misconduct. Built communication skills and employability.", "Lesson for King's": "Pair authentic, Nepal-specific business/IT cases with a final oral. This suits BBA/MBA."}, {"Institution": "George Washington University (USA) [Barba & Stegner 2026]", "Practice": "\"Conversational exam\": live coding plus explanation, with supervised AI access.", "Benefit": "58 students examined in two days. Tests real skill even with AI present.", "Lesson for King's": "Template for BIT/BSCS/MSAI: short live code-and-explain sessions in labs."}, {"Institution": "University of Cape Town (South Africa) [UCT 2025]", "Practice": "Dropped AI detection (Oct 2025). Institution-wide AI in Education Framework, process-focused assessment, orals, AI-use reflection, staff short course.", "Benefit": "Removes unfair accusations. Shifts effort into design and literacy.", "Lesson for King's": "A Global South peer that made the same switch. Copy the package: no detector, plus reflection statements, plus staff training."}, {"Institution": "University of Waterloo / Vanderbilt / Curtin [Waterloo 2025; Vanderbilt 2023; Curtin 2025]", "Practice": "Turned off Turnitin AI detection and redirected staff to assessment redesign support. Text-matching was kept (Curtin).", "Benefit": "Avoids false positives and cost. Reallocates spending.", "Lesson for King's": "Do not buy AI detection. Keep only plagiarism text-matching and put the budget into faculty redesign time."}, {"Institution": "HEC Pakistan (national regulator) [HEC Pakistan 2026]", "Practice": "12-month mandatory AI-resilience review of major assessments. Disclosure. Detection is not evidence. Stricter rules in foundational courses.", "Benefit": "System-wide consistency, from a regional peer.", "Lesson for King's": "Use as a policy template. A 12-month review cycle with stricter Year-1 rules is directly transferable."}, {"Institution": "IIT Delhi and Shiv Nadar University (India) [PTI/The Week 2025; Careers360 2026]", "Practice": "Mandatory AI-use declaration (captions, footnotes, statement). Five-level use policy. Education-first integrity board.", "Benefit": "Transparency and a low-cost start. Normalises honest use.", "Lesson for King's": "A low-cost first step for King's. Combine with Lane-1 checks, because disclosure alone is unenforceable (Corbin 2025)."}], "prerequisites": [{"#": "P1", "Prerequisite": "Evidence pack: UGC Nepal accreditation, Ministry of Education approval, Westcliff affiliation letter, ACBSP accreditation (business programs)", "Why": "Most institutional programs require proof of an accredited degree-granting institution", "Status": "Not started"}, {"#": "P2", "Prerequisite": "Confirm King's legal status (private company or nonprofit trust)", "Why": "Some programs exclude for-profit institutions (A-009)", "Status": "Not started"}, {"#": "P3", "Prerequisite": "Working institutional email for every student and faculty member", "Why": "Most programs verify eligibility by email domain", "Status": "Not started"}, {"#": "P4", "Prerequisite": "Confirm the Google Workspace edition (Education or not)", "Why": "Decides whether Gemini for Education and NotebookLM are free (A-007)", "Status": "Not started"}], "applications": [{"Priority": "1", "Program": "Gemini for Education + NotebookLM (Google Workspace for Education)", "Audience": "All students and faculty", "What King's gets": "AI assistant and research notebook under an education agreement", "Cost": "Free in all Education editions; in-app Gemini in Gmail and Docs needs a paid add-on", "Status": "Not started (needs P4)"}, {"Priority": "2", "Program": "AWS Academy", "Audience": "Technology students; faculty", "What King's gets": "Ready-made Cloud, ML and Generative AI courses; exam vouchers (100% educators, 50% students)", "Cost": "Free", "Status": "Not started"}, {"Priority": "3", "Program": "NVIDIA DLI Teaching Kits", "Audience": "Technology faculty and students", "What King's gets": "Generative AI and Deep Learning teaching kits; free online course codes", "Cost": "Free for verified faculty", "Status": "Not started"}, {"Priority": "4", "Program": "GitHub Education", "Audience": "Technology students; teachers", "What King's gets": "Copilot Student plan; Copilot Pro for teachers; developer pack", "Cost": "Free", "Status": "Not started (needs P3)"}, {"Priority": "5", "Program": "Microsoft Learn for Educators", "Audience": "Faculty; students", "What King's gets": "Official AI-900, AZ-900, PL-300 curriculum; exam vouchers", "Cost": "Free", "Status": "Not started"}, {"Priority": "6", "Program": "Google Career Certificates scholarship (Nepal)", "Audience": "Business students (BBA, MBA)", "What King's gets": "Free Coursera access to 12 certificates, including AI Essentials and Business Intelligence", "Cost": "Free", "Status": "Not started"}, {"Priority": "7", "Program": "Tableau for Teaching / Tableau for Students", "Audience": "Business students; faculty", "What King's gets": "Renewable analytics licences", "Cost": "Free", "Status": "Not started"}, {"Priority": "8", "Program": "Anthropic AI Fluency courses", "Audience": "Faculty first; students", "What King's gets": "Courses with certificates on effective and responsible AI use", "Cost": "Free", "Status": "Not started"}, {"Priority": "9", "Program": "Kaggle Learn", "Audience": "Technology students", "What King's gets": "Short courses, certificates, free GPU notebooks", "Cost": "Free", "Status": "Not started"}, {"Priority": "10", "Program": "Oracle Academy; Databricks University Alliance", "Audience": "Technology students; faculty", "What King's gets": "Curricula; US$300 Oracle Cloud credits; free Databricks platform", "Cost": "Free (Oracle Nepal eligibility UNVERIFIED)", "Status": "Not started"}, {"Priority": "11", "Program": "AWS Cloud Credit for Research", "Audience": "MSAI faculty and students", "What King's gets": "Cloud credits for research projects", "Cost": "Free (application)", "Status": "Not started"}, {"Priority": "12", "Program": "Modal academic credits", "Audience": "MSAI research", "What King's gets": "GPU compute credits (up to $10k)", "Cost": "Free (application)", "Status": "Not started"}], "ruledOut": [{"Program": "Google Cloud education and research credits", "Reason": "Nepal not on the country list; for-profit institutions excluded"}, {"Program": "Azure Dev Tools for Teaching", "Reason": "Closed to new sign-ups since 2025-08-15"}, {"Program": "NVIDIA Academic Grant", "Reason": "Requires a PhD-granting institution"}, {"Program": "Claude for Education; ChatGPT Edu", "Reason": "Negotiated or paid; no public price. Revisit if budget allows"}], "programs": [{"Program": "Gemini for Education + NotebookLM (Workspace for Education Fundamentals)", "Audience": "All students, faculty", "Benefit": "Gemini app, NotebookLM, Gemini in Classroom with education data protections", "Nepal eligible?": "Yes (if King's qualifies for an Education edition)", "Cost": "Free (AI Pro for Education add-on $20/user/mo)", "Priority": "High"}, {"Program": "AWS Academy", "Audience": "Tech students, faculty", "Benefit": "Free cloud, ML and GenAI curricula, labs, 100% educator and 50% student exam vouchers", "Nepal eligible?": "Yes (no exclusion; age 18)", "Cost": "Free", "Priority": "High"}, {"Program": "NVIDIA DLI Teaching Kits", "Audience": "Tech faculty, students", "Benefit": "Full-semester GPU curricula and free DLI course codes (up to $90/course/student)", "Nepal eligible?": "Likely (no restriction stated)", "Cost": "Free", "Priority": "High"}, {"Program": "GitHub Education (Student Pack, Copilot Student, teacher Copilot Pro)", "Audience": "Tech students, faculty", "Benefit": "Dev tools; free Copilot Student; free Copilot Pro for teachers", "Nepal eligible?": "Likely (no restriction stated)", "Cost": "Free", "Priority": "High"}, {"Program": "GitHub Campus Program", "Audience": "Institution", "Benefit": "Free GitHub Enterprise and Classroom", "Nepal eligible?": "Likely", "Cost": "Free", "Priority": "Medium"}, {"Program": "Microsoft Learn for Educators (MSLE)", "Audience": "Faculty, tech and business students", "Benefit": "Official curriculum, free/discounted educator exams, lab seats", "Nepal eligible?": "Likely (no restriction stated)", "Cost": "Free", "Priority": "High"}, {"Program": "Microsoft 365 A1 + Copilot Chat", "Audience": "All", "Benefit": "Free Copilot Chat with data protection; Office web", "Nepal eligible?": "UNVERIFIED (needs academic verification)", "Cost": "Free", "Priority": "Medium"}, {"Program": "Microsoft Elevate for Educators", "Audience": "Faculty", "Benefit": "Free AI PD and credential", "Nepal eligible?": "Likely (online)", "Cost": "Free", "Priority": "Medium"}, {"Program": "Azure Dev Tools for Teaching", "Audience": "Institution", "Benefit": "Software", "Nepal eligible?": "N/A (closed to new sign-ups since 2025-08-15)", "Cost": "—", "Priority": "Low"}, {"Program": "Google Career Certificates (Nepal scholarship)", "Audience": "BBA/MBA and tech students", "Benefit": "Free Coursera access to 12 Google certificates", "Nepal eligible?": "Yes (Nepal-specific)", "Cost": "Free", "Priority": "High"}, {"Program": "Google Cloud Skills Boost / Google Skills edu credits", "Audience": "Faculty, students", "Benefit": "200/5,000 lab credits, $750 training value", "Nepal eligible?": "No (Nepal not listed; for-profit excluded)", "Cost": "—", "Priority": "Low (use free Google Skills tier)"}, {"Program": "Google One student offer", "Audience": "Individual students 18+", "Benefit": "AI Plus trial; AI Pro discount; AI Pro + YT bundle", "Nepal eligible?": "Partly (Nepal listed for bundle)", "Cost": "Free trial / discounted", "Priority": "Low"}, {"Program": "Kaggle Learn", "Audience": "Tech and business students", "Benefit": "Free micro-courses, certificates, free GPU notebooks", "Nepal eligible?": "Yes (global)", "Cost": "Free", "Priority": "High"}, {"Program": "GDG on Campus", "Audience": "Tech students", "Benefit": "Google-backed club, events", "Nepal eligible?": "Likely (no chapter in Nepal yet)", "Cost": "Free", "Priority": "Medium"}, {"Program": "Anthropic Academy AI Fluency", "Audience": "Faculty, all students", "Benefit": "Free AI-literacy courses with certificates", "Nepal eligible?": "Yes (global)", "Cost": "Free", "Priority": "High"}, {"Program": "Claude Campus Programs", "Audience": "Students", "Benefit": "$3,600 stipend, API credits", "Nepal eligible?": "Yes (\"anywhere in the world\")", "Cost": "Free", "Priority": "Medium (next cycle)"}, {"Program": "Claude for Education", "Audience": "Institution", "Benefit": "Campus-wide Claude with learning mode", "Nepal eligible?": "UNVERIFIED", "Cost": "Negotiated", "Priority": "Low (cost)"}, {"Program": "ChatGPT Edu", "Audience": "Institution", "Benefit": "Campus ChatGPT workspace", "Nepal eligible?": "UNVERIFIED", "Cost": "Subscription + usage", "Priority": "Low (cost)"}, {"Program": "OpenAI Academy", "Audience": "Faculty, all students", "Benefit": "Free AI courses, badges", "Nepal eligible?": "Yes (global)", "Cost": "Free", "Priority": "Medium"}, {"Program": "Hugging Face Learn + Classrooms", "Audience": "Tech students, faculty", "Benefit": "Free courses and certificates; free classroom org", "Nepal eligible?": "Yes (global)", "Cost": "Free", "Priority": "Medium"}, {"Program": "Hugging Face community GPU grants", "Audience": "Student projects", "Benefit": "Free GPU for public Spaces", "Nepal eligible?": "Yes (global)", "Cost": "Free (discretionary)", "Priority": "Low"}, {"Program": "NVIDIA DLI Ambassador", "Audience": "Faculty", "Benefit": "Instructor certification, free workshops for students", "Nepal eligible?": "UNVERIFIED (needs NVIDIA rep)", "Cost": "Free", "Priority": "Medium"}, {"Program": "NVIDIA free DLI courses", "Audience": "Tech students", "Benefit": "Free self-paced courses", "Nepal eligible?": "Yes (global)", "Cost": "Free", "Priority": "Medium"}, {"Program": "NVIDIA Academic Grant", "Audience": "Research faculty", "Benefit": "GPU-hours / hardware", "Nepal eligible?": "No (requires PhD-granting)", "Cost": "—", "Priority": "Low"}, {"Program": "NVIDIA Inception", "Audience": "Student/alumni startups", "Benefit": "Credits, training, VC access", "Nepal eligible?": "Yes, if incorporated", "Cost": "Free", "Priority": "Low"}, {"Program": "AWS Educate", "Audience": "All students", "Benefit": "Free courses, labs, badges", "Nepal eligible?": "Yes (age 18)", "Cost": "Free", "Priority": "Medium"}, {"Program": "AWS Skill Builder", "Audience": "All", "Benefit": "1,000 free courses; paid labs", "Nepal eligible?": "Yes", "Cost": "Free / $29 per month", "Priority": "Medium"}, {"Program": "Oracle Academy", "Audience": "Tech students, faculty", "Benefit": "Curriculum, US$300 OCI credits for 1 year", "Nepal eligible?": "Likely (UNVERIFIED)", "Cost": "Free", "Priority": "Medium"}, {"Program": "IBM SkillsBuild", "Audience": "All, faculty", "Benefit": "Free courses and credentials, faculty toolkit", "Nepal eligible?": "Likely (UNVERIFIED)", "Cost": "Free", "Priority": "Medium"}, {"Program": "Databricks University Alliance", "Audience": "Tech (MSAI), analytics", "Benefit": "Free Edition, teaching resources, 25% cert discount", "Nepal eligible?": "Likely", "Cost": "Free", "Priority": "Medium"}, {"Program": "Snowflake for Academia", "Audience": "Tech, analytics", "Benefit": "Free platform, training", "Nepal eligible?": "UNVERIFIED (nonprofit-only)", "Cost": "Free", "Priority": "Low"}, {"Program": "Tableau for Teaching / Students", "Audience": "BBA/MBA, faculty", "Benefit": "Free renewable Desktop, Prep and Cloud licences", "Nepal eligible?": "Yes (students \"around the world\")", "Cost": "Free", "Priority": "High (business)"}, {"Program": "Power BI Desktop", "Audience": "BBA/MBA", "Benefit": "Free BI tool", "Nepal eligible?": "Yes", "Cost": "Free", "Priority": "Medium"}, {"Program": "MATLAB", "Audience": "Engineering", "Benefit": "Onramps free; campus licence paid", "Nepal eligible?": "Yes", "Cost": "Paid", "Priority": "Low"}, {"Program": "Intel AI programs", "Audience": "Tech", "Benefit": "Mostly US/K-12", "Nepal eligible?": "UNVERIFIED", "Cost": "—", "Priority": "Low"}, {"Program": "Coursera for Campus", "Audience": "All", "Benefit": "Institutional catalog", "Nepal eligible?": "Yes", "Cost": "Custom pricing", "Priority": "Low (cost)"}, {"Program": "fast.ai / DeepLearning.AI", "Audience": "Tech", "Benefit": "Free courses (videos/labs free; Pro ~$25–30/mo for DL.AI cert)", "Nepal eligible?": "Yes", "Cost": "Free / Paid cert", "Priority": "Medium"}, {"Program": "WorldQuant University (WQU) Labs", "Audience": "Tech, analytics", "Benefit": "4 free self-paced project labs (Data, DS, DL, CV) with cloud VMs, Credly badges & certificates", "Nepal eligible?": "Yes (global)", "Cost": "Free", "Priority": "High"}], "partners": [{"Partner": "NAAMII", "Category": "Nepal AI research", "What they could offer": "Research collab, thesis co-supervision, AI School seats/co-hosting, research internships, guest lectures", "What King's offers": "Venue, students, admin/marketing, business-school angle, co-funding", "Contact route": "naamii.org.np; existing 2023 MoU", "Priority": "High", "Confidence": "High"}, {"Partner": "DataHub / YetiCloud.AI", "Category": "Local GPU cloud", "What they could offer": "Local NVIDIA GPUs (H100/L40S/RTX6000), edu pricing/credits, NPR billing", "What King's offers": "Anchor academic customer, reference case, co-marketing", "Contact route": "yeticloud.ai / DataHub Nepal (enterprise sales)", "Priority": "High", "Confidence": "Medium (pricing UNVERIFIED)"}, {"Partner": "MBUST", "Category": "Public university", "What they could offer": "Faculty expertise, MAS/PhD pathway, joint research, future AI lab/compute sharing", "What King's offers": "Kathmandu venue, student pipeline, industry/business links", "Contact route": "info@mbust.edu.np; mbust.edu.np/contact", "Priority": "High", "Confidence": "Medium"}, {"Partner": "Westcliff University", "Category": "Affiliating university", "What they could offer": "Faculty guest lectures, joint research, curriculum, any affiliate-extended licences", "What King's offers": "AI center showcase, research site, mobility", "Contact route": "internationaldev@westcliff.edu", "Priority": "High", "Confidence": "Medium"}, {"Partner": "Fusemachines", "Category": "AI company", "What they could offer": "Fellowship/microdegree seats, internships, curriculum, guest lectures", "What King's offers": "Talent pipeline, venue, case studies", "Contact route": "fusemachines.com", "Priority": "High", "Confidence": "High"}, {"Partner": "Leapfrog Technology", "Category": "Tech company", "What they could offer": "Internships, LSPP, mentoring, industry visits", "What King's offers": "BSCS/BIT pipeline, hosts KSS/hackathons", "Contact route": "career.lftechnology.com", "Priority": "High", "Confidence": "High"}, {"Partner": "IIT Madras (OGE, RBCDSAI, BS DS, NPTEL, Pravartak/IN-SPAN)", "Category": "Indian institute", "What they could offer": "Student exposure via BS DS/NPTEL/Shaastra, faculty visiting/associate researcher roles, lab-setup ideas, startup programme", "What King's offers": "Nepal base for outreach, talent pool", "Contact route": "deangeoffice@iitm.ac.in; contact@rbcdsai.org; Indian Embassy (IN-SPAN)", "Priority": "High (exposure) / Low (formal MoU)", "Confidence": "Medium"}, {"Partner": "NREN", "Category": "R&E network", "What they could offer": "Low-cost research bandwidth, eduroam, video conferencing, global R&E links", "What King's offers": "Membership", "Contact route": "nren.net.np; +977-1-4154962", "Priority": "Medium-High", "Confidence": "High"}, {"Partner": "Genese Cloud Academy", "Category": "AWS training partner", "What they could offer": "AWS Academy curriculum, cloud labs/credits, certifications", "What King's offers": "Partner-college cohort", "Contact route": "genesesolution.com", "Priority": "Medium-High", "Confidence": "Medium"}, {"Partner": "F1Soft", "Category": "Fintech", "What they could offer": "Fintech internships, data use cases for tech and business, guest lectures", "What King's offers": "Talent, fintech research", "Contact route": "f1soft.com", "Priority": "Medium-High", "Confidence": "Medium"}, {"Partner": "National AI Centre / MoCIT", "Category": "Government", "What they could offer": "Policy alignment, AI Excellence Centre partner role, future national compute", "What King's offers": "Training for govt/business, pilots, research", "Contact route": "mocit.gov.np", "Priority": "Medium", "Confidence": "Medium"}, {"Partner": "Kathmandu University (DoAI, DSAI Lab, DPI-AI)", "Category": "Peer university", "What they could offer": "Joint events, guest faculty, research collab", "What King's offers": "Industry/business links, venue", "Contact route": "dsailab@ku.edu.np", "Priority": "Medium", "Confidence": "Medium"}, {"Partner": "AIAI / Sarvam AI", "Category": "AI institute + Indian LLM firm", "What they could offer": "Faculty development, Sarvam tools, Nepali-language AI research", "What King's offers": "Private-college pilot, MSAI researchers", "Contact route": "Via AIAI (site UNVERIFIED)", "Priority": "Medium", "Confidence": "Medium"}, {"Partner": "ICIMOD", "Category": "Intergovernmental", "What they could offer": "Geospatial/climate datasets and problems, guest talks", "What King's offers": "Student analysts, capstones", "Contact route": "icimod.org", "Priority": "Medium", "Confidence": "Medium"}, {"Partner": "Samsung Innovation Campus", "Category": "Corporate CSR", "What they could offer": "Free AI/coding courses, host-campus role", "What King's offers": "Host venue, student cohort", "Contact route": "Samsung Nepal (CSR)", "Priority": "Medium", "Confidence": "Medium"}, {"Partner": "CAN Federation", "Category": "Industry association", "What they could offer": "Hackathons, bootcamps, incubation, CAN InfoTech exposure", "What King's offers": "Participants, co-hosting", "Contact route": "CAN Federation office", "Priority": "Medium", "Confidence": "Medium"}, {"Partner": "Cotiviti Nepal", "Category": "Healthcare analytics", "What they could offer": "Traineeships, healthcare-data talks", "What King's offers": "Trainee pipeline", "Contact route": "Cotiviti careers", "Priority": "Medium", "Confidence": "Low-Medium"}, {"Partner": "CloudFactory", "Category": "AI data workforce", "What they could offer": "Annotation/ML-ops exposure, part-time roles", "What King's offers": "Student workforce, case studies", "Contact route": "cloudfactory.com", "Priority": "Medium", "Confidence": "Medium"}, {"Partner": "Ncell / Ncell Foundation", "Category": "Telecom", "What they could offer": "Event sponsorship, awards", "What King's offers": "Branding, student reach", "Contact route": "ncell.com.np sustainability", "Priority": "Medium", "Confidence": "Medium"}, {"Partner": "Indian Embassy / NICCI", "Category": "Bilateral", "What they could offer": "IN-SPAN, AI scholarships, seminars", "What King's offers": "Participants", "Contact route": "indembkathmandu.gov.in", "Priority": "Medium", "Confidence": "Medium"}, {"Partner": "Verisk Nepal", "Category": "Analytics", "What they could offer": "Internships", "What King's offers": "Pipeline", "Contact route": "verisk.com careers", "Priority": "Medium-Low", "Confidence": "Medium-Low"}, {"Partner": "WorldLink", "Category": "ISP", "What they could offer": "Campus connectivity, internships, sponsorship", "What King's offers": "Customer, pipeline", "Contact route": "worldlink.com.np", "Priority": "Medium-Low", "Confidence": "Low-Medium"}, {"Partner": "Nepal Telecom", "Category": "Telecom", "What they could offer": "Student/edu data and fiber packs", "What King's offers": "Bulk subscribers", "Contact route": "ntc.net.np (edupack@ntc.net.np per 2020 guide)", "Priority": "Low-Medium", "Confidence": "Low"}, {"Partner": "Google/Microsoft/AWS/NVIDIA (direct)", "Category": "Global tech", "What they could offer": "Edu cloud credits, DLI courses (UNVERIFIED)", "What King's offers": "Applications", "Contact route": "Official edu program pages", "Priority": "Medium", "Confidence": "Low"}, {"Partner": "Treeleaf", "Category": "AI company", "What they could offer": "Guest talks, possible interns", "What King's offers": "Pipeline", "Contact route": "treeleaf.ai", "Priority": "Low-Medium", "Confidence": "Low"}, {"Partner": "EKbana", "Category": "Software company", "What they could offer": "Guest talks", "What King's offers": "Pipeline", "Contact route": "ekbana.com/contact", "Priority": "Low", "Confidence": "Medium"}, {"Partner": "Vianet", "Category": "ISP", "What they could offer": "Connectivity deal", "What King's offers": "Customer", "Contact route": "vianet.com.np", "Priority": "Low", "Confidence": "Low"}, {"Partner": "Deerwalk", "Category": "Competitor college/firm", "What they could offer": "Limited", "What King's offers": "Limited", "Contact route": "deerwalk.edu.np", "Priority": "Low", "Confidence": "Medium"}, {"Partner": "Omdena / NIC", "Category": "Online AI training", "What they could offer": "Low-cost AI courses", "What King's offers": "Learners", "Contact route": "omdena.com", "Priority": "Low", "Confidence": "Medium"}, {"Partner": "Tribhuvan University", "Category": "Peer university", "What they could offer": "Joint events", "What King's offers": "Joint events", "Contact route": "tu.edu.np", "Priority": "Low", "Confidence": "Low"}]};
+
+/* ---------- helpers ---------- */
+const NPR = 148.4;
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtUSD = v => "$" + (v >= 1000 ? Math.round(v).toLocaleString("en-US") : (v < 10 ? v.toFixed(2) : Math.round(v).toLocaleString("en-US")));
+const fmtNPR = v => { const l = v * NPR / 100000; return "NPR " + (l >= 100 ? (l / 100).toFixed(1) + " crore" : l.toFixed(l < 10 ? 1 : 0) + " lakh"); };
+const css = name => getComputedStyle(document.body).getPropertyValue(name).trim();
+const SVGNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const tip = $("#tip");
+function bindTip(node, html) {
+  node.addEventListener("mousemove", ev => {
+    tip.innerHTML = html; tip.style.display = "block";
+    const x = Math.min(ev.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+    const y = Math.min(ev.clientY + 14, window.innerHeight - tip.offsetHeight - 8);
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  });
+  node.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+}
+const _m = document.createElement("canvas").getContext("2d");
+function measure(labels) { _m.font = '12px system-ui, -apple-system, "Segoe UI", sans-serif'; return Math.max(...labels.map(l => _m.measureText(l).width)); }
+function fit(s, w) { _m.font = '12px system-ui, -apple-system, "Segoe UI", sans-serif'; if (_m.measureText(s).width <= w) return s; while (s.length > 4 && _m.measureText(s + "…").width > w) s = s.slice(0, -1); return s + "…"; }
+function niceMax(v) {
+  const p = Math.pow(10, Math.floor(Math.log10(v)));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p;
+  return 10 * p;
+}
+function tableHTML(cols, rows) {
+  return `<div class="scroll"><table class="data"><thead><tr>${cols.map(c => `<th class="${c.num ? "num" : ""}">${esc(c.h)}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r => `<tr>${cols.map(c => `<td class="${c.num ? "num" : ""}">${c.html ? c.f(r) : esc(c.f(r))}</td>`).join("")}</tr>`).join("")
+  }</tbody></table></div>`;
+}
+function tableView(cols, rows) {
+  return `<details class="tv"><summary>Show as table</summary>${tableHTML(cols, rows)}</details>`;
+}
+
+/* Horizontal bar chart. items: {label, value, low?, high?, color?, tip?}. Ranges draw low→high. */
+function hbar(host, items, o = {}) {
+  const W = host.clientWidth || 560, rowH = o.rowH ?? 26, barH = o.barH ?? 14;
+  const labelW = Math.min(measure(items.map(d => d.label)) + 14, W * 0.55);
+  const padR = 64, top = o.ref ? 22 : 6, axisH = 22;
+  const H = top + items.length * rowH + axisH;
+  const max = o.max ?? niceMax(Math.max(...items.map(d => d.high ?? d.value), ...(o.ref ? [o.ref.value] : [])) * 1.02);
+  const x = v => labelW + (v / max) * (W - labelW - padR);
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "bar chart" });
+  const nT = (W - labelW - padR) < 220 ? 2 : 4;
+  for (let i = 0; i <= nT; i++) {
+    const v = (max / nT) * i, gx = x(v);
+    el("line", { x1: gx, x2: gx, y1: top, y2: H - axisH, stroke: css("--grid"), "stroke-width": 1 }, svg);
+    const t = el("text", { x: gx, y: H - 6, "text-anchor": "middle", class: "muted" }, svg);
+    t.textContent = (o.tick || (v => v))(v);
+  }
+  items.forEach((d, i) => {
+    const cy = top + i * rowH + rowH / 2;
+    const lt = el("text", { x: labelW - 8, y: cy + 4, "text-anchor": "end" }, svg);
+    lt.textContent = fit(d.label, labelW - 14);
+    const color = d.color || css("--series-1");
+    let x0 = x(0), x1 = x(d.high ?? d.value);
+    if (d.low != null && d.high != null && d.high > d.low) {
+      el("rect", { x: x0, y: cy - barH / 2, width: Math.max(0, x(d.low) - x0), height: barH, rx: 4, fill: color }, svg);
+      el("rect", { x: x(d.low) + 2, y: cy - barH / 2, width: Math.max(2, x(d.high) - x(d.low) - 2), height: barH, rx: 4, fill: color, opacity: 0.4 }, svg);
+    } else {
+      el("rect", { x: x0, y: cy - barH / 2, width: Math.max(2, x1 - x0), height: barH, rx: 4, fill: color }, svg);
+    }
+    const vt = el("text", { x: x1 + 6, y: cy + 4 }, svg);
+    vt.textContent = d.text ?? (o.fmt || (v => v))(d.value);
+    const hit = el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg);
+    bindTip(hit, d.tip || `<b>${esc(d.label)}</b>${esc(vt.textContent)}`);
+  });
+  el("line", { x1: x(0), x2: x(0), y1: top, y2: H - axisH, stroke: css("--axis"), "stroke-width": 1 }, svg);
+  if (o.ref) {
+    const rx = x(o.ref.value);
+    el("line", { x1: rx, x2: rx, y1: top - 4, y2: H - axisH, stroke: css("--text-primary"), "stroke-width": 2, "stroke-dasharray": "4 3" }, svg);
+    const rt = el("text", { x: rx, y: 12, "text-anchor": rx > W - 120 ? "end" : (rx < labelW + 60 ? "start" : "middle") }, svg);
+    rt.textContent = o.ref.label;
+  }
+  host.innerHTML = ""; host.appendChild(svg);
+}
+
+/* Grouped horizontal bars: rows × series (≤3 series, fixed slot order). */
+function grouped(host, rows, series, o = {}) {
+  const W = host.clientWidth || 560, labelW = Math.min(measure(rows.map(r => r.label)) + 14, W * 0.4), barH = 10, gap = 2, groupGap = 14, padR = 64, axisH = 22;
+  const gH = series.length * (barH + gap) - gap;
+  const H = 6 + rows.length * (gH + groupGap) + axisH;
+  const max = niceMax(Math.max(...rows.flatMap(r => series.map(s => r[s.key]))) * 1.02);
+  const x = v => labelW + (v / max) * (W - labelW - padR);
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "grouped bar chart" });
+  const nT = (W - labelW - padR) < 220 ? 2 : 4;
+  for (let i = 0; i <= nT; i++) {
+    const v = (max / nT) * i, gx = x(v);
+    el("line", { x1: gx, x2: gx, y1: 6, y2: H - axisH, stroke: css("--grid") }, svg);
+    const t = el("text", { x: gx, y: H - 6, "text-anchor": "middle", class: "muted" }, svg); t.textContent = (o.tick || (v => v))(v);
+  }
+  rows.forEach((r, i) => {
+    const y0 = 6 + i * (gH + groupGap);
+    const lt = el("text", { x: labelW - 8, y: y0 + gH / 2 + 4, "text-anchor": "end" }, svg); lt.textContent = r.label;
+    series.forEach((s, j) => {
+      const y = y0 + j * (barH + gap), v = r[s.key];
+      el("rect", { x: x(0), y, width: Math.max(2, x(v) - x(0)), height: barH, rx: 3, fill: css(s.color) }, svg);
+      const vt = el("text", { x: x(v) + 5, y: y + barH - 1, class: "muted" }, svg); vt.textContent = (o.fmt || (v => v))(v);
+      const hit = el("rect", { x: 0, y: y - gap / 2, width: W, height: barH + gap, fill: "transparent" }, svg);
+      bindTip(hit, `<b>${esc(r.label)} — ${esc(s.name)}</b>${esc((o.fmt || (v => v))(v))}${r.note ? "<br>" + esc(r.note) : ""}`);
+    });
+  });
+  el("line", { x1: x(0), x2: x(0), y1: 6, y2: H - axisH, stroke: css("--axis") }, svg);
+  host.innerHTML = ""; host.appendChild(svg);
+}
+
+/* Diverging bars around zero (blue positive, red negative, gray midline). */
+function diverging(host, items, o = {}) {
+  const W = host.clientWidth || 560, labelW = Math.min(measure(items.map(d => d.label)) + 14, W * 0.5), rowH = 28, barH = 14, axisH = 22, pad = 54;
+  const H = 6 + items.length * rowH + axisH;
+  const m = niceMax(Math.max(...items.map(d => Math.abs(d.value))));
+  const span = W - labelW - 2 * pad, x0 = labelW + pad + span * (o.zeroFrac ?? 0.2);
+  const k = (W - pad - x0) / m;
+  const x = v => x0 + v * k;
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "diverging bar chart" });
+  items.forEach((d, i) => {
+    const cy = 6 + i * rowH + rowH / 2;
+    const lt = el("text", { x: labelW - 8, y: cy + 4, "text-anchor": "end" }, svg); lt.textContent = fit(d.label, labelW - 14);
+    const pos = d.value >= 0, w = Math.abs(x(d.value) - x0);
+    const fill = d.value === 0 ? css("--axis") : css(pos ? "--series-1" : "--neg");
+    el("rect", { x: pos ? x0 : x0 - w, y: cy - barH / 2, width: Math.max(2, w), height: barH, rx: 4, fill }, svg);
+    const vt = el("text", { x: pos ? x0 + w + 6 : x0 - w - 6, y: cy + 4, "text-anchor": pos ? "start" : "end" }, svg);
+    vt.textContent = d.text;
+    const hit = el("rect", { x: 0, y: cy - rowH / 2, width: W, height: rowH, fill: "transparent" }, svg);
+    bindTip(hit, `<b>${esc(d.label)}</b>${esc(d.text)}${d.note ? "<br>" + esc(d.note) : ""}`);
+  });
+  el("line", { x1: x0, x2: x0, y1: 2, y2: H - axisH, stroke: css("--text-secondary"), "stroke-width": 1.5 }, svg);
+  const zt = el("text", { x: x0, y: H - 6, "text-anchor": "middle", class: "muted" }, svg); zt.textContent = o.zeroLabel || "0";
+  host.innerHTML = ""; host.appendChild(svg);
+}
+
+/* Single stacked bar (segments in fixed slot order) with legend above. */
+function stacked(host, segs, o = {}) {
+  const W = host.clientWidth || 560, H = 40, total = segs.reduce((a, s) => a + s.value, 0) || 1;
+  const svg = el("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || "stacked bar" });
+  let cx = 0;
+  segs.forEach((s, i) => {
+    const w = (s.value / total) * W;
+    if (w <= 0) return;
+    el("rect", { x: cx + (i ? 1 : 0), y: 6, width: Math.max(1, w - (i ? 2 : 0)), height: 22, rx: 4, fill: css(s.color) }, svg);
+    if (w > 34) { const t = el("text", { x: cx + w / 2, y: 21, "text-anchor": "middle", style: "fill:#fff;font-weight:600" }, svg); t.textContent = s.value; }
+    const hit = el("rect", { x: cx, y: 0, width: w, height: H, fill: "transparent" }, svg);
+    bindTip(hit, `<b>${esc(s.label)}</b>${s.value} of ${total} (${Math.round(100 * s.value / total)}%)`);
+    cx += w;
+  });
+  host.innerHTML = `<div class="legend">${segs.map(s => `<span><i style="background:var(${s.color})"></i>${esc(s.label)}: ${s.value}</span>`).join("")}</div>`;
+  host.appendChild(svg);
+}
+
+/* ---------- tabs ---------- */
+const TABS = [
+  ["overview", "Overview"],
+  ["compute", "Compute & costs"],
+  ["api", "AI API costs"],
+  ["evidence", "Evidence"],
+  ["programs", "Academic programs"],
+  ["partners", "Partners"],
+  ["decisions", "Decisions & assumptions"],
+];
+const renderers = {};
+const rendered = new Set();
+function show(id) {
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.id === id));
+  document.querySelectorAll("section.tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + id));
+  if (!rendered.has(id)) { renderers[id](); rendered.add(id); }
+  history.replaceState(null, "", "#" + id);
+}
+function rerenderAll() { rendered.clear(); const cur = document.querySelector("section.tab.active"); if (cur) { const id = cur.id.slice(4); renderers[id](); rendered.add(id); } }
+
+/* ---------- Overview ---------- */
+renderers.overview = () => {
+  const s = $("#tab-overview");
+  const openA = D.assumptions.filter(a => a.state === "Open").length;
+  const highApps = D.applications.length;
+  const highPartners = D.partners.filter(p => /^high/i.test(p.Priority)).length;
+  const phaseState = p => /complete/i.test(p.Status) ? "done" : (/next|progress/i.test(p.Status) ? "next" : "");
+  s.innerHTML = `
+    <h2>Where the plan stands</h2>
+    <p class="lede">Generated from the Markdown files in this repository. The documents are the source of truth; this page only reads them.</p>
+    <div class="tiles">
+      <div class="tile"><div class="v">${D.phases.filter(p => phaseState(p) === "done").length} / ${D.phases.length}</div><div class="k">Phases complete</div></div>
+      <div class="tile"><div class="v">${D.decisions.length}</div><div class="k">Decisions recorded</div></div>
+      <div class="tile"><div class="v">${openA}</div><div class="k">Open assumptions (of ${D.assumptions.length})</div></div>
+      <div class="tile"><div class="v">${D.register.length}</div><div class="k">Registered sources</div></div>
+      <div class="tile"><div class="v">${highApps}</div><div class="k">Priority program applications</div></div>
+      <div class="tile"><div class="v">${highPartners}</div><div class="k">High-priority partners</div></div>
+    </div>
+    <div class="card wide" style="margin-bottom:16px">
+      <h3>Phases</h3><p class="sub">Six phases, each closed by an approval checkpoint.</p>
+      <div class="phases">${D.phases.map(p => `<div class="phase ${phaseState(p)}"><b>${esc(p.Phase)}. ${esc(p.Focus)}</b>${esc(p.Status)}</div>`).join("")}</div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Module progress</h3><p class="sub">Count of the 12 project folders at each stage, from each folder's README.</p><div id="modChart"></div>
+        ${tableView([{h:"Folder", f:r=>r.module},{h:"Status", f:r=>r.status}], D.modules)}</div>
+      <div class="card"><h3>Strategic objectives</h3><p class="sub">From MASTER_PLAN.md §7.</p>
+        ${tableHTML([{h:"ID", f:r=>r.ID},{h:"Objective", f:r=>r.Objective},{h:"Modules", f:r=>r["Home modules"]}], D.objectives)}</div>
+    </div>
+    <div class="card wide"><h3>Folder status</h3>
+      ${tableHTML([{h:"Folder", f:r=>r.module},{h:"Stage", html:true, f:r=>`<span class="pill">${esc(r.stage)}</span>`},{h:"Status line", f:r=>r.status}], D.modules)}</div>`;
+  const stages = ["Research done", "Evidence gathered", "In progress", "Not started"];
+  hbar($("#modChart"), stages.map(st => ({ label: st, value: D.modules.filter(m => m.stage === st).length })),
+    { fmt: v => v + (v === 1 ? " folder" : " folders"), tick: v => Math.round(v) === v ? v : "", labelW: 140, aria: "Folders by stage" });
+};
+
+/* ---------- Compute ---------- */
+renderers.compute = () => {
+  const s = $("#tab-compute");
+  s.innerHTML = `
+    <h2>Compute: options and costs</h2>
+    <p class="lede">From <code>06-infrastructure/compute-recommendation.md</code> (approved as D-009: hybrid model with the Build A entry workstation). Prices checked 2026-12; NPR at ${NPR} per USD.</p>
+    <div class="grid">
+      <div class="card"><h3>Hardware build cost, landed in Nepal (USD)</h3><p class="sub">Solid bar = low estimate; lighter extension = high estimate.</p><div id="cBuilds"></div>
+        <p class="caveat">Landed = US price × 1.19 (5% duty + 13% VAT); duty rate UNVERIFIED against the 2083/84 tariff.</p>
+        ${tableView([{h:"Build", f:r=>r.label},{h:"US (USD)", num:true, f:r=>fmtUSD(r.us[0])+"–"+fmtUSD(r.us[1])},{h:"Landed (USD)", num:true, f:r=>fmtUSD(r.landed[0])+"–"+fmtUSD(r.landed[1])},{h:"Landed (NPR)", num:true, f:r=>fmtNPR(r.landed[0])+" – "+fmtNPR(r.landed[1])}], D.builds)}</div>
+      <div class="card"><h3>Recurring cost per year (USD)</h3><p class="sub">Approved hybrid model, excluding interns and staff.</p><div id="cRecurring"></div>
+        <p class="caveat" id="cRecTotal"></p>
+        ${tableView([{h:"Item", f:r=>r.label},{h:"Low", num:true, f:r=>fmtUSD(r.low)},{h:"High", num:true, f:r=>fmtUSD(r.high)}], D.recurring)}</div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Hours a GPU must be busy per year before buying beats renting</h3><p class="sub">Each bar is a buy-vs-rent scenario; the dashed line is projected demand.</p><div id="cBreak"></div>
+        <p class="caveat">Assumes 3-year life, 10% yearly upkeep. Projected demand is an estimate (about 30 deep learning + 10 fine-tuning projects).</p>
+        ${tableView([{h:"Scenario", f:r=>r.label},{h:"GPU-hours / year", num:true, f:r=>r.value.toLocaleString("en-US")}], D.breakeven)}</div>
+      <div class="card"><h3>GPU memory needed per workload (GB)</h3><p class="sub">Solid = minimum; lighter extension = comfortable. Dashed line = Build A (16 GB).</p><div id="cVram"></div>
+        <p class="caveat" id="cVramNote"></p>
+        ${tableView([{h:"Workload", f:r=>r.label},{h:"Minimum GB", num:true, f:r=>r.min},{h:"Comfortable GB", num:true, f:r=>r.comfortable}], D.vram)}</div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Rental price per GPU-hour: L4 class (USD)</h3><p class="sub">Entry GPU suitable for course deep learning.</p><div id="cL4"></div></div>
+      <div class="card"><h3>Rental price per GPU-hour: A100 80 GB (USD)</h3><p class="sub">Used for fine-tuning larger models.</p><div id="cA100"></div></div>
+    </div>`;
+  const bdemand = D.breakeven.find(b => /projected/i.test(b.label));
+  hbar($("#cBuilds"), D.builds.map(b => ({ label: b.label, low: b.landed[0], high: b.landed[1], value: b.landed[1],
+      text: fmtUSD(b.landed[0]) + "–" + fmtUSD(b.landed[1]),
+      tip: `<b>${esc(b.label)}</b>Landed: ${fmtUSD(b.landed[0])}–${fmtUSD(b.landed[1])}<br>${fmtNPR(b.landed[0])} – ${fmtNPR(b.landed[1])}<br>US price: ${fmtUSD(b.us[0])}–${fmtUSD(b.us[1])}` })),
+    { tick: v => "$" + (v / 1000) + "k", labelW: 190, aria: "Build cost landed in Nepal" });
+  hbar($("#cRecurring"), D.recurring.map(r => ({ label: r.label, low: r.low, high: r.high, value: r.high,
+      text: r.low === r.high ? fmtUSD(r.low) : fmtUSD(r.low) + "–" + fmtUSD(r.high) })),
+    { tick: v => "$" + Math.round(v), labelW: 200, aria: "Recurring cost per year" });
+  const lo = D.recurring.reduce((a, r) => a + r.low, 0), hi = D.recurring.reduce((a, r) => a + r.high, 0);
+  $("#cRecTotal").textContent = `Total: ${fmtUSD(lo)}–${fmtUSD(hi)} per year (${fmtNPR(lo)} – ${fmtNPR(hi)}).`;
+  hbar($("#cBreak"), D.breakeven.filter(b => b !== bdemand).map(b => ({ label: b.label, value: b.value })),
+    { fmt: v => v.toLocaleString("en-US") + " h", tick: v => v.toLocaleString("en-US"), labelW: 230,
+      ref: bdemand ? { value: bdemand.value, label: "Projected demand " + bdemand.value.toLocaleString("en-US") + " h" } : null, aria: "Break-even GPU hours" });
+  const buildA = D.gpuCapacity[0];
+  hbar($("#cVram"), D.vram.map(v => ({ label: v.label, low: v.min, high: v.comfortable, value: v.comfortable, text: v.min + "–" + v.comfortable + " GB" })),
+    { tick: v => v + " GB", labelW: 190, ref: buildA ? { value: buildA.value, label: "Build A " + buildA.value + " GB" } : null, aria: "VRAM by workload" });
+  $("#cVramNote").textContent = "GPU capacity: " + D.gpuCapacity.map(g => `${g.label} ${g.value} GB`).join(" · ") + ".";
+  for (const [id, cls] of [["#cL4", "L4"], ["#cA100", "A100 80 GB"]]) {
+    const rows = D.gpuPrices.filter(g => g.gpu === cls).sort((a, b) => a.value - b.value);
+    hbar($(id), rows.map(r => ({ label: r.provider, value: r.value, color: /aws|gcp|azure/i.test(r.provider) ? css("--series-2") : css("--series-1") })),
+      { fmt: v => "$" + v.toFixed(2), tick: v => "$" + v.toFixed(2), labelW: 150, aria: cls + " rental prices" });
+    $(id).insertAdjacentHTML("afterbegin", `<div class="legend"><span><i style="background:var(--series-1)"></i>Specialist clouds</span><span><i style="background:var(--series-2)"></i>Big clouds (AWS, GCP, Azure)</span></div>`);
+  }
+};
+
+/* ---------- API ---------- */
+renderers.api = () => {
+  const s = $("#tab-api");
+  const series = [{ key: "light", name: "Light (5M tokens)", color: "--series-1" }, { key: "typical", name: "Typical (12M tokens)", color: "--series-2" }, { key: "heavy", name: "Heavy (20M tokens)", color: "--series-3" }];
+  s.innerHTML = `
+    <h2>LLM API cost per student project</h2>
+    <p class="lede">From <code>07-ai-resources/llm-api-options.md</code>. Assumes 80% input / 20% output tokens and no caching, so real costs should be lower. The shared pool caps each project at $5 by default.</p>
+    <div class="grid">
+      <div class="card wide"><h3>Cost per project by model tier and project size (USD)</h3><p class="sub">About 100 API projects per year.</p>
+        <div class="legend">${series.map(x => `<span><i style="background:var(${x.color})"></i>${x.name}</span>`).join("")}</div>
+        <div id="aCost"></div>
+        ${tableView([{h:"Tier", f:r=>r.tier},{h:"Model", f:r=>r.model},{h:"5M", num:true, f:r=>fmtUSD(r.light)},{h:"12M", num:true, f:r=>fmtUSD(r.typical)},{h:"20M", num:true, f:r=>fmtUSD(r.heavy)},{h:"100 typical projects", num:true, f:r=>fmtUSD(r.typical*100)}], D.apiCost)}</div>
+    </div>`;
+  grouped($("#aCost"), D.apiCost.map(r => ({ label: r.tier, light: r.light, typical: r.typical, heavy: r.heavy, note: r.model })), series,
+    { fmt: v => fmtUSD(v), tick: v => "$" + Math.round(v), labelW: 90, aria: "API cost per project" });
+};
+
+/* ---------- Evidence ---------- */
+renderers.evidence = () => {
+  const s = $("#tab-evidence");
+  const L = D.litFigures;
+  const bast = L.filter(f => /bastani/i.test(f.study));
+  const liang = L.filter(f => /liang/i.test(f.study));
+  const perk = L.filter(f => /perkins/i.test(f.study));
+  const byType = {};
+  D.register.forEach(r => { byType[r.Type] = (byType[r.Type] || 0) + 1; });
+  s.innerHTML = `
+    <h2>Evidence base</h2>
+    <p class="lede">From <code>01-evidence/</code>. The literature synthesis covers AI and learning, AI detection, assessment redesign, AI literacy and South Asian evidence.</p>
+    <div class="grid">
+      <div class="card wide"><h3>Effect of AI access on maths scores, compared with no AI (Bastani 2025, about 1,000 students)</h3>
+        <p class="sub">Percentage change versus a control group. Blue = higher than control; red = lower.</p><div id="eBast"></div>
+        <p class="caveat">Hint-giving tutor on the later exam was reported as about the same as control (plotted at 0).</p></div>
+      <div class="card"><h3>AI-detector false positives on human writing (Liang 2023)</h3><p class="sub">Share of genuine human essays flagged as AI.</p><div id="eLiang"></div></div>
+      <div class="card"><h3>AI-detector accuracy on AI text (Perkins 2024)</h3><p class="sub">Share of AI-written text correctly identified.</p><div id="ePerk"></div></div>
+      <div class="card"><h3>Literature references by how they were read</h3><p class="sub">From the reference list of the synthesis.</p><div id="eVer"></div></div>
+      <div class="card"><h3>Research register by source type</h3><p class="sub">${D.register.length} registered sources.</p><div id="eType"></div></div>
+    </div>
+    <div class="card wide"><h3>International practices and lessons for King's</h3>
+      ${tableHTML([{h:"Institution", f:r=>r.Institution},{h:"Practice", f:r=>r.Practice},{h:"Lesson for King's", f:r=>r["Lesson for King's"]}], D.practices)}</div>`;
+  diverging($("#eBast"), bast.map(f => ({ label: `${f.measure.replace(" vs control", "")}: ${f.group}`, value: f.value, text: (f.value > 0 ? "+" : f.value < 0 ? "−" : "") + Math.abs(f.value) + "%" })),
+    { labelW: 360, zeroLabel: "No change", zeroFrac: 0.15, aria: "Bastani effects" });
+  hbar($("#eLiang"), liang.map(f => ({ label: f.group, value: f.value })), { fmt: v => v + "%", tick: v => v + "%", max: 100, labelW: 200 });
+  hbar($("#ePerk"), perk.map(f => ({ label: f.group, value: f.value })), { fmt: v => v + "%", tick: v => v + "%", max: 100, labelW: 200 });
+  const V = D.litVerification;
+  stacked($("#eVer"), [
+    { label: "Full text", value: V["Full text"], color: "--series-1" },
+    { label: "Abstract only", value: V["Abstract only"], color: "--series-2" },
+    { label: "Landing page", value: V["Landing page"], color: "--series-3" },
+  ], { aria: "References by verification" });
+  hbar($("#eType"), Object.entries(byType).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: k, value: v })),
+    { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 150 });
+};
+
+/* ---------- Programs ---------- */
+renderers.programs = () => {
+  const s = $("#tab-programs");
+  const prio = p => { const m = /^(high|medium|low)/i.exec(p.Priority || ""); return m ? m[1][0].toUpperCase() + m[1].slice(1).toLowerCase() : "Other"; };
+  const elig = p => { const v = (p["Nepal eligible?"] || "").toLowerCase(); return v.startsWith("yes") ? "Yes" : v.startsWith("no") ? "No" : v.startsWith("partly") ? "Partly" : v.startsWith("likely") ? "Likely" : "Unverified / other"; };
+  const aud = p => { const a = (p.Audience || "").toLowerCase(); const out = [];
+    if (/bba|mba|business/.test(a)) out.push("Business"); if (/tech|engineering|msai/.test(a)) out.push("Technology");
+    if (/faculty|educator|teacher/.test(a)) out.push("Faculty"); if (/^all|all students|institution|individual/.test(a)) out.push("All / institution"); return out; };
+  const prios = ["High", "Medium", "Low"];
+  s.innerHTML = `
+    <h2>Free and academic programs</h2>
+    <p class="lede">From <code>07-ai-resources/academic-programs.md</code> (${D.programs.length} programs reviewed) and the application pipeline.</p>
+    <div class="grid">
+      <div class="card"><h3>Programs by priority for King's</h3><div id="pPrio"></div></div>
+      <div class="card"><h3>Programs by Nepal eligibility</h3><div id="pElig"></div></div>
+      <div class="card"><h3>High-priority programs by audience</h3><p class="sub">A program can serve more than one audience.</p><div id="pAud"></div></div>
+      <div class="card"><h3>Prerequisites before applying</h3>
+        ${tableHTML([{h:"#", f:r=>r["#"]},{h:"Prerequisite", f:r=>r.Prerequisite},{h:"Status", html:true, f:r=>`<span class="pill">${esc(r.Status)}</span>`}], D.prerequisites)}</div>
+    </div>
+    <div class="card wide" style="margin-bottom:16px"><h3>Application pipeline</h3>
+      ${tableHTML([{h:"#", f:r=>r.Priority},{h:"Program", f:r=>r.Program},{h:"Audience", f:r=>r.Audience},{h:"Cost", f:r=>r.Cost},{h:"Status", html:true, f:r=>`<span class="pill">${esc(r.Status)}</span>`}], D.applications)}</div>
+    <div class="card wide" style="margin-bottom:16px"><h3>All reviewed programs</h3>
+      <div class="filters"><label>Priority <select id="pf"><option value="">All</option>${prios.map(p => `<option>${p}</option>`).join("")}</select></label>
+      <label>Search <input id="pq" type="search" placeholder="e.g. NVIDIA"></label></div>
+      <div id="pTable"></div></div>
+    <div class="card wide"><h3>Ruled out or blocked</h3>${tableHTML([{h:"Program", f:r=>r.Program},{h:"Reason", f:r=>r.Reason}], D.ruledOut)}</div>`;
+  hbar($("#pPrio"), prios.map(p => ({ label: p, value: D.programs.filter(x => prio(x) === p).length })), { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 90 });
+  const eligCats = ["Yes", "Likely", "Partly", "Unverified / other", "No"];
+  hbar($("#pElig"), eligCats.map(c => ({ label: c, value: D.programs.filter(x => elig(x) === c).length })), { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 130 });
+  const high = D.programs.filter(x => prio(x) === "High");
+  const auds = ["Technology", "Business", "Faculty", "All / institution"];
+  hbar($("#pAud"), auds.map(a => ({ label: a, value: high.filter(x => aud(x).includes(a)).length })), { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 130 });
+  const draw = () => {
+    const f = $("#pf").value, q = $("#pq").value.toLowerCase();
+    const rows = D.programs.filter(p => (!f || prio(p) === f) && (!q || JSON.stringify(p).toLowerCase().includes(q)));
+    $("#pTable").innerHTML = tableHTML([{h:"Program", f:r=>r.Program},{h:"Audience", f:r=>r.Audience},{h:"Nepal eligible?", f:r=>r["Nepal eligible?"]},{h:"Cost", f:r=>r.Cost},{h:"Priority", f:r=>r.Priority}], rows);
+  };
+  $("#pf").onchange = draw; $("#pq").oninput = draw; draw();
+};
+
+/* ---------- Partners ---------- */
+renderers.partners = () => {
+  const s = $("#tab-partners");
+  const order = ["High", "Medium-High", "Medium", "Low-Medium", "Medium-Low", "Low"];
+  const byLen = [...order].sort((a, b) => b.length - a.length);
+  const norm = p => byLen.find(o => (p.Priority || "").toLowerCase().startsWith(o.toLowerCase()) && (p.Priority.length === o.length || !/[a-z]/i.test(p.Priority[o.length] || ""))) || p.Priority;
+  const cats = {};
+  D.partners.forEach(p => { cats[p.Category] = (cats[p.Category] || 0) + 1; });
+  s.innerHTML = `
+    <h2>Partner candidates</h2>
+    <p class="lede">From <code>08-partnerships/partner-candidates.md</code> (${D.partners.length} organizations). Contact routes are organization-level only. Outreach has not started.</p>
+    <div class="grid">
+      <div class="card"><h3>Partners by priority</h3><div id="ptPrio"></div></div>
+      <div class="card"><h3>Partners by confidence in the research</h3><div id="ptConf"></div></div>
+    </div>
+    <div class="card wide"><h3>All partner candidates</h3>
+      <div class="filters"><label>Priority <select id="ptf"><option value="">All</option>${order.map(o => `<option>${o}</option>`).join("")}</select></label>
+      <label>Search <input id="ptq" type="search" placeholder="e.g. GPU"></label></div>
+      <div id="ptTable"></div></div>`;
+  hbar($("#ptPrio"), order.map(o => ({ label: o, value: D.partners.filter(p => norm(p) === o).length })).filter(d => d.value > 0),
+    { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 110 });
+  const conf = {};
+  D.partners.forEach(p => { const c = norm({ Priority: p.Confidence }); conf[c] = (conf[c] || 0) + 1; });
+  hbar($("#ptConf"), order.filter(o => conf[o]).map(o => ({ label: o, value: conf[o] })), { fmt: v => v, tick: v => Math.round(v) === v ? v : "", labelW: 110 });
+  const draw = () => {
+    const f = $("#ptf").value, q = $("#ptq").value.toLowerCase();
+    const rows = D.partners.filter(p => (!f || norm(p) === f) && (!q || JSON.stringify(p).toLowerCase().includes(q)));
+    $("#ptTable").innerHTML = tableHTML([{h:"Partner", f:r=>r.Partner},{h:"Category", f:r=>r.Category},{h:"Could offer", f:r=>r["What they could offer"]},{h:"King's offers", f:r=>r["What King's offers"]},{h:"Priority", f:r=>r.Priority},{h:"Confidence", f:r=>r.Confidence}], rows);
+  };
+  $("#ptf").onchange = draw; $("#ptq").oninput = draw; draw();
+};
+
+/* ---------- Decisions & assumptions ---------- */
+renderers.decisions = () => {
+  const s = $("#tab-decisions");
+  const open = D.assumptions.filter(a => a.state === "Open").length, res = D.assumptions.length - open;
+  s.innerHTML = `
+    <h2>Decisions and assumptions</h2>
+    <p class="lede">From <code>DECISIONS.md</code> and <code>00-project/assumptions-register.md</code>.</p>
+    <div class="grid">
+      <div class="card"><h3>Assumptions: open vs resolved</h3><div id="dA"></div></div>
+      <div class="card"><h3>Stakeholders</h3>${tableHTML([{h:"Stakeholder", f:r=>r.Stakeholder},{h:"Influence", f:r=>r.Influence}], D.stakeholders)}</div>
+    </div>
+    <div class="card wide" style="margin-bottom:16px"><h3>Decision log</h3>
+      ${tableHTML([{h:"ID", f:r=>r.ID},{h:"Date", f:r=>r.Date},{h:"Decision", f:r=>r.Decision},{h:"Source", f:r=>r.Source}], D.decisions)}</div>
+    <div class="card wide"><h3>Assumptions register</h3>
+      ${tableHTML([{h:"ID", f:r=>r.ID},{h:"Assumption", f:r=>r.Assumption},{h:"How to verify", f:r=>r["How to verify"]},{h:"Status", html:true, f:r=>`<span class="pill"><span class="dot" style="background:var(${r.state === "Open" ? "--warning" : "--good"})"></span>${esc(r.state)}</span>`}], D.assumptions)}</div>`;
+  stacked($("#dA"), [{ label: "Resolved", value: res, color: "--series-1" }, { label: "Open", value: open, color: "--series-2" }], { aria: "Assumptions" });
+};
+
+/* ---------- boot ---------- */
+$("#meta").textContent = `Generated ${D.generated} · plan last updated ${D.updated || "—"}`;
+const nav = $("#tabs"), main = $("#main");
+TABS.forEach(([id, name]) => {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.id = id; b.textContent = name;
+  b.onclick = () => show(id); nav.appendChild(b);
+  const sec = document.createElement("section"); sec.className = "tab"; sec.id = "tab-" + id; main.appendChild(sec);
+});
+main.insertAdjacentHTML("beforeend", `<p class="footnote">Read-only view. To change anything, update the Markdown source and run <code>python3 tools/build_dashboard.py</code>.</p>`);
+const themes = ["auto", "light", "dark"];
+let ti = 0;
+$("#themeBtn").onclick = () => {
+  ti = (ti + 1) % 3; const t = themes[ti];
+  if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+  $("#themeBtn").textContent = "Theme: " + t; rerenderAll();
+};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", rerenderAll);
+let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(rerenderAll, 150); });
+show((location.hash || "#overview").slice(1).replace(/[^a-z]/g, "") in renderers ? location.hash.slice(1) : "overview");
+</script>
+</body>
+</html>

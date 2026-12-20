@@ -23,8 +23,9 @@ Planning workspace for a proposed AI Center at King's College, Nepal. The Center
 | AI agents and workflow automation | [09-automation/](09-automation/) |
 | Phases, budget, KPIs | [10-roadmap/](10-roadmap/) |
 | Proposals and presentations | [11-deliverables/](11-deliverables/) |
-| Stakeholder presentation (GitHub Pages home page) | [docs/index.html](docs/index.html), PDF handout [docs/AI-resources-Kings-College.pdf](docs/AI-resources-Kings-College.pdf) |
-| Visual dashboard (generated, read-only) | [docs/dashboard/index.html](docs/dashboard/index.html) (GitHub Pages: `/dashboard/`). Rebuild with `python3 tools/build_dashboard.py` |
+| Faculty training session deck (GitHub Pages home page) | [docs/index.html](docs/index.html), handout [docs/session-01-handout.pdf](docs/session-01-handout.pdf); plan in [03-faculty-readiness/session-01-workspace-studio.md](03-faculty-readiness/session-01-workspace-studio.md) |
+| Administration proposal deck (GitHub Pages: `/planning/`) | [docs/planning/index.html](docs/planning/index.html), PDF handout [docs/planning/AI-resources-Kings-College.pdf](docs/planning/AI-resources-Kings-College.pdf) |
+| Visual dashboard (generated, read-only) | [docs/planning/dashboard/index.html](docs/planning/dashboard/index.html) (GitHub Pages: `/planning/dashboard/`). Rebuild with `python3 tools/build_dashboard.py` |
 | Baseline input documents | [references/](references/) |
 
 ## Plan components

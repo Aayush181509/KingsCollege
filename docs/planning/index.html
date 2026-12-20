@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI resources for King's College</title>
+<meta name="claude:search" content="A 19-slide presentation for college administration on the AI resources a college needs. Part A covers computing needs by level, a physical GPU tier ladder, separate cloud GPU and CPU VPS servers, an API keys comparison (Gemini, Claude, GPT, Nemotron, Llama, Qwen, DeepSeek, Kimi K3), education programs and partnerships; Part B covers student AI-use rules, a 20-module Bachelor's AI training & free certification pathway, faculty AI literacy and automation; it ends with phased GPU options in Nepali rupees with the approval being asked for. Navy slides with light-blue charts and gentle build-in animations; arrow keys move between slides.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, institutional, evidence-first; one idea per slide.
+   IDEA: an atlas plate: each slide a clean chart printed on deep-sea paper.
+   PICTURE: one custom infographic per slide (pyramid, grid, ladder, flow, phases).
+   COLOUR and TYPE: deep navy ground with King's College brand stripes (#356fb0, #00a0e1, #a3daf3, #fabb00, #ee8220); Hanken Grotesk.
+   LAYOUT: 16:9 stage scaled to the window; title top-left, graphic fills the rest. */
+:root {
+  --sea: #0a2540; --sea-2: #0f3157; --sea-3: #163f6d; --line: rgba(163,218,243,0.22);
+  --sky: #a3daf3; --ink: #ffffff; --muted: #a9c3dc; --pink: #ee8220; --gold: #fabb00; --cyan: #00a0e1; --blue: #356fb0;
+  --t1: #356fb0; --t2: #00a0e1; --t3: #a3daf3; --t4: #fabb00;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; background: #06182b; overflow: hidden; }
+body { font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+#viewport { position: fixed; inset: 0; display: grid; place-items: center; }
+#stage { width: 1280px; height: 720px; position: relative; transform-origin: center center; }
+.slide {
+  position: absolute; inset: 0; background: var(--sea); padding: 56px 72px 64px;
+  opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.slide.active { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+.kicker { color: var(--sky); font-size: 15px; font-weight: 600; margin: 0 0 10px; }
+h1 { font-size: 46px; line-height: 1.06; margin: 0 0 14px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; max-width: 1060px; }
+h2 { font-size: 36px; line-height: 1.08; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; max-width: 1100px; }
+.lead { font-size: 19px; color: var(--muted); margin: 0 0 22px; max-width: 980px; line-height: 1.45; }
+.src { position: absolute; left: 72px; bottom: 22px; font-size: 13px; color: var(--muted); max-width: 860px; }
+.pg { position: absolute; right: 72px; bottom: 22px; font-size: 13px; color: var(--muted); }
+.body { flex: 1; position: relative; }
+.anim { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--d, 0) * 120ms + 150ms); }
+.slide.active .anim { opacity: 1; transform: none; }
+.grow { transform: scaleX(0); transform-origin: left center; transition: transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--d, 0) * 120ms + 300ms); }
+.slide.active .grow { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .anim, .grow { transition: none !important; opacity: 1 !important; transform: none !important; } }
+
+/* title */
+.s-title { background: radial-gradient(1100px 700px at 90% 110%, #163f6d 0%, var(--sea) 60%); justify-content: center; }
+.s-title .brand { position: absolute; left: 72px; top: 48px; height: 100px; }
+.s-title .kicker { margin-top: 90px; }
+.stripes { position: absolute; right: -40px; top: 0; height: 720px; width: 560px; }
+.mark { position: absolute; right: 72px; top: 50px; height: 40px; opacity: .95; }
+.s-title h1 { font-size: 60px; font-weight: 300; max-width: 700px; }
+.s-title h1 b { font-weight: 700; color: var(--sky); }
+.s-title .lead { font-size: 21px; max-width: 640px; }
+
+/* tiles */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 8px; }
+.tile { background: var(--sea-2); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; }
+.tile .v { font-size: 50px; font-weight: 700; line-height: 1; color: var(--sky); }
+.tile .v.pink { color: var(--pink); }
+.tile .k { font-size: 17px; margin-top: 10px; line-height: 1.35; }
+.tile .n { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.35; }
+.strip { margin-top: 26px; display: flex; gap: 14px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 16px; color: var(--ink); background: rgba(143,211,255,0.06); }
+.chip i { font-style: normal; color: var(--pink); font-weight: 700; margin-right: 6px; }
+
+/* bars (slide 3) */
+.bars { display: grid; grid-template-columns: 330px 1fr; row-gap: 18px; align-items: center; margin-top: 10px; }
+.bars .lab { font-size: 18px; text-align: right; padding-right: 22px; line-height: 1.3; }
+.bars .lab small { display: block; font-size: 14px; color: var(--muted); }
+.track { position: relative; height: 34px; }
+.zero { position: absolute; left: 22%; top: -6px; bottom: -6px; width: 2px; background: var(--muted); }
+.bar { position: absolute; top: 5px; height: 24px; border-radius: 5px; }
+.bar.pos { left: 22%; background: var(--sky); }
+.bar.neg { right: 78%; background: var(--pink); transform-origin: right center; }
+.bar + .val { position: absolute; top: 4px; font-size: 18px; font-weight: 700; }
+.take { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.take div { background: rgba(143,211,255,0.10); border: 1px solid rgba(143,211,255,0.35); border-radius: 12px; padding: 16px 20px; font-size: 18px; line-height: 1.4; }
+.take div.bad { background: rgba(238,130,32,0.12); border-color: rgba(238,130,32,0.5); }
+
+/* pyramid (slide 4) */
+.pyr { display: grid; grid-template-columns: 560px 1fr; gap: 40px; align-items: center; height: 100%; }
+.pyr svg text { font-family: inherit; }
+.tierlist { display: grid; gap: 14px; }
+.tl { display: grid; grid-template-columns: 16px 1fr; gap: 14px; align-items: start; }
+.tl .sw { width: 16px; height: 16px; border-radius: 4px; margin-top: 5px; }
+.tl b { font-size: 19px; display: block; }
+.tl span { font-size: 16px; color: var(--muted); line-height: 1.35; }
+
+/* grid (slide 5) */
+table.map { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; }
+table.map th { font-size: 15px; font-weight: 600; text-align: left; padding: 4px 10px; color: var(--muted); }
+table.map th.row { width: 96px; color: var(--ink); font-size: 22px; font-weight: 700; vertical-align: middle; }
+table.map td { border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-height: 1.3; vertical-align: top; height: 92px; }
+.c1 { background: rgba(53,111,176,.45); } .c2 { background: rgba(0,160,225,.30); } .c3 { background: rgba(163,218,243,.22); } .c4 { background: rgba(250,187,0,.20); }
+
+/* needs (slide 6) */
+.needs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; height: 100%; }
+.need { background: var(--sea-2); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 12px; border: 2px solid; }
+.need h3 { margin: 0; font-size: 21px; }
+.need .row { font-size: 14.5px; line-height: 1.38; }
+.need .row b { display: block; color: var(--sky); font-size: 12.5px; font-weight: 700; margin-bottom: 2px; letter-spacing: .02em; }
+.need .meter { margin-top: auto; font-size: 14px; color: var(--muted); }
+.need .meter i { display: block; height: 8px; border-radius: 4px; background: var(--sky); margin-top: 6px; }
+
+/* ladder (slide 7) */
+.ladder { display: grid; gap: 9px; margin-top: 2px; }
+.rung { display: grid; grid-template-columns: 300px 1fr 330px; gap: 18px; align-items: center; }
+.rung .t { font-size: 17px; font-weight: 600; text-align: right; line-height: 1.3; }
+.rung .t small { display: block; font-weight: 400; color: var(--muted); font-size: 13.5px; }
+.rung .scale { position: relative; height: 26px; }
+.rung .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: var(--sky); }
+.rung .fill.api { background: transparent; border: 2px solid var(--sky); }
+.rung .fill .gb { position: absolute; right: -6px; transform: translateX(100%); top: 3px; font-size: 14px; font-weight: 700; white-space: nowrap; color: var(--ink); }
+.rung .w { font-size: 15px; line-height: 1.3; }
+.rung .w em { font-style: normal; color: var(--sky); font-weight: 700; }
+.marker { position: absolute; top: -8px; bottom: -8px; width: 2px; background: var(--pink); }
+.axis { display: grid; grid-template-columns: 300px 1fr 330px; gap: 18px; font-size: 13px; color: var(--muted); }
+.axis .ticks { position: relative; height: 18px; }
+.axis .ticks span { position: absolute; transform: translateX(-50%); }
+
+/* hybrid (slide 8) */
+.hyb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 6px; }
+.blk { background: var(--sea-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 250px; }
+.blk .ic { width: 44px; height: 44px; }
+.blk h3 { font-size: 19px; margin: 4px 0 0; line-height: 1.3; }
+.blk p { font-size: 14.5px; color: var(--muted); margin: 0; line-height: 1.38; }
+.blk .cost { margin-top: auto; font-size: 17px; font-weight: 700; color: var(--sky); }
+.hub { margin: 18px auto 0; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: rgba(143,211,255,0.08); border-radius: 14px; padding: 16px 24px; font-size: 18px; }
+.hub b { color: var(--sky); font-size: 26px; }
+
+/* inside (slide 9) */
+.inside { display: grid; grid-template-columns: 380px 1fr; gap: 34px; height: 100%; }
+.core { background: var(--sea-2); border-radius: 16px; padding: 24px; border: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.core h3 { margin: 0; font-size: 22px; }
+.core li { font-size: 16px; line-height: 1.4; margin-bottom: 6px; color: var(--muted); }
+.core li b { color: var(--ink); font-weight: 600; }
+.flows { display: grid; gap: 12px; align-content: start; }
+.flow { display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 10px; align-items: stretch; }
+.flow .dept { font-size: 18px; font-weight: 700; align-self: center; }
+.step { background: var(--sea-2); border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-height: 1.3; position: relative; }
+.step.ok { background: rgba(238,130,32,0.14); border: 1px solid rgba(238,130,32,0.5); }
+.step.ok::before { content: "✓ "; color: var(--pink); font-weight: 700; }
+.flowhead { display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* phases (slide 15) */
+.phases { display: grid; grid-template-columns: 1fr 70px 1fr; gap: 0; align-items: stretch; margin-top: 18px; }
+.phases.three { grid-template-columns: 1fr 34px 1fr 34px 1fr; margin-top: 10px; }
+.ph { background: var(--sea-2); border-radius: 16px; padding: 22px 24px; border: 1px solid var(--line); display: flex; flex-direction: column; }
+.phases.three .ph { padding: 18px 18px; }
+.ph.two { background: transparent; border: 2px dashed var(--line); }
+.ph h3 { margin: 0 0 4px; font-size: 24px; }
+.phases.three .ph h3 { font-size: 21px; }
+.ph .when { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+.phases.three .ph .when { font-size: 14px; margin-bottom: 10px; }
+.ph .big { font-size: 40px; font-weight: 700; color: var(--gold); line-height: 1.05; }
+.phases.three .ph .big { font-size: 27px; }
+.ph .big small { font-size: 18px; font-weight: 500; color: var(--ink); }
+.phases.three .ph .big small { font-size: 14px; }
+.ph ul { margin: 14px 0 0; padding-left: 20px; }
+.phases.three .ph ul { margin: 10px 0 0; padding-left: 18px; }
+.ph li { font-size: 15.5px; line-height: 1.4; margin-bottom: 5px; }
+.phases.three .ph li { font-size: 13.8px; line-height: 1.35; margin-bottom: 4px; }
+.ph .rec { margin-top: auto; padding-top: 12px; font-size: 14.5px; border-top: 1px solid var(--line); }
+.arrow { display: grid; place-items: center; }
+.trig { margin-top: auto; padding-top: 10px; font-size: 13.5px; color: var(--muted); line-height: 1.38; border-top: 1px solid var(--line); }
+.trig b { color: var(--ink); }
+
+/* ask (slide 11) */
+.ask { display: grid; grid-template-columns: 470px 1fr; gap: 40px; }
+.asks { display: grid; gap: 12px; }
+.askit { display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; background: var(--sea-2); border-radius: 12px; padding: 14px 16px; }
+.askit .no { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: var(--sea); display: grid; place-items: center; font-weight: 700; font-size: 17px; }
+.askit b { font-size: 17.5px; display: block; }
+.askit span { font-size: 14.5px; color: var(--muted); line-height: 1.35; }
+.time { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.time::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 3px; background: var(--line); }
+.mo { position: relative; padding-top: 44px; }
+.mo::before { content: ""; position: absolute; top: 9px; left: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--sea); border: 3px solid var(--sky); }
+.mo h3 { margin: 0 0 8px; font-size: 18px; color: var(--sky); }
+.mo li { font-size: 15px; line-height: 1.38; margin-bottom: 6px; }
+.mo ul { margin: 0; padding-left: 18px; }
+.closing { margin-top: 22px; font-size: 17px; background: rgba(143,211,255,0.08); border-radius: 12px; padding: 14px 18px; line-height: 1.45; }
+.closing a { color: var(--sky); }
+
+
+/* data tables (task slides) */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; line-height: 1.38; }
+.tbl th { text-align: left; font-size: 13px; font-weight: 700; color: var(--sea); background: var(--sky); padding: 8px 10px; }
+.tbl th:first-child { border-radius: 8px 0 0 0; } .tbl th:last-child { border-radius: 0 8px 0 0; }
+.tbl td { padding: 8px 10px; vertical-align: top; border-bottom: 1px solid var(--line); }
+.tbl tr:nth-child(even) td { background: rgba(163,218,243,0.05); }
+.tbl td:first-child { font-weight: 700; color: var(--ink); }
+.tbl td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tbl tr.total td { border-bottom: 0; background: rgba(250,187,0,0.14); font-weight: 700; }
+.tbl .no, .tbl td.no:first-child { color: var(--pink); }
+.tbl .sub { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 26px; }
+.side { display: grid; gap: 12px; align-content: start; }
+.box { background: var(--sea-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 14.5px; line-height: 1.38; }
+.box b.h { display: block; color: var(--gold); font-size: 13px; margin-bottom: 4px; }
+.box ul { margin: 0; padding-left: 18px; } .box li { margin-bottom: 3px; }
+.note { font-size: 14px; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+.note b { color: var(--ink); }
+.tables2 { display: grid; gap: 14px; }
+.tables2 .tbl { font-size: 13.5px; }
+.tables2 .tbl td { padding: 6px 10px; }
+.body { padding-top: 14px; }
+.tables2 h3 { margin: 0 0 6px; font-size: 17px; color: var(--sky); }
+
+
+/* highlighted table row (automation slide) */
+.tbl tr.hl { position: relative; z-index: 1; transform: scale(1.025); border-radius: 10px; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+.tbl tr.hl td { background: #4a4420; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); padding-top: 13px; padding-bottom: 13px; font-size: 16px; font-weight: 600; }
+.tbl tr.hl td:first-child { color: var(--gold); font-size: 19px; font-weight: 700; border-left: 2px solid var(--gold); border-radius: 10px 0 0 10px; }
+.tbl tr.hl td:last-child { border-right: 2px solid var(--gold); border-radius: 0 10px 10px 0; }
+.slide.active .tbl tr.hl { animation: rowpop .5s cubic-bezier(.2,.7,.2,1) 1s backwards; }
+@keyframes rowpop { from { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0); } }
+@media (prefers-reduced-motion: reduce) { .slide.active .tbl tr.hl { animation: none; } }
+
+/* GPU portal slide */
+.pflow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; }
+.pstep { position: relative; background: var(--sea-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.35; color: var(--muted); }
+.pstep b { display: block; color: var(--ink); font-size: 16.5px; margin-bottom: 3px; }
+.pstep:not(:last-child)::after { content: ""; position: absolute; right: -19px; top: 50%; width: 9px; height: 9px; border-top: 3px solid var(--sky); border-right: 3px solid var(--sky); transform: translateY(-50%) rotate(45deg); }
+.pgrid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; margin-top: 22px; }
+.pgrid h3 { margin: 0 0 10px; font-size: 17px; color: var(--sky); }
+.share { display: grid; grid-template-columns: 250px 1fr; align-items: center; column-gap: 14px; row-gap: 11px; font-size: 15px; line-height: 1.3; }
+.share .tr { display: flex; align-items: center; gap: 10px; }
+.share .tr i { display: block; height: 18px; border-radius: 4px; background: var(--sky); }
+.share .tr b { font-size: 15px; }
+.day { display: grid; grid-template-columns: 10fr 5fr 9fr; gap: 4px; }
+.day div { border-radius: 8px; padding: 10px 12px; font-size: 13.5px; line-height: 1.35; color: var(--sea); min-height: 98px; }
+.day b { display: block; font-size: 15px; }
+
+/* chrome */
+#bar { position: fixed; left: 0; top: 0; width: 100%; height: 4px; background: var(--sky); transform-origin: left center; transform: scaleX(0); transition: transform .3s ease; z-index: 3; }
+#nav { position: fixed; right: 18px; bottom: 14px; display: flex; gap: 8px; z-index: 3; opacity: .35; transition: opacity .2s; }
+#nav:hover { opacity: 1; }
+#nav button { font: 600 14px "Hanken Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--sea-3); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; min-width: 44px; min-height: 40px; }
+#nav button:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  html, body { overflow: visible; height: auto; background: var(--sea); }
+  #viewport { position: static; display: block; }
+  #stage { transform: none !important; width: 1280px; height: auto; }
+  .slide { position: relative; opacity: 1; visibility: visible; width: 1280px; height: 720px; break-after: page; }
+  .anim, .grow { opacity: 1 !important; transform: none !important; transition: none !important; }
+  #nav, #bar { display: none; }
+  .tbl tr.hl { box-shadow: none; animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="viewport"><div id="stage">
+
+<!-- 1 -->
+<section class="slide s-title">
+  <img class="brand anim" style="--d:0" src="../assets/kingslogo1.png" alt="King's College">
+  <svg class="stripes" viewBox="0 0 560 720" aria-hidden="true">
+    <polygon class="anim" style="--d:1" points="560,40 560,140 120,260 120,160" fill="#fabb00"/>
+    <polygon class="anim" style="--d:2" points="560,190 560,290 300,360 300,260" fill="#ee8220"/>
+    <polygon class="anim" style="--d:3" points="120,250 560,370 560,470 120,350" fill="#a3daf3"/>
+    <polygon class="anim" style="--d:4" points="120,400 560,520 560,620 120,500" fill="#00a0e1"/>
+    <polygon class="anim" style="--d:5" points="120,550 560,670 560,770 120,650" fill="#356fb0"/>
+  </svg>
+  <p class="kicker anim" style="--d:1">King's College AI Center · Proposal to College Administration · December 2026</p>
+  <h1 class="anim" style="--d:1">AI resources for King's College: <b>what our programs need, and what we ask for</b></h1>
+  <p class="lead anim" style="--d:2">Every program now has courses that use AI. This is a phased, low-risk plan to give students and faculty the right tools, computing and rules.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Where we are today</p>
+  <h2 class="anim" style="--d:1">Students already use AI every day, but the college provides almost none of it</h2>
+  <div class="body">
+    <div class="tiles">
+      <div class="tile anim" style="--d:2"><div class="v">1,000+</div><div class="k">students, 500+ of them in Technology</div><div class="n">AI-focused Master's: 20 in MSAI, 30 in MBA Data Analytics, 30 in MBA Applied AI in Business</div></div>
+      <div class="tile anim" style="--d:3"><div class="v">~100</div><div class="k">student projects a year that call AI services</div><div class="n">Students pay for this access themselves</div></div>
+      <div class="tile anim" style="--d:4"><div class="v pink">1</div><div class="k">GPU on campus (RTX 4090)</div><div class="n">Shared with video editing, so not reliably available for classes; most deep learning runs on free Colab, Kaggle or laptops</div></div>
+      <div class="tile anim" style="--d:5"><div class="v">~30</div><div class="k">deep learning projects a year</div><div class="n">LLM projects are starting; demand will grow</div></div>
+    </div>
+    <div class="strip">
+      <span class="chip anim" style="--d:6"><i>!</i>No institutional AI-use policy yet</span>
+      <span class="chip anim" style="--d:7"><i>!</i>No standard AI-use disclosure</span>
+      <span class="chip anim" style="--d:8"><i>!</i>Assessments not yet redesigned for AI</span>
+      <span class="chip anim" style="--d:9"><i>!</i>Faculty AI readiness is mixed</span>
+    </div>
+  </div>
+  <p class="src">Student numbers: King's College, Dec 2026. Project numbers are faculty estimates.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part A · AI computing resources · How we sized the need</p>
+  <h2 class="anim" style="--d:1">Four tiers of AI need, from every student to final-year research</h2>
+  <div class="body">
+    <div class="pyr">
+      <svg viewBox="0 0 560 440" class="anim" style="--d:2" role="img" aria-label="Pyramid of four tiers">
+        <polygon points="230,10 330,10 380,110 180,110" fill="#fabb00"/>
+        <polygon points="176,118 384,118 434,218 126,218" fill="#a3daf3"/>
+        <polygon points="122,226 438,226 488,326 72,326" fill="#00a0e1"/>
+        <polygon points="68,334 492,334 542,434 18,434" fill="#356fb0"/>
+        <text x="280" y="48" text-anchor="middle" font-size="16" font-weight="700" fill="#0a2540">4 · Capstone</text>
+        <text x="280" y="68" text-anchor="middle" font-size="16" font-weight="700" fill="#0a2540">&amp; Industry</text>
+        <text x="280" y="92" text-anchor="middle" font-size="13" fill="#0a2540">heaviest compute</text>
+        <text x="280" y="164" text-anchor="middle" font-size="18" font-weight="700" fill="#0a2540">3 · Specialized</text>
+        <text x="280" y="188" text-anchor="middle" font-size="14" fill="#0a2540">GPU + API</text>
+        <text x="280" y="272" text-anchor="middle" font-size="19" font-weight="700" fill="#0a2540">2 · Core</text>
+        <text x="280" y="296" text-anchor="middle" font-size="14" fill="#0a2540">CPU or free GPU</text>
+        <text x="280" y="380" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">1 · Foundation</text>
+        <text x="280" y="404" text-anchor="middle" font-size="14" fill="#fff">no compute: accounts, skills, rules</text>
+      </svg>
+      <div class="tierlist">
+        <div class="tl anim" style="--d:3"><i class="sw" style="background:var(--t4)"></i><div><b>Capstone &amp; Industry</b><span>Capstones, theses, internships, entrepreneurship. Final-year and Master's students.</span></div></div>
+        <div class="tl anim" style="--d:4"><i class="sw" style="background:var(--t3)"></i><div><b>Specialized</b><span>Concentration courses where AI is the subject or a main tool: ML, NLP, vision, generative AI, analytics, FinTech, design.</span></div></div>
+        <div class="tl anim" style="--d:5"><i class="sw" style="background:var(--t2)"></i><div><b>Core</b><span>Each program's backbone: programming, databases, statistics, information systems, research methods.</span></div></div>
+        <div class="tl anim" style="--d:6"><i class="sw" style="background:var(--t1)"></i><div><b>Foundation</b><span>General education every student takes: writing, critical thinking, research, ethics. Reaches all 1,000+ students.</span></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">Tiers group courses by how much AI they need, not by year. Course lists: kingscollege.edu.np program pages.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 1 · Resource mapping</p>
+  <h2 class="anim" style="--d:1">What students need at each level, what we have, and the gap</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:150px">Resource</th><th>Bachelor's level <span style="font-weight:500">(BSIT · BSCS · BBA)</span></th><th>MSAI level</th></tr></thead>
+      <tbody>
+        <tr><td>Learning needs</td><td>AI literacy and responsible use for all; Python, ML and deep learning basics, LLM apps (tech); AI for analysis and business decisions (business)</td><td>Deep learning, NLP, computer vision, generative AI, fine-tuning, deployment, research methods</td></tr>
+        <tr><td>Computing</td><td>Free notebooks for coursework; GPU hours for ~30 deep learning projects a year; API credits for ~100 app projects a year</td><td>GPU with large memory for fine-tuning and local models; reserved time at thesis peaks</td></tr>
+        <tr><td>Software</td><td>Python, Jupyter, PyTorch, Git; Google Workspace with Gemini and NotebookLM; Tableau or Power BI</td><td>All of that, plus fine-tuning libraries, experiment tracking, model serving (vLLM, Ollama) and a job scheduler</td></tr>
+        <tr><td>Faculty and staff</td><td>Faculty who can supervise AI projects; business faculty trained in AI literacy; a student intern as lab admin</td><td>Faculty with research-level ML experience; technical support for the GPU workstation</td></tr>
+        <tr><td>Available now</td><td>Colab, Kaggle, personal laptops; students pay for their own AI APIs; standard lab PCs; one RTX 4090 shared with video editing</td><td>Colab, Kaggle, personal laptops; no dedicated academic GPU; no research compute</td></tr>
+        <tr><td class="no">Gap</td><td>Unequal API access; no supervised GPU beyond free quotas; no structured AI literacy or rules</td><td>No GPU for fine-tuning or local LLMs; no reserved compute for theses</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">MBA follows the business column, plus the API pool for the Applied AI in Business concentration. Course lists: kingscollege.edu.np.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part A · Which AI work needs which computer</p>
+  <h2 class="anim" style="--d:1">Most tasks need no GPU. Phased tiers scale concurrency from 15–25 to 100+ users.</h2>
+  <div class="body">
+    <div class="ladder">
+      <div class="rung anim" style="--d:2"><div class="t">AI assistant<small>writing, research, study · all students</small></div><div class="scale"></div><div class="w"><em>No GPU</em> · Gemini, NotebookLM</div></div>
+      <div class="rung anim" style="--d:3"><div class="t">Chatbot &amp; RAG apps<small>~100 projects a year</small></div><div class="scale"><div class="fill api grow" style="--d:3;width:4%"><span class="gb">API</span></div></div><div class="w"><em>OpenRouter pool</em> · ~$5/project (Nemotron, Qwen, Haiku, GPT; Kimi K3 demo-capped)</div></div>
+      <div class="rung anim" style="--d:4"><div class="t">Coursework ML<small>notebooks, data analysis</small></div><div class="scale"><div class="fill grow" style="--d:4;width:11%"><span class="gb">≤16 GB</span></div></div><div class="w"><em>Free</em> · Colab, Kaggle, lab PCs</div></div>
+      <div class="rung anim" style="--d:5"><div class="t">Local 8B &amp; Nemotron Nano<small>15–25 users/node (24 GB) · 35–60 (32–48 GB)</small></div><div class="scale"><div class="fill grow" style="--d:5;width:17%"><span class="gb">24–32 GB</span></div></div><div class="w"><em>Tier 1 (24 GB) + off-hours 4090</em>; Tier 2 step-down (5090 / PRO 5000)</div></div>
+      <div class="rung anim" style="--d:6"><div class="t">Deep learning &amp; QLoRA<small>~30 DL projects/yr · 7B–14B fine-tuning</small></div><div class="scale"><div class="fill grow" style="--d:6;width:17%"><span class="gb">8–24 GB</span></div></div><div class="w"><em>Cloud L4</em> ($0.33–0.44/h) &amp; <em>Tier 1 24 GB</em></div></div>
+      <div class="rung anim" style="--d:7"><div class="t">Campus AI (60–100+ users)<small>Nemotron 3 Nano / Super Q4 · 70B Q4 · MIG</small></div><div class="scale"><div class="fill grow" style="--d:7;width:57%"><span class="gb">80 GB (MIG ×7)</span></div></div><div class="w"><em>Tier 2 Middle: A100 80 GB PCIe</em> (~60–100+ users on 8B–Nano; ~5–15 on Super/70B)</div></div>
+      <div class="rung anim" style="--d:8"><div class="t">Full research &amp; 120B–70B<small>14B 16-bit LoRA · Nemotron Super + high KV</small></div><div class="scale"><div class="fill grow" style="--d:8;width:68%"><span class="gb">96–141 GB</span></div></div><div class="w"><em>Tier 3 Step-up: PRO 6000 96 GB</em> (MIG ×4) or <em>H200 NVL 141 GB</em> (100–200+ users)</div></div>
+      <div class="axis anim" style="--d:9"><div></div><div class="ticks"><span style="left:0">0</span><span style="left:17%">24 GB · T1</span><span style="left:34%">48 GB</span><span style="left:57%">80 GB · A100</span><span style="left:68%">96 GB · T3</span><span style="left:100%">141 GB</span></div><div></div></div>
+    </div>
+  </div>
+  <p class="src">Concurrent interactive users assume intermittent prompting (~10–15% active simultaneously); verify with vLLM load test. Sources: Hugging Face, Unsloth, NVIDIA, vLLM benchmarks (06-infrastructure).</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 2 · Tier 1 dedicated GPU node</p>
+  <h2 class="anim" style="--d:1">Match the existing 24 GB 4090 with one dedicated 24 GB academic node (~NPR 9–12 lakh)</h2>
+  <div class="body">
+    <div class="split">
+      <table class="tbl anim" style="--d:2">
+        <thead><tr><th>Component</th><th>Specification</th><th>Qty</th><th style="text-align:right">Cost (USD)</th></tr></thead>
+        <tbody>
+          <tr><td>GPU</td><td>RTX PRO 4000 Blackwell 24 GB ECC <span class="sub">or similar 24 GB card; matches campus 4090</span></td><td>1</td><td class="num">1,200–2,600</td></tr>
+          <tr><td>CPU</td><td>AMD Ryzen 9 9950X (16 cores) + X870 board</td><td>1</td><td class="num">≈ 800</td></tr>
+          <tr><td>RAM</td><td>64 GB DDR5 (2 × 32 GB)</td><td>1&nbsp;kit</td><td class="num">860–900</td></tr>
+          <tr><td>Storage</td><td>2 TB + 4 TB NVMe SSD</td><td>2</td><td class="num">≈ 980</td></tr>
+          <tr><td>Network</td><td>Onboard 2.5 GbE (10 GbE card later)</td><td>—</td><td class="num">0–120</td></tr>
+          <tr><td>Power and cooling</td><td>3 kVA online UPS (NPR 99,000), 1000 W PSU, airflow case and cooler</td><td>1&nbsp;set</td><td class="num">1,100–1,140</td></tr>
+          <tr class="total"><td>Total</td><td>US ≈ $5,000–6,600 · landed in Nepal (×1.19 duty + VAT)</td><td></td><td class="num">≈ NPR 8.9–11.6 lakh</td></tr>
+        </tbody>
+      </table>
+      <div class="side">
+        <div class="box anim" style="--d:3"><b class="h">WHY 24 GB + EXISTING 4090</b><ul><li>Avoids dropping below our existing 24 GB 4090</li><li>Two 24 GB nodes on the portal (1 dedicated + 4090 off-hours)</li><li>~15–25 concurrent interactive users/node on 8B</li><li>Fits <b>Nemotron 3 Nano (30B-A3B)</b> Q4 &amp; 14B QLoRA</li></ul></div>
+        <div class="box anim" style="--d:4"><b class="h">LOCAL MODELS &amp; DATA PRIVACY</b><ul><li>Student records &amp; internal automation stay on campus</li><li>Zero per-token cost for <b>Nemotron 3 Nano</b> &amp; 8B RAG</li><li>Usage logs prove when to trigger Tier 2 (A100)</li></ul></div>
+        <div class="box anim" style="--d:5"><b class="h">SHARED THROUGH A GPU ACCESS PORTAL</b><ul><li>JupyterHub (Google login), Slurm quotas, vLLM endpoint</li><li>D-009 16 GB RTX 5070 Ti remains fallback if 24 GB is out of stock</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">Existing RTX 4090 stays dual-use for video editing (D-010) and joins the portal off-hours if agreed. Prices checked Dec 2026; landed = ×1.19 (5% duty + 13% VAT, to confirm).</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 2 · GPU access portal</p>
+  <h2 class="anim" style="--d:1">One login, one queue, fair shares: GPU access for anyone, from anywhere</h2>
+  <div class="body">
+    <div class="pflow">
+      <div class="pstep anim" style="--d:2"><b>1. Sign in</b>Browser and college Google account, on campus or at home</div>
+      <div class="pstep anim" style="--d:3"><b>2. Choose</b>Notebook, training job or class booking</div>
+      <div class="pstep anim" style="--d:4"><b>3. Scheduler checks</b>Access level, quota and timetable</div>
+      <div class="pstep anim" style="--d:5"><b>4. Run or wait</b>Uses a free GPU, or shows the place in the queue</div>
+      <div class="pstep anim" style="--d:6"><b>5. Release and log</b>Idle work stops; use is recorded by program</div>
+    </div>
+    <div class="pgrid">
+      <div class="anim" style="--d:7">
+        <h3>Proposed share of GPU time</h3>
+        <div class="share">
+          <span>MSAI (20 students)</span><span class="tr"><i class="grow" style="--d:7;width:210px"></i><b>30%</b></span>
+          <span>Booked classes, all programs</span><span class="tr"><i class="grow" style="--d:8;width:175px"></i><b>25%</b></span>
+          <span>Technology projects, capstones</span><span class="tr"><i class="grow" style="--d:9;width:175px"></i><b>25%</b></span>
+          <span>MBA Analytics and Applied AI (60)</span><span class="tr"><i class="grow" style="--d:10;width:70px"></i><b>10%</b></span>
+          <span>Faculty research, college services</span><span class="tr"><i class="grow" style="--d:11;width:70px"></i><b>10%</b></span>
+        </div>
+        <p class="note">Unused time goes to whoever is waiting.</p>
+      </div>
+      <div class="anim" style="--d:8">
+        <h3>A day on the GPU</h3>
+        <div class="day">
+          <div style="background:var(--sky)"><b>Daytime</b>Booked classes and the campus AI model</div>
+          <div style="background:var(--cyan)"><b>Evening</b>Project work</div>
+          <div style="background:var(--gold)"><b>Night, weekends</b>Long training and theses</div>
+        </div>
+        <p class="note"><b>Everyone</b> gets the campus AI assistant and basic notebooks. <b>GPU time</b> needs a class booking or an approved project.</p>
+      </div>
+    </div>
+  </div>
+  <p class="src">Built with JupyterHub and Slurm: open source, no licence cost. Proposed shares and timetable, to be tested in the Month 3 pilot.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 3 · Cloud GPU servers &amp; separate CPU VPS</p>
+  <h2 class="anim" style="--d:1">Keep GPU bursts in the cloud and agent/app hosting on a separate CPU VPS</h2>
+  <div class="body">
+    <div class="tables2">
+      <div class="anim" style="--d:2"><h3>Free compute &amp; cloud GPU servers (for ML/DL &amp; fine-tuning · separate from VPS)</h3>
+      <table class="tbl">
+        <thead><tr><th style="width:205px">Provider</th><th>GPU &amp; Limits</th><th style="width:185px">Cost (checked Dec 2026)</th><th>Role in plan</th></tr></thead>
+        <tbody>
+          <tr><td>Kaggle &amp; Google Colab</td><td>Kaggle: 2×T4 / P100 (~30 h/wk, 12 h) · Colab: T4 (≤12 h)</td><td>Free</td><td>Default coursework ML, small DL &amp; 7B QLoRA</td></tr>
+          <tr><td>Lightning AI, Modal &amp; HF ZeroGPU</td><td>Lightning: 40 cr/mo · Modal: $30/mo + $10k acad · ZeroGPU: 96 GB (5 min/d)</td><td>Free <span class="sub">academic grants / demos</span></td><td>Persistent Studios, serverless bursts &amp; Gradio demos</td></tr>
+          <tr><td>RunPod / Vast.ai / Jarvislabs</td><td>L4, A100 80 GB · prepaid IT card</td><td>L4 $0.33–0.44/h · A100 $0.84–1.49/h</td><td>~30 DL projects/yr + 14B–70B bursts (~$800–1,130/yr)</td></tr>
+          <tr><td>AWS, Azure &amp; Nepal NPR cloud</td><td>AWS Research ($5k) · Azure Students ($100) · DataHub/YetiCloud</td><td>Free credits / NPR quote TBD</td><td>Grant research &amp; local NPR GPU cloud (avoids card caps)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="anim" style="--d:3"><h3>Separate CPU VPS / app server (no GPU · isolated from physical GPU jobs)</h3>
+      <table class="tbl">
+        <thead><tr><th style="width:185px">Option</th><th>Specification</th><th>Cost (checked Dec 2026)</th><th>Runs here (never on GPU box)</th></tr></thead>
+        <tbody>
+          <tr><td>Existing King's CPU server</td><td>2–4 vCPU, 4–8 GB RAM</td><td>$0 new hardware</td><td>Internal <code>n8n</code> workflows, campus <code>LiteLLM</code> proxy, portal SSO</td></tr>
+          <tr><td>Hetzner Cloud (CX33/CAX21)</td><td>4 vCPU, 8 GB RAM, 80 GB NVMe, 20 TB</td><td>~$7–11/mo (€8.49–10.49)</td><td>Low-cost student agentic app backends &amp; public webhooks</td></tr>
+          <tr><td>DigitalOcean / Linode</td><td>4 vCPU, 8 GB RAM, 160 GB SSD, 5 TB</td><td>$48/mo ($0.071–0.072/h)</td><td>Managed-style cloud VPS for student apps &amp; API gateway</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="note anim" style="--d:4"><b>Why separate?</b> Training OOMs or GPU queues on the campus workstation never crash <code>n8n</code> agents, <code>LiteLLM</code> keys, or student web backends. Cloud GPU pool paid via IT prepaid card (bank to confirm); never crypto.</p>
+  </div>
+  <p class="src">Sources: 06-infrastructure/cloud-gpu-options.md; R-020 (n8n sizing); Hetzner, DigitalOcean &amp; Akamai/Linode pricing (checked Dec 2026).</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 3 · API keys comparison (agentic &amp; LLM projects)</p>
+  <h2 class="anim" style="--d:1">Compare APIs separately from GPUs: one OpenRouter org governs all agentic project keys</h2>
+  <div class="body">
+    <div class="tables2">
+      <table class="tbl anim" style="--d:2">
+        <thead><tr><th style="width:125px">Family</th><th>Representative models</th><th style="width:180px">Input / Output ($/MTok)</th><th style="width:105px">~12M project</th><th>Agentic &amp; privacy fit</th></tr></thead>
+        <tbody>
+          <tr><td>Gemini</td><td>2.5 / 3.1 Flash-Lite · 3.8 Flash · 4-hydrogen</td><td>$0.10–0.25 / $0.40–1.50 <span class="sub">3.8 $0.75→$1.50 in 2027</span></td><td>$1.92–6.00</td><td>Long-context &amp; multimodal agents; free tier logged (no PII)</td></tr>
+          <tr><td>Claude</td><td>Haiku 5.5 · Sonnet 5.5 · Opus 5.5</td><td>$0.10/$0.50 · $2/$10 · $4/$20</td><td>$2.16 · $43.20</td><td>Strong tool-calling; Haiku in $5 pool, Sonnet/Opus demo-gated</td></tr>
+          <tr><td>GPT</td><td>gpt-5-nano · 6-luna · 4o-mini · 6.2-sol</td><td>$0.05–0.15 / $0.40–0.60 <span class="sub">6.2-sol $2.00 / $10.00</span></td><td>$1.44–2.88</td><td>Reliable JSON/function calling; nano/luna default, 6.2 demo-gated</td></tr>
+          <tr><td>Nemotron</td><td>Decision 8B:free · 3 Super · 3 Ultra</td><td>$0 · ~$0.08/$0.40 · ~$0.25/$1.20+</td><td>$0 · ~$1.73</td><td>Built for agent routing/tools; <b>Nano &amp; Super also hostable locally</b></td></tr>
+          <tr><td>Llama</td><td>Llama 4 Scout · Maverick · 3.3 70B (OpenRouter)</td><td>$0.10/$0.30 · $0.35/$1.00 · ~$0.13+/$0.40+</td><td>$1.68 · $5.76</td><td>1.31M context on Scout; OpenRouter-hosted (Groq enterprise-only)</td></tr>
+          <tr><td>Qwen</td><td>qwen3.7-flash · qwen-flash · 3.8-flash</td><td>$0.03–0.15 / $0.13–0.47</td><td>$0.60–2.57</td><td>Ultra-cheap agent loops; use non-PRC host for sensitive data</td></tr>
+          <tr><td>DeepSeek</td><td>deepseek-flash (V4.1) · V4 Pro</td><td>$0.30/$1.20 peak ($0.15/$0.60 off-peak)</td><td>$2.88–5.76</td><td>Good reasoning value off-peak; PRC storage on direct API</td></tr>
+          <tr><td>Kimi</td><td>Kimi K3.1 Pro · Kimi K3 <span class="sub">K2 retiring Dec 2026</span></td><td>$2.00/$10.00 · $3.00/$15.00</td><td>$43.20–64.80</td><td>Frontier 1M reasoning; $25 demo/research cap (20–30× costlier)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note anim" style="--d:3"><b>Key governance:</b> One <b>OpenRouter</b> USD pool (~$1,050–1,200/yr, +5.5% fee) issues <b>$5/project capped keys</b> with model allow-lists (+$10 top-up; $25 demo key). Optional <b>LiteLLM on the separate VPS</b> adds unified logs &amp; routes sensitive data to campus <b>Nemotron</b>.</p>
+  </div>
+  <p class="src">Prices checked Dec 2026 (07-ai-resources/llm-api-options.md). 12M-token estimate assumes 80% input / 20% output without caching.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 3 · Educational packages</p>
+  <h2 class="anim" style="--d:1">Free academic programs we can apply for now</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:120px">Program</th><th>Benefit</th><th>Eligibility</th><th style="width:110px">Cost</th><th>How to apply</th></tr></thead>
+      <tbody>
+        <tr><td>NVIDIA</td><td>Deep Learning Institute teaching kits (generative AI, deep learning) and free online course codes for students</td><td>Verified teaching faculty <span class="sub">Academic GPU grant needs a PhD-granting university: not eligible</span></td><td>Free</td><td>Join the NVIDIA Developer Program, then the teaching-kit page</td></tr>
+        <tr><td>AWS</td><td>AWS Academy courses (cloud, ML, generative AI); exam vouchers, 100% for educators and 50% for students; research credits</td><td>Institutions; no Nepal exclusion found; learners 18+</td><td>Free</td><td>AWS Academy member application; research credits by proposal</td></tr>
+        <tr><td>Google</td><td>Gemini for Education and NotebookLM for every student and staff member; Career Certificates scholarship in Nepal (12 certificates)</td><td>Google Workspace for Education edition; scholarship through Nepal partners <span class="sub">Google Cloud credits exclude Nepal</span></td><td>Free <span class="sub">Gemini inside Gmail/Docs is a paid add-on</span></td><td>Confirm our Workspace edition; convert to Education Fundamentals if needed</td></tr>
+        <tr><td>Others</td><td>GitHub Education (Copilot); Microsoft Learn for Educators; Tableau for Teaching; <b>Anthropic AI Fluency</b>; <b>WQU Labs</b>; <b>Hugging Face Learn</b>; <b>DeepLearning.AI</b></td><td>Institutional email / open online</td><td>Free <span class="sub">DL.AI labs free; cert paid</span></td><td>Online, per program; counted toward student module credits</td></tr>
+      </tbody>
+    </table>
+    <p class="note anim" style="--d:3"><b>Before applying:</b> one evidence pack (UGC accreditation, Ministry approval, Westcliff affiliation letter) · confirm King's legal status (some programs exclude for-profit institutions) · a working institutional email for every student and faculty member.</p>
+  </div>
+  <p class="src">Program terms checked Dec 2026; they change often.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part A · 4 · Resource sharing and partnerships</p>
+  <h2 class="anim" style="--d:1">Partners: expertise and exposure now, computing later</h2>
+  <div class="body">
+    <div class="tables2">
+      <div class="anim" style="--d:2"><h3>Madan Bhandari University (partnership model)</h3>
+      <table class="tbl">
+        <thead><tr><th style="width:150px">Available resource</th><th>How King's will use it</th><th>King's contribution</th><th style="width:170px">Responsible person</th></tr></thead>
+        <tbody>
+          <tr><td>Faculty expertise</td><td>Guest lectures; co-supervision of MSAI theses; pathway to their MAS and PhD programs (AI, Data Science)</td><td rowspan="3">Kathmandu venue for workshops; student pipeline; business and industry links; co-hosted events</td><td rowspan="3">AI Center lead (to be assigned)</td></tr>
+          <tr><td>Labs</td><td>Joint workshops in their Digital Technology lab; AI lab is planned</td></tr>
+          <tr><td>Computing</td><td>Shared compute once their AI lab exists (no GPU capacity published yet)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="anim" style="--d:3"><h3>IIT Madras exposure for students</h3>
+      <table class="tbl">
+        <thead><tr><th style="width:150px">Area</th><th>What we can do at IIT Madras</th><th>What we can set up at King's</th><th style="width:170px">Expected outcome</th></tr></thead>
+        <tbody>
+          <tr><td>Knowledge sharing</td><td>NPTEL courses and the online BS in Data Science, open to Nepal</td><td>Credit-supplement scheme for selected students</td><td>Certified students</td></tr>
+          <tr><td>Skill gaining</td><td>Associate researcher roles for faculty; Summer Fellowship and Shaastra contests, if open to Nepali students (to confirm)</td><td>Competition teams; faculty research links</td><td>Visible achievements</td></tr>
+          <tr><td>Lab components</td><td>Ideas from the Wadhwani School of Data Science and AI and the Robert Bosch Centre</td><td>Apply to the King's GPU lab design</td><td>A lab built on proven practice</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p class="note anim" style="--d:4"><b>Also:</b> NAAMII (2023 AI-education MoU to revive) · DataHub / YetiCloud.AI (GPU cloud in NPR) · Fusemachines and Leapfrog (internships, mentoring).</p>
+  </div>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part B · AI institutional readiness · Why resources need rules</p>
+  <h2 class="anim" style="--d:1">Guided AI helps learning. Unguided AI quietly harms it.</h2>
+  <p class="lead anim" style="--d:2">Randomized trial, about 1,000 high-school maths students in Turkey: change in scores compared with students who had no AI.</p>
+  <div class="body">
+    <div class="bars">
+      <div class="lab anim" style="--d:3">Practice work<small>unrestricted ChatGPT-style AI</small></div>
+      <div class="track"><div class="zero"></div><div class="bar pos grow" style="--d:3;width:18%"></div><span class="val" style="left:calc(22% + 18% + 10px)">+48%</span></div>
+      <div class="lab anim" style="--d:4">Practice work<small>AI tutor that gives hints, not answers</small></div>
+      <div class="track"><div class="zero"></div><div class="bar pos grow" style="--d:4;width:47%"></div><span class="val" style="left:calc(22% + 47% + 10px)">+127%</span></div>
+      <div class="lab anim" style="--d:5">Later exam, no AI allowed<small>unrestricted ChatGPT-style AI</small></div>
+      <div class="track"><div class="zero"></div><div class="bar neg grow" style="--d:5;width:6.3%"></div><span class="val" style="right:calc(78% + 6.3% + 10px);color:var(--pink)">−17%</span></div>
+      <div class="lab anim" style="--d:6">Later exam, no AI allowed<small>AI tutor that gives hints</small></div>
+      <div class="track"><div class="zero"></div><span class="val" style="left:calc(22% + 12px)">about the same as no AI</span></div>
+    </div>
+    <div class="take">
+      <div class="anim" style="--d:7"><b>So:</b> provide AI tools, but set up the way they are used: tutor-style tools, clear rules, and assessments that check real understanding.</div>
+      <div class="bad anim" style="--d:8"><b>AI detectors are not the answer:</b> they wrongly flagged 61% of essays by non-native English writers.</div>
+    </div>
+  </div>
+  <p class="src">Sources: Bastani et al. 2025, PNAS; Liang et al. 2023, Patterns.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 5 · Student readiness: ethical and responsible use</p>
+  <h2 class="anim" style="--d:1">Where students may use AI, where not, and on what conditions</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:170px">Activity</th><th>Use AI</th><th>Do not use AI</th><th>Conditions</th></tr></thead>
+      <tbody>
+        <tr><td>Classroom learning</td><td>Explaining concepts, practice questions, brainstorming</td><td class="no">Uploading classmates' work or course materials to public tools</td><td>Instructor-led activities; approved tools only</td></tr>
+        <tr><td>Assignments</td><td>Brainstorming, outlining, grammar feedback that does not rewrite</td><td class="no">Submitting AI-written work as your own; AI rewriting; invented sources</td><td>Only where the course allows; disclosure statement; keep drafts</td></tr>
+        <tr><td>Group and case work</td><td>Brainstorming and research support</td><td class="no">One member submitting AI-generated sections for the group</td><td>Team states who used AI and how; de-identified data only</td></tr>
+        <tr><td>Examinations</td><td>Only when the exam is designed for AI</td><td class="no">Any unauthorised AI tool</td><td>Accessibility accommodations; short oral checks</td></tr>
+        <tr><td>Research</td><td>Literature search, coding help, copy-editing with acknowledgement</td><td class="no">AI drafting the substance; fabricating data</td><td>Supervisor agreement; tools disclosed in methods; ethics approval before participant data</td></tr>
+      </tbody>
+    </table>
+    <p class="note anim" style="--d:3"><b>Westcliff requires:</b> instructor permission for AI use, and disclosure every time. <b>We propose for King's:</b> a detector score is never the only evidence; talk to the student, check drafts, hold a short viva.</p>
+  </div>
+  <p class="src">Synthesised from Westcliff University policy (2026–27 handbook and catalog) and university benchmarks.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 5 · Student AI training &amp; 20-module certification</p>
+  <h2 class="anim" style="--d:1">Bachelor's students complete 20 modules using free certified courses plus campus verification</h2>
+  <div class="body">
+    <div class="split">
+      <table class="tbl anim" style="--d:2">
+        <thead><tr><th style="width:165px">Free Source</th><th>Courses / Labs Covered</th><th>Free Certificate?</th><th style="width:115px">Pathway Fit</th></tr></thead>
+        <tbody>
+          <tr><td>Anthropic Academy</td><td>AI Fluency (4D framework), Claude 101, Students, API &amp; MCP</td><td><b>Yes</b> (on quiz)</td><td>All Bachelor's (1–4)</td></tr>
+          <tr><td>WorldQuant Univ. Labs <span class="sub">wqu.edu/programs/labs</span></td><td>Data Foundations, Data Science, Deep Learning (PyTorch), Computer Vision</td><td><b>Yes</b> (Credly + cert)</td><td>BSIT / BSCS &amp; analytics</td></tr>
+          <tr><td>NVIDIA DLI</td><td>Self-paced AI courses + faculty Teaching Kit student codes</td><td><b>Yes</b> (select / codes)</td><td>Tech specialized &amp; capstones</td></tr>
+          <tr><td>Hugging Face Learn</td><td>13 courses: LLM, Agents, Context, Diffusion, RL, CV</td><td><b>Yes</b> (Agents &amp; tracks)</td><td>BSIT / BSCS LLM &amp; agents</td></tr>
+          <tr><td>DeepLearning.AI <span class="sub">deeplearning.ai/short-courses</span></td><td>111 short courses (Prompting, RAG, Agentic AI, LangChain)</td><td>Labs free <span class="sub">cert via Pro / check</span></td><td>All / Tech (+ campus check)</td></tr>
+          <tr><td>Kaggle, AWS &amp; IBM</td><td>Kaggle Learn, AWS Educate / Skill Builder, IBM SkillsBuild, OpenAI Academy</td><td><b>Yes</b> (certs / badges)</td><td>BBA &amp; Tech bridge modules</td></tr>
+        </tbody>
+      </table>
+      <div class="side">
+        <div class="box anim" style="--d:3"><b class="h">20-MODULE BACHELOR'S STRUCTURE</b><ul><li><b>1–5 Foundation:</b> 4D AI fluency, verification, citations, disclosure, privacy</li><li><b>6–10 Data &amp; Tools:</b> BI/Workspace (BBA) or Python/SQL/pipelines (Tech)</li><li><b>11–16 Applied / Tech:</b> Agent workflows (BBA) or ML, DL, RAG &amp; local LLMs</li><li><b>17–20 Verification:</b> Applied project + short oral defense + portfolio</li></ul></div>
+        <div class="box anim" style="--d:4"><b class="h">MODULE COMPLETION CERTIFICATE</b><ul><li>External free certificates count toward the <b>20 required modules</b></li><li>Valued inside a <b>King's AI Module Completion Certificate</b></li><li>Paired with a brief practical/oral check (no passive click-throughs)</li></ul></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">Proposed 20-module Bachelor's requirement (02-student-readiness, A-015); course terms checked Dec 2026 (07-ai-resources/academic-programs.md). Align structure with Westcliff.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 5 · International practices</p>
+  <h2 class="anim" style="--d:1">What other universities do, and what King's can borrow</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:230px">Institution</th><th>Practice</th><th>Benefit gained</th><th>Lesson for King's</th></tr></thead>
+      <tbody>
+        <tr><td>University of Sydney, Australia</td><td>"Two lanes": supervised checks (in class, viva) plus open tasks where AI use is taught</td><td>Every learning outcome assured without banning AI</td><td>Each course gets at least one supervised check per key outcome</td></tr>
+        <tr><td>Auckland Business School, New Zealand</td><td>7-minute interactive orals on coursework, run for 200+ students</td><td>Fairer grades; students saw it as job-relevant</td><td>Short vivas scale: start with high-weight assignments</td></tr>
+        <tr><td>Higher Education Commission, Pakistan</td><td>National framework: 12-month review of major assessments; detection alone is not evidence</td><td>Consistency across a whole system in our region</td><td>Use as our policy template, with stricter rules in first year</td></tr>
+        <tr><td>University of Cape Town, South Africa</td><td>Switched off AI detection; process-focused assessment, AI-use reflection, staff training</td><td>No unfair accusations; effort moved to design</td><td>Spend on faculty redesign time, not detector licences</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">Sources: University of Sydney; Richter &amp; Dodd 2025; HEC Pakistan 2026 framework; University of Cape Town 2025.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 6 · Faculty AI literacy</p>
+  <h2 class="anim" style="--d:1">AI across the teaching cycle: tools, good use, and what faculty get</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:200px">Teaching step</th><th style="width:190px">Suggested AI tools</th><th>How to use effectively</th><th>Expected output</th></tr></thead>
+      <tbody>
+        <tr><td>Design a session, lesson and assignment</td><td>Gemini, NotebookLM</td><td>Draft from the course learning outcomes; faculty edits; set the AI-use level for each task</td><td>Lesson plan and brief with clear AI rules</td></tr>
+        <tr><td>Develop content for class</td><td>NotebookLM, Gemini</td><td>Generate examples from your own sources; check every fact</td><td>Notes, slides, Nepal-specific examples</td></tr>
+        <tr><td>Develop group work, case work and assignments</td><td>Gemini; AI-use levels scale</td><td>Tasks that need local data, drafts and a short oral check</td><td>Authentic cases; rubrics that reward reasoning</td></tr>
+        <tr><td>Execute the plan in the session</td><td>Campus AI tutor (hints, not answers)</td><td>Students attempt first, then use the tutor; critique AI output together</td><td>Visible understanding in class</td></tr>
+        <tr><td>Evaluation</td><td>Gemini with Sheets; Moodle</td><td>AI drafts feedback, faculty decides grades; viva for high-weight work</td><td>Faster feedback; grades that reflect learning</td></tr>
+        <tr><td>Analytics and reporting to senior authorities</td><td>Sheets with Gemini; Looker Studio (free)</td><td>Combine Moodle and Excel data; AI drafts the summary; faculty checks</td><td>Course reports; early-warning list of students</td></tr>
+      </tbody>
+    </table>
+    <p class="note anim" style="--d:3"><b>Training path:</b> AI-aware → AI-proficient → AI-integrative, with faculty AI champions · free courses: Anthropic AI Fluency, Microsoft Learn for Educators, NVIDIA teaching kits.</p>
+  </div>
+  <p class="src">Proposed; to be refined with faculty in Phase 3.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Part B · 7 · AI agents and workflow automation</p>
+  <h2 class="anim" style="--d:1">Routine work automated, with a person approving every output</h2>
+  <div class="body">
+    <table class="tbl anim" style="--d:2">
+      <thead><tr><th style="width:150px">Department</th><th>Routine tasks</th><th>AI agent workflow</th><th style="width:150px">Tools</th><th style="width:150px">Human approval</th><th>Institutional benefit</th></tr></thead>
+      <tbody>
+        <tr><td>HR</td><td>Onboarding and leave paperwork</td><td>Prepares documents, sends reminders</td><td>n8n + campus model</td><td>HR officer</td><td>Fewer manual steps</td></tr>
+        <tr><td>Admission</td><td>Repeated enquiries</td><td>Drafts answers from approved FAQs</td><td>n8n + Gemini</td><td>Admissions officer sends</td><td>Faster, consistent replies</td></tr>
+        <tr class="hl"><td>Academic</td><td>Attendance and grade reports from Excel and Moodle</td><td>Combines sheets, drafts the summary</td><td>n8n + Sheets</td><td>Program coordinator</td><td>Reports in hours, not days</td></tr>
+        <tr><td>Innovation Kitchen</td><td>Startup idea intake and mentor matching</td><td>Summarises pitches, suggests mentors, books meetings</td><td>n8n + campus model</td><td>Team lead</td><td>More ideas reviewed</td></tr>
+        <tr><td>Research</td><td>Literature and report preparation</td><td>Summarises sources, formats drafts</td><td>NotebookLM; campus model</td><td>Researcher verifies</td><td>More time for analysis</td></tr>
+        <tr><td>Others</td><td>Marketing posts and event notices</td><td>Drafts posts and notices</td><td>Gemini</td><td>Marketing lead</td><td>Steady outreach</td></tr>
+      </tbody>
+    </table>
+    <p class="note anim" style="--d:3"><b>Runs on King's existing servers</b> (n8n needs 2–4 CPU cores and 4–8 GB RAM, no GPU) · personal data stays on the campus model · first step: bring scattered Excel records into one place.</p>
+  </div>
+  <p class="src">Candidate workflows, to be confirmed with each department.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Costs by phase · Three resource tiers</p>
+  <h2 class="anim" style="--d:1">Build on our existing 4090 first; scale through A100 or step-up tiers when usage proves it</h2>
+  <div class="body">
+    <div class="phases three">
+      <div class="ph anim" style="--d:2">
+        <h3>Tier 1 · Phase 1 (24 GB)</h3><div class="when">Now · complements existing 4090</div>
+        <div class="big">NPR 8.9–11.6 lakh <small>one-time</small></div>
+        <ul>
+          <li><b>Hardware:</b> dedicated 24 GB node (RTX PRO 4000 / 4090-class) + off-hours 4090</li>
+          <li><b>Concurrency:</b> ~15–25 users/node on 8B; fits Nemotron 3 Nano Q4</li>
+          <li><b>Software/servers:</b> portal, n8n, free programs = NPR 0</li>
+        </ul>
+        <div class="rec"><b>+ ≈ NPR 2.7–3.5 lakh/yr</b> for OpenRouter API pool &amp; cloud GPU bursts</div>
+      </div>
+      <div class="arrow anim" style="--d:3"><svg width="32" height="32" viewBox="0 0 50 50"><path d="M8 25h30M28 13l12 12-12 12" fill="none" stroke="#a3daf3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ph two anim" style="--d:4">
+        <h3>Tier 2 · Phase 2 (A100 / Step-down)</h3><div class="when">Middle target · when demand grows</div>
+        <div class="big">NPR 20–56 lakh <small>one-time</small></div>
+        <ul>
+          <li><b>Middle — A100 80 GB PCIe:</b> ≈ NPR 20–25 lakh used / 38–56 lakh new; <b>MIG ×7</b>, server cooling</li>
+          <li><b>Concurrency:</b> ~60–100+ users (8B–Nano), ~5–15 (Nemotron Super Q4 / 70B Q4)</li>
+          <li><b>Step-down option:</b> RTX 5090 (32 GB) / PRO 5000 (48 GB), ≈ NPR 21–29 lakh (~35–60 users)</li>
+        </ul>
+        <div class="trig"><b>Triggers:</b> 24 GB queue bottlenecks · >3,000 GPU-h/yr · 60–70 user load test fails</div>
+      </div>
+      <div class="arrow anim" style="--d:5"><svg width="32" height="32" viewBox="0 0 50 50"><path d="M8 25h30M28 13l12 12-12 12" fill="none" stroke="#a3daf3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="ph two anim" style="--d:6">
+        <h3>Tier 3 · Phase 3 (Step-up)</h3><div class="when">Full research &amp; college scale</div>
+        <div class="big">NPR 35–44 lakh <small>PRO 6000 96 GB</small></div>
+        <ul>
+          <li><b>Workstation step-up:</b> RTX PRO 6000 Max-Q 96 GB (<b>MIG ×4</b>, 300 W blower, fits 3 kVA UPS)</li>
+          <li><b>Concurrency:</b> ~60–100+ (8B–32B), ~15–30 (Nemotron Super Q4 / 70B) + 14B 16-bit LoRA</li>
+          <li><b>Enterprise ceiling:</b> H200 NVL 141 GB (≈ NPR 70–80+ lakh, MIG ×7, ~100–200+ users)</li>
+        </ul>
+        <div class="trig"><b>Triggers:</b> regular >70B/Super multi-user load · full MSAI thesis volume · GPU prices ease</div>
+      </div>
+    </div>
+  </div>
+  <p class="src">Prices checked Dec 2026; import multiplier ×1.19 (5% duty + 13% VAT, to confirm). Two written quotes before any purchase. Intern stipends set by college.</p>
+</section>
+
+<section class="slide">
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">The ask</p>
+  <h2 class="anim" style="--d:1">Four approvals to start, and what the next 90 days deliver</h2>
+  <div class="body">
+    <div class="ask">
+      <div class="asks">
+        <div class="askit anim" style="--d:2"><div class="no">1</div><div><b>Tier 1 (Phase 1) budget</b><span>NPR 8.9–11.6 lakh one-time (24 GB node) and about NPR 2.7–3.5 lakh a year</span></div></div>
+        <div class="askit anim" style="--d:3"><div class="no">2</div><div><b>An AI-use policy for King's</b><span>Drafted within Westcliff's rules: course-level permissions, disclosure, fair handling of cases</span></div></div>
+        <div class="askit anim" style="--d:4"><div class="no">3</div><div><b>Student intern positions</b><span>In-house learning opportunity, with a stipend set by the college</span></div></div>
+        <div class="askit anim" style="--d:5"><div class="no">4</div><div><b>Authority to apply for free programs</b><span>Google, AWS, NVIDIA, GitHub, Microsoft; and to approach partners</span></div></div>
+      </div>
+      <div>
+        <div class="time">
+          <div class="mo anim" style="--d:6"><h3>Month 1</h3><ul><li>Policy draft</li><li>Program applications</li><li>Hardware quotes and customs check</li><li>College IT card for cloud and API</li></ul></div>
+          <div class="mo anim" style="--d:7"><h3>Month 2</h3><ul><li>Workstation and GPU access portal set up</li><li>API pool live for projects</li><li>First faculty AI session</li><li>Interns onboarded</li></ul></div>
+          <div class="mo anim" style="--d:8"><h3>Month 3</h3><ul><li>Pilot in 2–3 courses</li><li>Load test for 60–70 users</li><li>Student and faculty baseline survey</li><li>Report back with results</li></ul></div>
+        </div>
+        <div class="closing anim" style="--d:9">Full research, sources and live figures: <a href="dashboard/">the planning dashboard</a>.</div>
+      </div>
+    </div>
+  </div>
+  
+</section>
+
+</div></div>
+<div id="nav"><button id="prev" type="button" aria-label="Previous slide">←</button><button id="count" type="button" aria-label="Slide number">1 / 18</button><button id="next" type="button" aria-label="Next slide">→</button><button id="fs" type="button" aria-label="Full screen">⤢</button></div>
+<script>
+{
+  const slides = [...document.querySelectorAll(".slide")];
+  const stage = document.getElementById("stage");
+  const bar = document.getElementById("bar");
+  const count = document.getElementById("count");
+  let i = 0;
+  const fit = () => { const s = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = `scale(${s})`; };
+  const go = n => {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle("active", k === i));
+    bar.style.transform = `scaleX(${(i + 1) / slides.length})`;
+    count.textContent = `${i + 1} / ${slides.length}`;
+    if (location.hash !== "#" + (i + 1)) history.replaceState(null, "", "#" + (i + 1));
+  };
+  addEventListener("resize", fit);
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    else if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(slides.length - 1);
+    else if (e.key === "f" || e.key === "F") toggleFs();
+  });
+  const toggleFs = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (_) {} };
+  document.getElementById("prev").onclick = () => go(i - 1);
+  document.getElementById("next").onclick = () => go(i + 1);
+  document.getElementById("fs").onclick = toggleFs;
+  document.getElementById("viewport").addEventListener("click", e => {
+    if (e.target.closest("a, button")) return;
+    go(e.clientX > innerWidth / 3 ? i + 1 : i - 1);
+  });
+  let tx = null;
+  addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1)); tx = null; });
+  addEventListener("hashchange", () => { const n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1); });
+  fit();
+  const start = parseInt(location.hash.slice(1), 10);
+  go(start ? start - 1 : 0);
+}
+</script>
+</body>
+</html>

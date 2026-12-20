@@ -27,6 +27,6 @@ This repository holds the planning, research, and documentation for a proposed A
 8. **Evidence over opinion.** Ground recommendations in registered literature, benchmarks, or discovery findings.
 9. **Assessment before detection.** Favor assessment redesign over AI-detection software; do not recommend detectors as a primary control.
 10. **Protect generated and paired deliverables.**
-    - Never edit `docs/dashboard/index.html` by hand; regenerate it with `python3 tools/build_dashboard.py` after any change to tracked Markdown files.
+    - Never edit `docs/planning/dashboard/index.html` by hand; regenerate it with `python3 tools/build_dashboard.py` after any change to tracked Markdown files.
     - Do not rename `<!-- dashboard:name -->` anchors or table column headers parsed by `tools/build_dashboard.py`.
-    - When module facts shown in the stakeholder deck (`docs/index.html`) change, update the module first, then update `docs/index.html` and note/re-export `docs/AI-resources-Kings-College.pdf`.
+    - When module facts shown in the stakeholder deck (`docs/planning/index.html`) change, update the module first, then update `docs/planning/index.html` and note/re-export `docs/planning/AI-resources-Kings-College.pdf`.
