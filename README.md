@@ -44,3 +44,7 @@ The final plan consists of these components. Each has one home module and a defi
 | 8 | Faculty AI readiness | For each teaching step (design, content, group and case work, delivery, evaluation, analytics and reporting): tools, effective use, expected output; competency levels; training program | 03-faculty-readiness |
 | 9 | AI agents and workflow automation | Per department: routine tasks, agent workflow, tools, human approval point, institutional benefit | 09-automation |
 | 10 | Implementation roadmap | Phases, budget, staffing, KPIs, risks | 10-roadmap |
+
+## Commands
+
+Run `make help` for the list. `make install` once, then `make serve` to preview the training site, `make all` to rebuild the dashboard, PDFs and site. Pushing to `main` publishes the site through GitHub Actions.
