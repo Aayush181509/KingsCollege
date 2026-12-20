@@ -4,6 +4,8 @@ A month later, the same Request Log becomes tracking, analytics and a report. Th
 
 ## Track
 
+*Covered in [Session 3](../session-3/index.md).*
+
 Flows update a **Status** column in the log, so no request is lost in the inbox.
 
 | Course | Category | Status |
@@ -14,9 +16,13 @@ Flows update a **Status** column in the log, so no request is lost in the inbox.
 
 ## Analytics
 
+*Covered in [Session 4](../session-4/index.md).*
+
 A pivot chart of requests by category and course, plus Gemini in Sheets: *"Which course has the most extension requests?"*
 
 ## Reporting
+
+*Covered in [Session 5](../session-5/index.md).*
 
 A second flow writes a monthly summary for the Head of Department:
 

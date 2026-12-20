@@ -17,6 +17,8 @@ theme:
     accent: custom
   features:
     - navigation.instant
+    - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.footer
     - navigation.top
     - content.code.copy
@@ -39,16 +41,22 @@ markdown_extensions:
 
 nav:
   - Home: index.md
-  - Three rules: rules.md
-  - How a flow works: how-flows-work.md
-  - Build Flow 1: build-flow-1.md
-  - Test and fix: test-and-fix.md
-  - Build your own: task-menu.md
-  - The full picture: full-picture.md
-  - Other assistants: other-assistants.md
-  - After today: after-today.md
-  - Slides: slides/index.html
-  - Handout (PDF): session-01-handout.pdf
+  - Session 1:
+      - Overview: session-1/index.md
+      - Three rules: session-1/rules.md
+      - How a flow works: session-1/how-flows-work.md
+      - Build Flow 1: session-1/build-flow-1.md
+      - Test and fix: session-1/test-and-fix.md
+      - Build your own: session-1/task-menu.md
+      - The full picture: session-1/full-picture.md
+      - Other assistants: session-1/other-assistants.md
+      - After today: session-1/after-today.md
+      - Slides: slides/index.html
+      - Handout (PDF): session-01-handout.pdf
+  - Session 2: session-2/index.md
+  - Session 3: session-3/index.md
+  - Session 4: session-4/index.md
+  - Session 5: session-5/index.md
 
 not_in_nav: |
   /planning/**
