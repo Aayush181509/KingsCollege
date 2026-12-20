@@ -1,0 +1,55 @@
+site_name: Faculty AI Training
+site_description: King's College AI Center. Session 1, your first automated workflow with Google Workspace Studio.
+site_url: https://aayush181509.github.io/KingsCollege/
+repo_url: https://github.com/Aayush181509/KingsCollege
+docs_dir: docs
+copyright: King's College AI Center
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/logo.png
+  font:
+    text: Hanken Grotesk
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  features:
+    - navigation.instant
+    - navigation.footer
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+extra_css:
+  - stylesheets/brand.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+nav:
+  - Home: index.md
+  - Three rules: rules.md
+  - How a flow works: how-flows-work.md
+  - Build Flow 1: build-flow-1.md
+  - Test and fix: test-and-fix.md
+  - Build your own: task-menu.md
+  - The full picture: full-picture.md
+  - Other assistants: other-assistants.md
+  - After today: after-today.md
+  - Slides: slides/index.html
+  - Handout (PDF): session-01-handout.pdf
+
+not_in_nav: |
+  /planning/**
+  /session-01-handout.html

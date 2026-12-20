@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faculty AI Training · Session 1 · Workspace Studio</title>
-<meta name="claude:search" content="A 15-slide training deck for King's College faculty: session 1 of an AI training series, building a first automated workflow (a student request log) in Google Workspace Studio, with rules, step-by-step build, testing, a task menu, the full series picture (tracking, analytics, reporting) and a comparison with ChatGPT Projects and Claude. Navy slides; arrow keys move between slides.">
+<meta name="claude:search" content="A 14-slide training deck for King's College faculty: building a first automated workflow (a student request log) in Google Workspace Studio, with rules, step-by-step build, testing, a task menu, the full picture (tracking, analytics, reporting) and a comparison with ChatGPT Projects and Claude. Navy slides; arrow keys move between slides.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -296,6 +296,7 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 .pflow.big .pstep { font-size: 15.5px; min-height: 160px; } .pflow.big .pstep b { font-size: 18px; margin-bottom: 6px; }
 .big17 .box { font-size: 17px; line-height: 1.5; } .big17 .box b.h { font-size: 14px; } .big17 li { margin-bottom: 8px; }
 .needs.auto { height: auto; } .needs.auto .need { min-height: 430px; } .needs.auto .row { font-size: 16px; } .needs.auto .need h3 { font-size: 24px; }
+.tiles.big .tile { min-height: 300px; padding: 30px 28px; } .tiles.big .v { font-size: 84px; } .tiles.big .k { font-size: 22px; margin-top: 18px; } .tiles.big .n { font-size: 16.5px; }
 </style>
 </head>
 <body>
@@ -304,7 +305,7 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 1 -->
 <section class="slide s-title">
-  <img class="brand anim" style="--d:0" src="assets/kingslogo1.png" alt="King's College">
+  <img class="brand anim" style="--d:0" src="../assets/kingslogo1.png" alt="King's College">
   <svg class="stripes" viewBox="0 0 560 720" aria-hidden="true">
     <polygon class="anim" style="--d:1" points="560,40 560,140 120,260 120,160" fill="#fabb00"/>
     <polygon class="anim" style="--d:2" points="560,190 560,290 300,360 300,260" fill="#ee8220"/>
@@ -315,55 +316,27 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
   <p class="kicker anim" style="--d:1">King's College AI Center · Faculty AI Training · Session 1 · 21 December 2026</p>
   <h1 class="anim" style="--d:1">Your first automated workflow with <b>Google Workspace Studio</b></h1>
   <p class="lead anim" style="--d:2">Today you build one flow that sorts student requests, logs them, flags urgent ones and drafts a reply for you to check.</p>
-  <p class="lead anim" style="--d:3;font-size:16px">Sign in with your <b style="color:var(--sky)">@westcliff.edu</b> account · Handout: <a style="color:var(--sky)" href="session-01-handout.pdf">session-01-handout.pdf</a></p>
+  <p class="lead anim" style="--d:3;font-size:16px">Sign in with your <b style="color:var(--sky)">@westcliff.edu</b> account · Handout: <a style="color:var(--sky)" href="../session-01-handout.pdf">session-01-handout.pdf</a></p>
 </section>
 
 <!-- 2 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Today · 2 hours</p>
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Today</p>
   <h2 class="anim" style="--d:1">One goal: everyone leaves with one working, tested flow</h2>
   <div class="body">
-    <div class="agenda">
-      <div class="ag anim" style="--d:2;flex:15"><b>0–15</b><span>Why, rules, poll</span></div>
-      <div class="ag anim" style="--d:3;flex:15"><b>15–30</b><span>How a flow works · live demo</span></div>
-      <div class="ag anim" style="--d:4;flex:10"><b>30–40</b><span>Setup check</span></div>
-      <div class="ag hot anim" style="--d:5;flex:35"><b>40–75</b><span>Build Flow 1 together</span></div>
-      <div class="ag hot anim" style="--d:6;flex:15"><b>75–90</b><span>Test and fix</span></div>
-      <div class="ag anim" style="--d:7;flex:10"><b>90–100</b><span>Your own</span></div>
-      <div class="ag anim" style="--d:8;flex:20"><b>100–120</b><span>Full picture demo · homework</span></div>
-    </div>
-    <div class="tiles" style="grid-template-columns:repeat(3,1fr);margin-top:34px">
-      <div class="tile anim" style="--d:6"><div class="v">1</div><div class="k">flow built by you, from a blank page</div><div class="n">Student request log: Form → Gemini → Sheet → Chat → draft email</div></div>
-      <div class="tile anim" style="--d:7"><div class="v">3</div><div class="k">test cases you run yourself</div><div class="n">Normal, urgent and messy. You fix the prompt until all three pass.</div></div>
-      <div class="tile anim" style="--d:8"><div class="v pink">0</div><div class="k">emails sent without you</div><div class="n">The flow drafts. You read and press Send.</div></div>
+    <div class="tiles big" style="grid-template-columns:repeat(3,1fr);margin-top:24px">
+      <div class="tile anim" style="--d:2"><div class="v">1</div><div class="k">flow built by you, from a blank page</div><div class="n">Student request log: Form → Gemini → Sheet → Chat → draft email</div></div>
+      <div class="tile anim" style="--d:3"><div class="v">3</div><div class="k">test cases you run yourself</div><div class="n">Normal, urgent and messy. You fix the prompt until all three pass.</div></div>
+      <div class="tile anim" style="--d:4"><div class="v pink">0</div><div class="k">emails sent without you</div><div class="n">The flow drafts. You read and press Send.</div></div>
     </div>
   </div>
-  <p class="src">Session plan: 03-faculty-readiness/session-01-workspace-studio.md</p>
-</section>
-
-<!-- 3 -->
-<section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">The series</p>
-  <h2 class="anim" style="--d:1">Five sessions, one running example: the student request log</h2>
-  <div class="body">
-    <div class="series">
-      <div class="sess now anim" style="--d:2"><i>Session 1 · today</i><b>Design and develop</b><span>Starters, steps, Gemini steps. Build one flow.</span></div>
-      <div class="sess anim" style="--d:3"><i>Session 2</i><b>Execute and evaluate</b><span>Test cases, better prompts, run history, failures.</span></div>
-      <div class="sess anim" style="--d:4"><i>Session 3</i><b>Track</b><span>A clean log Sheet, status columns, flows that update rows.</span></div>
-      <div class="sess anim" style="--d:5"><i>Session 4</i><b>Analytics</b><span>Pivot charts, Gemini in Sheets, a simple dashboard.</span></div>
-      <div class="sess anim" style="--d:6"><i>Session 5</i><b>Reporting</b><span>A scheduled monthly report to your Head of Department.</span></div>
-    </div>
-    <div class="grow" style="--d:7;height:6px;border-radius:3px;margin:22px 0 0;background:linear-gradient(90deg,var(--gold),var(--sky),var(--cyan),var(--blue))"></div>
-    <p class="note anim" style="--d:8;font-size:16px">Each session is 60–90 minutes, every 2–4 weeks, with one small task to try in between. <b>Today's flow is the data source for every later session</b>, so keep it running.</p>
-  </div>
-  <p class="src">Series design is a proposal (A-017), to be adjusted after today's feedback.</p>
+  <p class="src">King's College AI Center · Faculty AI Training</p>
 </section>
 
 <!-- 4 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
+  <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">Before we build</p>
   <h2 class="anim" style="--d:1">Three rules for every flow</h2>
   <div class="body">
@@ -378,7 +351,7 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 5 -->
 <section class="slide" style="justify-content:center">
-  <img class="mark" src="assets/logo.png" alt="">
+  <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">Quick poll</p>
   <h1 class="anim" style="--d:1;font-size:56px;max-width:1000px">Which repeated task eats most of your week?</h1>
   <div class="strip anim" style="--d:2;margin-top:30px">
@@ -389,12 +362,12 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
     <span class="chip"><i>E</i>Reports for the department</span>
     <span class="chip"><i>F</i>Something else: tell us</span>
   </div>
-  <p class="note anim" style="--d:3;font-size:16px;margin-top:26px">We use your answers to pick the "build your own" examples at minute 90.</p>
+  <p class="note anim" style="--d:3;font-size:16px;margin-top:26px">We use your answers to pick the "build your own" examples later today.</p>
 </section>
 
 <!-- 6 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
+  <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">How a flow works</p>
   <h2 class="anim" style="--d:1">Every flow is a starter, then steps that pass information along</h2>
   <div class="body">
@@ -411,7 +384,7 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 7 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
+  <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">The building blocks</p>
   <h2 class="anim" style="--d:1">The starters and steps faculty will use most</h2>
   <div class="body">
@@ -431,7 +404,7 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 8 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
+  <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">Gemini steps</p>
   <h2 class="anim" style="--d:1">Four habits that make Gemini steps reliable</h2>
   <div class="body">
@@ -447,7 +420,7 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 9 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
+  <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">Flow 1 · Student request log</p>
   <h2 class="anim" style="--d:1">A request comes in; you get a log, an alert if urgent, and a draft reply</h2>
   <div class="body">
@@ -461,16 +434,16 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
     </div>
     <div class="split anim" style="--d:8;margin-top:30px;grid-template-columns:1fr 1fr">
       <div class="box"><b class="h">Why this flow first</b>Every teacher gets requests. It uses a starter, a Gemini step, logging, logic and human approval: the whole toolkit in six blocks.</div>
-      <div class="box"><b class="h">Why it matters later</b>The Request Log Sheet it fills is what we track, analyse and report on in sessions 3 to 5.</div>
+      <div class="box"><b class="h">Why it matters later</b>The Request Log Sheet it fills can later be tracked, analysed and turned into reports.</div>
     </div>
   </div>
-  <p class="src">Full settings and the prompt are in the handout, page 1.</p>
+  <p class="src">Full settings and the prompt are in the handout and on the training site.</p>
 </section>
 
 <!-- 10 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Build it together · minutes 30–75</p>
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Build it together</p>
   <h2 class="anim" style="--d:1">Build Flow 1, step by step</h2>
   <div class="body">
     <div class="split" style="grid-template-columns:1fr 1fr;gap:28px">
@@ -493,8 +466,8 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 11 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Execute and evaluate · minutes 75–90</p>
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Execute and evaluate</p>
   <h2 class="anim" style="--d:1">Test with three requests, then fix the prompt until all pass</h2>
   <div class="body">
     <table class="tbl anim" style="--d:2">
@@ -507,7 +480,7 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
     </table>
     <div class="split anim" style="--d:3;margin-top:22px;grid-template-columns:1fr 1fr">
       <div class="box"><b class="h">Check</b>Did the row appear? Is the category right? Did only the urgent one reach Chat? Does the draft promise anything?</div>
-      <div class="box"><b class="h">Fix and record</b>Change one thing in the prompt, run again, and write down what you changed. That habit is session 2.</div>
+      <div class="box"><b class="h">Fix and record</b>Change one thing in the prompt, run again, and write down what you changed.</div>
     </div>
   </div>
   <p class="src">Use made-up student details for every test.</p>
@@ -515,8 +488,8 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 12 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Your turn · minutes 90–100</p>
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">Your turn</p>
   <h2 class="anim" style="--d:1">Pick one task and build it on your own</h2>
   <div class="body">
     <table class="tbl anim" style="--d:2">
@@ -536,21 +509,21 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 13 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">The full picture · where this series goes</p>
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">The full picture</p>
   <h2 class="anim" style="--d:1">A month later, the same log becomes tracking, analytics and a report</h2>
   <div class="body">
     <div class="pic3">
-      <div class="pc anim" style="--d:2"><i>Session 3 · Track</i>
+      <div class="pc anim" style="--d:2"><i>Track</i>
         <table class="mini"><tr><th>Course</th><th>Category</th><th>Status</th></tr><tr><td>BIT 201</td><td>Extension</td><td class="ok">Done</td></tr><tr><td>MBA 510</td><td>Meeting</td><td class="pd">Pending</td></tr><tr><td>BSCS 110</td><td>Grade query</td><td class="ok">Done</td></tr><tr><td>BIT 201</td><td>Extension</td><td class="pd">Pending</td></tr></table>
         <span>Flows update the Status column; nothing is lost in the inbox.</span></div>
-      <div class="pc anim" style="--d:3"><i>Session 4 · Analytics</i>
+      <div class="pc anim" style="--d:3"><i>Analytics</i>
         <div class="hb"><em>Extension</em><b class="grow" style="--d:4;width:88%"></b></div>
         <div class="hb"><em>Meeting</em><b class="grow" style="--d:5;width:54%"></b></div>
         <div class="hb"><em>Grade query</em><b class="grow" style="--d:6;width:36%"></b></div>
         <div class="hb"><em>Other</em><b class="grow" style="--d:7;width:18%"></b></div>
         <span>Pivot chart plus Gemini in Sheets: "Which course has the most extension requests?"</span></div>
-      <div class="pc anim" style="--d:4"><i>Session 5 · Reporting</i>
+      <div class="pc anim" style="--d:4"><i>Reporting</i>
         <div class="doc"><b>Monthly request summary</b><p></p><p></p><p style="width:70%"></p><p></p><p style="width:55%"></p></div>
         <span>Flow 2: On a schedule → Get sheet contents → Create with Gemini → Doc for the Head of Department.</span></div>
     </div>
@@ -560,7 +533,7 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 14 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
+  <img class="mark" src="../assets/logo.png" alt="">
   <p class="kicker anim">Beyond Google · demo</p>
   <h2 class="anim" style="--d:1">Other assistants help with course design, not with student data</h2>
   <div class="body">
@@ -575,16 +548,16 @@ td.ok { color: var(--sky); font-weight: 700; } td.pd { color: var(--pink); font-
 
 <!-- 15 -->
 <section class="slide">
-  <img class="mark" src="assets/logo.png" alt="">
-  <p class="kicker anim">Before session 2</p>
+  <img class="mark" src="../assets/logo.png" alt="">
+  <p class="kicker anim">After today</p>
   <h2 class="anim" style="--d:1">Keep Flow 1 running, and automate one real task</h2>
   <div class="body">
     <div class="asks" style="gap:16px;max-width:1040px">
-      <div class="askit anim" style="--d:2"><div class="no">1</div><div><b>Keep Flow 1 on</b><span>Share the real Form with one class. The log it builds is our data for sessions 3 to 5.</span></div></div>
-      <div class="askit anim" style="--d:3"><div class="no">2</div><div><b>Automate one task from your own week</b><span>Use the task menu or the poll. Bring it to session 2, working or broken.</span></div></div>
-      <div class="askit anim" style="--d:4"><div class="no">3</div><div><b>Note one thing Gemini got wrong</b><span>Session 2 starts with your examples: how to test and fix a flow.</span></div></div>
+      <div class="askit anim" style="--d:2"><div class="no">1</div><div><b>Keep Flow 1 on</b><span>Share the real Form with one class, so the log fills with real requests.</span></div></div>
+      <div class="askit anim" style="--d:3"><div class="no">2</div><div><b>Automate one task from your own week</b><span>Use the task menu or the poll. Working or broken, it is worth trying.</span></div></div>
+      <div class="askit anim" style="--d:4"><div class="no">3</div><div><b>Note one thing Gemini got wrong</b><span>Change the prompt, test again, and note what fixed it.</span></div></div>
     </div>
-    <p class="closing anim" style="--d:5">Feedback form: 3 questions, 1 minute. · Handout: <a href="session-01-handout.pdf">session-01-handout.pdf</a> · AI Center proposal: <a href="planning/">planning</a></p>
+    <p class="closing anim" style="--d:5">Feedback form: 3 questions, 1 minute. · Handout: <a href="../session-01-handout.pdf">session-01-handout.pdf</a></p>
   </div>
   <p class="src">King's College AI Center · Faculty AI Training, Session 1</p>
 </section>

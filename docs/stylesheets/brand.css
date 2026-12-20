@@ -1,0 +1,22 @@
+/* King's College brand colours */
+:root {
+  --md-primary-fg-color: #0a2540;
+  --md-primary-fg-color--light: #356fb0;
+  --md-primary-fg-color--dark: #06182b;
+  --md-accent-fg-color: #00a0e1;
+  --md-typeset-a-color: #356fb0;
+}
+.md-header, .md-tabs { background-color: #0a2540; }
+.md-header { border-bottom: 3px solid #fabb00; }
+.md-typeset h1 { color: #0a2540; font-weight: 700; }
+.md-typeset h2 { color: #356fb0; }
+.md-typeset table:not([class]) th { background: #0a2540; color: #fff; }
+.md-typeset .admonition.tip, .md-typeset details.tip { border-color: #fabb00; }
+.md-typeset .tip > .admonition-title { background-color: rgba(250,187,0,.14); }
+.md-typeset .tip > .admonition-title::before { background-color: #c48f00; }
+.hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1em 0 1.4em; }
+.hero div { border: 1px solid #d4dee9; border-radius: 8px; padding: 12px 14px; }
+.hero b { display: block; font-size: 1.9em; color: #356fb0; line-height: 1.1; }
+.hero div.zero b { color: #ee8220; }
+@media (max-width: 700px) { .hero { grid-template-columns: 1fr; } }
+.md-typeset pre > code { white-space: pre-wrap; word-break: break-word; }
