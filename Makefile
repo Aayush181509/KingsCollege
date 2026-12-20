@@ -4,6 +4,8 @@
 # so there is no deploy target: commit and push instead.
 
 SHELL  := /bin/bash
+# Newest Python 3.10+ on PATH (the macOS built-in 3.9 is too old for the MkDocs theme).
+PYTHON ?= $(shell for p in python3.14 python3.13 python3.12 python3.11 python3.10; do command -v $$p && break; done)
 VENV   := .venv
 PY     := $(VENV)/bin/python
 MKDOCS := NO_MKDOCS_2_WARNING=1 $(VENV)/bin/mkdocs
@@ -17,7 +19,8 @@ help: ## List the commands
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  make %-13s %s\n", $$1, $$2}'
 
 install: ## Create .venv and install MkDocs (run once)
-	python3 -m venv $(VENV)
+	@test -n "$(PYTHON)" || { echo "Install Python 3.10 or newer first"; exit 1; }
+	$(PYTHON) -m venv $(VENV)
 	$(PY) -m pip install -q -r requirements-docs.txt
 
 serve: ## Preview the training site at http://127.0.0.1:8000
