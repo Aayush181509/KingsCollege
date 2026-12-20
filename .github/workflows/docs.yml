@@ -37,5 +37,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Temporary: while Pages is still set to "Deploy from a branch", GitHub's branch
+      # publisher also runs on each push. Wait so this deploy finishes after it.
+      # Remove once Settings > Pages > Source is "GitHub Actions".
+      - run: sleep 120
       - id: deployment
         uses: actions/deploy-pages@v4
